@@ -8,3 +8,4 @@ numpy==2.5.5
 scikit-learn==1.9.1
 matplotlib==3.11.2
 tqdm==4.70.1
+rapidfuzz==3.14.7

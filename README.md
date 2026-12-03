@@ -33,6 +33,13 @@ guard/
 │   ├── build.py           # seeds + 공개 문장 데이터 → 난독화 변형, dev/test 분할, 검수 표본
 │   ├── bench_v1.csv       # 벤치마크 v1 (2,339행)
 │   └── review_sample.csv  # 사용자 검수용 언어별 100행 (생성 라벨 표시, 틀린 행만 review_label 기입)
+├── phase2/            # 계열별 기준선 코드
+│   ├── score.py           # 공통 채점 (AUROC, threshold별 recall·오탐률, 언어·난독화·범주별 분할), 결과 저장
+│   ├── public.py          # 공개 학습 데이터 (KOTOX train, K-MHaS train, textdetox) 와 사전
+│   ├── normalize.py       # 정규화 (자모 분해, 두벌식 역변환, leet, 동형 문자 등)
+│   ├── dictionary.py      # 사전·규칙 기준선
+│   └── tfidf_lr.py        # char n-gram TF-IDF + logistic regression 기준선
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json)
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드
