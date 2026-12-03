@@ -108,8 +108,9 @@ def run(key, setting, aug, public):
         rest = bench.index[scores.isna()]
         scores[rest] = m.predict(bench.text[rest])
         train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
-    m.net.to("cpu").float()
-    m.device = "cpu"
+    cpu = AutoModelForSequenceClassification.from_pretrained(m.model_id, num_labels=2)
+    cpu.load_state_dict({k: v.float().cpu() for k, v in m.net.state_dict().items()})
+    m.net, m.device = cpu.eval(), "cpu"
     sample = bench[bench.split == "test"].sample(200, random_state=0)
     lat = latency(lambda x: m.predict([x]), list(sample.text))
     meta = {"model": m.model_id, "revision": HfApi().model_info(m.model_id).sha, "setting": setting,
