@@ -1,0 +1,30 @@
+{
+  "family": "toxicity_clf",
+  "run": "textdetox_mbert_20261203-171654",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:16:55",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.01657809689640999,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "textdetox/bert-multilingual-toxicity-classifier",
+  "revision": "8fe5526e9c6b69cf1a615104a2ad037fb266c670",
+  "setting": "pretrained",
+  "score_rule": "softmax_1",
+  "labels": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "dtype": "float32",
+  "max_length": 128,
+  "scoring_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 18.663542497961316,
+  "latency_ms_p95": 23.1956314502895,
+  "latency_n": 200
+}

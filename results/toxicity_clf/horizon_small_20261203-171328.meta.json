@@ -1,0 +1,35 @@
+{
+  "family": "toxicity_clf",
+  "run": "horizon_small_20261203-171328",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:13:28",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.010402652435004711,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "Horizon-Labs/multilingual-toxicity-small",
+  "revision": "6bdda41cf23da5f6178907cf87de794f95e9cdea",
+  "setting": "pretrained",
+  "score_rule": "max_sigmoid",
+  "labels": {
+    "0": "toxicity",
+    "1": "severe_toxicity",
+    "2": "obscene",
+    "3": "threat",
+    "4": "insult",
+    "5": "identity_attack",
+    "6": "sexual_explicit"
+  },
+  "dtype": "float32",
+  "max_length": 128,
+  "scoring_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 14.819396998063894,
+  "latency_ms_p95": 24.513411949737915,
+  "latency_n": 200
+}

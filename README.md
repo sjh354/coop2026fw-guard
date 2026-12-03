@@ -38,7 +38,9 @@ guard/
 │   ├── public.py          # 공개 학습 데이터 (KOTOX train, K-MHaS train, textdetox) 와 사전
 │   ├── normalize.py       # 정규화 (자모 분해, 두벌식 역변환, leet, 동형 문자 등)
 │   ├── dictionary.py      # 사전·규칙 기준선
-│   └── tfidf_lr.py        # char n-gram TF-IDF + logistic regression 기준선
+│   ├── tfidf_lr.py        # char n-gram TF-IDF + logistic regression 기준선
+│   ├── toxicity_clf.py    # 공개 사전학습 독성 분류기 (Horizon, textdetox, kor_unsmile 등) 그대로 채점
+│   └── embedding_lr.py    # 다국어 embedding 모델 + logistic regression 기준선
 ├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json)
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개

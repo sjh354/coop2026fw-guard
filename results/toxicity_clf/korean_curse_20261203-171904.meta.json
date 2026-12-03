@@ -1,0 +1,30 @@
+{
+  "family": "toxicity_clf",
+  "run": "korean_curse_20261203-171904",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:19:04",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.014922715723514557,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "2tle/korean-curse-detection",
+  "revision": "ccd1a3b461f8e5cb3b86162e20cca8f1d32316fb",
+  "setting": "pretrained",
+  "score_rule": "softmax_1",
+  "labels": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "dtype": "float32",
+  "max_length": 128,
+  "scoring_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 21.50439599972742,
+  "latency_ms_p95": 1363.5864371532073,
+  "latency_n": 200
+}

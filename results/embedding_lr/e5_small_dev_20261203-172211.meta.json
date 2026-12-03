@@ -1,0 +1,31 @@
+{
+  "family": "embedding_lr",
+  "run": "e5_small_dev_20261203-172211",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:22:11",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.40524011850357056,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "setting": "dev",
+  "prompt": "query: ",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 384,
+  "dtype": "float32",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1155
+  },
+  "embedding_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 7.918566499938606,
+  "latency_ms_p95": 9.867999699417851,
+  "latency_n": 200
+}
