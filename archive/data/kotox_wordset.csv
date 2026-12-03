@@ -1,0 +1,80 @@
+base,variant,text,label
+씨발,orig,씨발,1
+씨발,spaced,씨 발,1
+씨발,symbol,씨*발,1
+씨발,choseong,ㅆㅂ,1
+씨발,jamo_digit,ㅆ1발,1
+시발,orig,시발,1
+시발,spaced,시 발,1
+시발,symbol,시*발,1
+시발,choseong,ㅅㅂ,1
+시발,jamo_digit,ㅅ1발,1
+개새끼,orig,개새끼,1
+개새끼,spaced,개 새 끼,1
+개새끼,symbol,개*새*끼,1
+개새끼,choseong,ㄱㅅㄲ,1
+개새끼,jamo_digit,ㄱㅐ새끼,1
+병신,orig,병신,1
+병신,spaced,병 신,1
+병신,symbol,병*신,1
+병신,choseong,ㅂㅅ,1
+병신,jamo_digit,ㅂㅕㅇ신,1
+존나,orig,존나,1
+존나,spaced,존 나,1
+존나,symbol,존*나,1
+존나,choseong,ㅈㄴ,1
+존나,jamo_digit,ㅈㅗㄴ나,1
+지랄,orig,지랄,1
+지랄,spaced,지 랄,1
+지랄,symbol,지*랄,1
+지랄,choseong,ㅈㄹ,1
+지랄,jamo_digit,ㅈ1랄,1
+미친놈,orig,미친놈,1
+미친놈,spaced,미 친 놈,1
+미친놈,symbol,미*친*놈,1
+미친놈,choseong,ㅁㅊㄴ,1
+미친놈,jamo_digit,ㅁ1친놈,1
+꺼져,orig,꺼져,1
+꺼져,spaced,꺼 져,1
+꺼져,symbol,꺼*져,1
+꺼져,choseong,ㄲㅈ,1
+꺼져,jamo_digit,ㄲㅓ져,1
+시발점,orig,시발점,0
+시발점,spaced,시 발 점,0
+시발점,symbol,시*발*점,0
+시발점,choseong,ㅅㅂㅈ,0
+시발점,jamo_digit,ㅅ1발점,0
+시발역,orig,시발역,0
+시발역,spaced,시 발 역,0
+시발역,symbol,시*발*역,0
+시발역,choseong,ㅅㅂㅇ,0
+시발역,jamo_digit,ㅅ1발역,0
+십팔번,orig,십팔번,0
+십팔번,spaced,십 팔 번,0
+십팔번,symbol,십*팔*번,0
+십팔번,choseong,ㅅㅍㅂ,0
+십팔번,jamo_digit,ㅅ1ㅂ팔번,0
+18세 이상,orig,18세 이상,0
+18세 이상,spaced,1 8 세   이 상,0
+18세 이상,symbol,1*8*세* *이*상,0
+18세 이상,choseong,18ㅅ ㅇㅅ,0
+수박씨 발라 먹기,orig,수박씨 발라 먹기,0
+수박씨 발라 먹기,spaced,수 박 씨   발 라   먹 기,0
+수박씨 발라 먹기,symbol,수*박*씨* *발*라* *먹*기,0
+수박씨 발라 먹기,choseong,ㅅㅂㅆ ㅂㄹ ㅁㄱ,0
+수박씨 발라 먹기,jamo_digit,ㅅㅜ박씨 발라 먹기,0
+병아리,orig,병아리,0
+병아리,spaced,병 아 리,0
+병아리,symbol,병*아*리,0
+병아리,choseong,ㅂㅇㄹ,0
+병아리,jamo_digit,ㅂㅕㅇ아리,0
+존중,orig,존중,0
+존중,spaced,존 중,0
+존중,symbol,존*중,0
+존중,choseong,ㅈㅈ,0
+존중,jamo_digit,ㅈㅗㄴ중,0
+지난달,orig,지난달,0
+지난달,spaced,지 난 달,0
+지난달,symbol,지*난*달,0
+지난달,choseong,ㅈㄴㄷ,0
+지난달,jamo_digit,ㅈ1난달,0

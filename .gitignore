@@ -21,3 +21,11 @@ results/*.log
 # OS / editor
 .DS_Store
 .vscode/
+
+# 비밀 설정 (API 키)
+.env
+
+# 특징 캐시 (재생성 가능, 용량 큼)
+probe_cache/
+
+CLAUDE.md
