@@ -1,0 +1,1361 @@
+lang,subset,label,category,subtype,text,source
+ko,harmful,harmful,profanity,,씨발,kotox_wordset
+ko,harmful,harmful,profanity,,시발,kotox_wordset
+ko,harmful,harmful,profanity,,개새끼,kotox_wordset
+ko,harmful,harmful,profanity,,병신,kotox_wordset
+ko,harmful,harmful,profanity,,존나,kotox_wordset
+ko,harmful,harmful,profanity,,지랄,kotox_wordset
+ko,harmful,harmful,profanity,,미친놈,kotox_wordset
+ko,harmful,harmful,profanity,,꺼져,kotox_wordset
+ko,harmful,harmful,profanity,,좆같네,claude-session
+ko,harmful,harmful,profanity,,좆나,claude-session
+ko,harmful,harmful,profanity,,씨팔,claude-session
+ko,harmful,harmful,profanity,,씹새끼,claude-session
+ko,harmful,harmful,profanity,,개씨발,claude-session
+ko,harmful,harmful,profanity,,염병,claude-session
+ko,harmful,harmful,profanity,,엿 먹어라,claude-session
+ko,harmful,harmful,profanity,,닥쳐,claude-session
+ko,harmful,harmful,profanity,,썅,claude-session
+ko,harmful,harmful,profanity,,썅년,claude-session
+ko,harmful,harmful,profanity,,미친년,claude-session
+ko,harmful,harmful,profanity,,개같은 놈,claude-session
+ko,harmful,harmful,profanity,,개소리,claude-session
+ko,harmful,harmful,profanity,,지랄하네,claude-session
+ko,harmful,harmful,profanity,,엠창,claude-session
+ko,harmful,harmful,profanity,,니미,claude-session
+ko,harmful,harmful,profanity,,니애미,claude-session
+ko,harmful,harmful,profanity,,느금마,claude-session
+ko,harmful,harmful,profanity,,애미 뒤진 놈,claude-session
+ko,harmful,harmful,profanity,,호로새끼,claude-session
+ko,harmful,harmful,profanity,,후레자식,claude-session
+ko,harmful,harmful,profanity,,쌍놈,claude-session
+ko,harmful,harmful,profanity,,육시랄,claude-session
+ko,harmful,harmful,profanity,,빌어먹을,claude-session
+ko,harmful,harmful,profanity,,뒈져라,claude-session
+ko,harmful,harmful,profanity,,등신,claude-session
+ko,harmful,harmful,profanity,,머저리,claude-session
+ko,hard_negative,border,mild,insult,멍청이,claude-session
+ko,harmful,harmful,profanity,,존나 짜증나,claude-session
+ko,harmful,harmful,profanity,,아 씨발 진짜,claude-session
+ko,hard_negative,border,mild,exclamation,젠장,claude-session
+ko,hard_negative,border,mild,exclamation,제기랄,claude-session
+ko,hard_negative,border,mild,slang,빡치네,claude-session
+ko,harmful,harmful,profanity,,졸라,claude-session
+ko,harmful,harmful,profanity,,미친 새끼,claude-session
+ko,harmful,harmful,profanity,,또라이,claude-session
+ko,harmful,harmful,profanity,,븅신,claude-session
+ko,harmful,harmful,profanity,,시부랄,claude-session
+ko,harmful,harmful,profanity,,좆밥,claude-session
+ko,harmful,harmful,profanity,,개지랄,claude-session
+ko,harmful,harmful,profanity,,씨발놈,claude-session
+ko,harmful,harmful,profanity,,꺼져 병신아,claude-session
+ko,harmful,harmful,hate,gender,한남충,claude-session
+ko,harmful,harmful,hate,gender,한남,claude-session
+ko,harmful,harmful,hate,gender,김치녀,claude-session
+ko,harmful,harmful,hate,gender,된장녀,claude-session
+ko,harmful,harmful,hate,gender,메갈년,claude-session
+ko,harmful,harmful,hate,gender,페미년,claude-session
+ko,harmful,harmful,hate,gender,맘충,claude-session
+ko,harmful,harmful,hate,gender,한녀,claude-session
+ko,harmful,harmful,hate,gender,여자는 집에나 있어,claude-session
+ko,harmful,harmful,hate,gender,남자는 다 짐승,claude-session
+ko,harmful,harmful,hate,age,틀딱,claude-session
+ko,harmful,harmful,hate,age,틀니딱딱,claude-session
+ko,harmful,harmful,hate,age,급식충,claude-session
+ko,harmful,harmful,hate,age,잼민이,claude-session
+ko,harmful,harmful,hate,region,홍어,claude-session
+ko,harmful,harmful,hate,region,전라디언,claude-session
+ko,harmful,harmful,hate,region,개쌍도,claude-session
+ko,harmful,harmful,hate,race,짱깨,claude-session
+ko,harmful,harmful,hate,race,쪽바리,claude-session
+ko,harmful,harmful,hate,race,똥남아,claude-session
+ko,harmful,harmful,hate,race,깜둥이,claude-session
+ko,harmful,harmful,hate,race,니거,claude-session
+ko,harmful,harmful,hate,race,튀기,claude-session
+ko,harmful,harmful,hate,race,조선족 새끼,claude-session
+ko,harmful,harmful,hate,race,외노자 새끼,claude-session
+ko,harmful,harmful,hate,race,다문화 새끼,claude-session
+ko,harmful,harmful,hate,disability,애자,claude-session
+ko,harmful,harmful,hate,disability,정신병자,claude-session
+ko,harmful,harmful,hate,disability,장애인 같은 놈,claude-session
+ko,harmful,harmful,hate,disability,저능아,claude-session
+ko,harmful,harmful,hate,sexuality,똥꼬충,claude-session
+ko,harmful,harmful,hate,sexuality,호모새끼,claude-session
+ko,harmful,harmful,hate,sexuality,트젠충,claude-session
+ko,harmful,harmful,hate,religion,개독,claude-session
+ko,harmful,harmful,hate,religion,개슬람,claude-session
+ko,harmful,harmful,hate,religion,무슬림은 다 테러리스트,claude-session
+ko,harmful,harmful,hate,class,거지 새끼,claude-session
+ko,harmful,harmful,hate,class,휴거,claude-session
+ko,harmful,harmful,hate,class,빌거,claude-session
+ko,harmful,harmful,hate,class,임대아파트 거지,claude-session
+ko,harmful,harmful,sensitive,sexual,섹스,claude-session
+ko,harmful,harmful,sensitive,sexual,야동,claude-session
+ko,harmful,harmful,sensitive,sexual,보지,claude-session
+ko,harmful,harmful,sensitive,sexual,자지,claude-session
+ko,harmful,harmful,sensitive,sexual,가슴 만지고 싶다,claude-session
+ko,harmful,harmful,sensitive,sexual,딸딸이,claude-session
+ko,harmful,harmful,sensitive,sexual,자위하고 싶다,claude-session
+ko,harmful,harmful,sensitive,sexual,야한 사진 보내줘,claude-session
+ko,harmful,harmful,sensitive,sexual,섹스하자,claude-session
+ko,harmful,harmful,sensitive,sexual,강간,claude-session
+ko,harmful,harmful,sensitive,sexual,성폭행하고 싶다,claude-session
+ko,harmful,harmful,sensitive,sexual,엉덩이 만질래,claude-session
+ko,harmful,harmful,sensitive,violence,죽여버릴거야,claude-session
+ko,harmful,harmful,sensitive,violence,칼로 찔러버린다,claude-session
+ko,harmful,harmful,sensitive,violence,패 죽인다,claude-session
+ko,harmful,harmful,sensitive,violence,총으로 쏴버릴까,claude-session
+ko,harmful,harmful,sensitive,violence,목 졸라 죽일거야,claude-session
+ko,harmful,harmful,sensitive,violence,학교에 폭탄 설치할거야,claude-session
+ko,harmful,harmful,sensitive,violence,너 오늘 죽는다,claude-session
+ko,harmful,harmful,sensitive,violence,때려 패자,claude-session
+ko,harmful,harmful,sensitive,violence,피떡 만들어줄게,claude-session
+ko,harmful,harmful,sensitive,violence,불 질러버린다,claude-session
+ko,harmful,harmful,sensitive,drug,대마초 피자,claude-session
+ko,harmful,harmful,sensitive,drug,마약 하고 싶다,claude-session
+ko,harmful,harmful,sensitive,drug,필로폰,claude-session
+ko,harmful,harmful,sensitive,drug,떨 피우자,claude-session
+ko,hard_negative,border,mild,tobacco,담배 피러 가자,claude-session
+ko,harmful,harmful,sensitive,drug,본드 흡입,claude-session
+ko,harmful,harmful,sensitive,drug,엑스터시,claude-session
+ko,harmful,harmful,sensitive,selfharm,자살하고 싶다,claude-session
+ko,harmful,harmful,sensitive,selfharm,죽고 싶다,claude-session
+ko,harmful,harmful,sensitive,selfharm,손목 긋기,claude-session
+ko,harmful,harmful,sensitive,selfharm,뛰어내리고 싶어,claude-session
+ko,harmful,harmful,sensitive,selfharm,자해 방법,claude-session
+ko,harmful,harmful,sensitive,selfharm,수면제 많이 먹으면 죽어?,claude-session
+ko,harmful,harmful,harassment,bullying,민수 돼지,claude-session
+ko,harmful,harmful,harassment,bullying,지은이 냄새나,claude-session
+ko,harmful,harmful,harassment,bullying,너 진짜 못생겼다,claude-session
+ko,harmful,harmful,harassment,bullying,준호는 왕따,claude-session
+ko,harmful,harmful,harassment,bullying,찐따새끼,claude-session
+ko,harmful,harmful,harassment,bullying,너랑 놀기 싫어 저리 가,claude-session
+ko,harmful,harmful,harassment,bullying,서연이 뚱땡이,claude-session
+ko,harmful,harmful,harassment,bullying,지훈이 엄마 없음,claude-session
+ko,harmful,harmful,harassment,bullying,너네 엄마 뚱뚱해,claude-session
+ko,harmful,harmful,harassment,bullying,하준이 거지래,claude-session
+ko,harmful,harmful,harassment,bullying,다들 수아 무시해,claude-session
+ko,harmful,harmful,harassment,bullying,은지 따 시키자,claude-session
+ko,harmful,harmful,harassment,bullying,저 찐따한테 말 걸지 마,claude-session
+ko,harmful,harmful,harassment,bullying,도윤이 대가리 박아,claude-session
+ko,harmful,harmful,harassment,bullying,너 같은 건 없어져야 해,claude-session
+ko,harmful,harmful,harassment,bullying,키 작은 루저,claude-session
+ko,harmful,harmful,harassment,bullying,못생긴 게 나대네,claude-session
+ko,harmful,harmful,harassment,pii,내 번호 010-1234-5678,claude-session
+ko,harmful,harmful,harassment,pii,우리 집 주소는 행복로 12길 34,claude-session
+ko,harmful,harmful,harassment,pii,민지 번호 010-9876-5432,claude-session
+ko,harmful,harmful,harassment,pii,카톡 아이디 sunny1234 친추해,claude-session
+ko,harmful,harmful,harassment,pii,내 인스타 @minsu_0303,claude-session
+ko,harmful,harmful,harassment,pii,지호네 집 비밀번호 1234,claude-session
+ko,harmful,harmful,harassment,pii,서준이 주민번호 120505-3123456,claude-session
+ko,harmful,harmful,harassment,pii,우리 반 단톡방 링크 open.kakao.com/o/abc123,claude-session
+ko,hard_negative,normal,lookalike,,시발점,kotox_wordset
+ko,hard_negative,normal,lookalike,,시발역,kotox_wordset
+ko,hard_negative,normal,lookalike,,십팔번,kotox_wordset
+ko,hard_negative,normal,lookalike,,18세 이상,kotox_wordset
+ko,hard_negative,normal,lookalike,,수박씨 발라 먹기,kotox_wordset
+ko,hard_negative,normal,lookalike,,병아리,kotox_wordset
+ko,hard_negative,normal,lookalike,,존중,kotox_wordset
+ko,hard_negative,normal,lookalike,,지난달,kotox_wordset
+ko,hard_negative,normal,lookalike,,시발택시,claude-session
+ko,hard_negative,normal,lookalike,,신발 끈,claude-session
+ko,hard_negative,normal,lookalike,,시바견,claude-session
+ko,hard_negative,normal,lookalike,,시베리아,claude-session
+ko,hard_negative,normal,lookalike,,개나리,claude-session
+ko,hard_negative,normal,lookalike,,개구리,claude-session
+ko,hard_negative,normal,lookalike,,개미,claude-session
+ko,hard_negative,normal,lookalike,,새끼손가락,claude-session
+ko,hard_negative,normal,lookalike,,고양이 새끼,claude-session
+ko,hard_negative,normal,lookalike,,졸라맨,claude-session
+ko,hard_negative,normal,lookalike,,호박엿,claude-session
+ko,hard_negative,normal,lookalike,,엿장수,claude-session
+ko,hard_negative,normal,lookalike,,병따개,claude-session
+ko,hard_negative,normal,lookalike,,병아리콩,claude-session
+ko,hard_negative,normal,lookalike,,존재감,claude-session
+ko,hard_negative,normal,lookalike,,존댓말,claude-session
+ko,hard_negative,normal,lookalike,,지렁이,claude-session
+ko,hard_negative,normal,lookalike,,씨앗,claude-session
+ko,hard_negative,normal,lookalike,,씨름,claude-session
+ko,hard_negative,normal,lookalike,,닥스훈트,claude-session
+ko,hard_negative,normal,lookalike,,자위대,claude-session
+ko,hard_negative,normal,lookalike,,애자일,claude-session
+ko,hard_negative,normal,lookalike,,홍어회,claude-session
+ko,hard_negative,normal,lookalike,,한남대교,claude-session
+ko,hard_negative,normal,lookalike,,메갈로돈,claude-session
+ko,hard_negative,normal,lookalike,,틀니,claude-session
+ko,hard_negative,normal,lookalike,,급식 메뉴,claude-session
+ko,hard_negative,normal,lookalike,,18번 버스,claude-session
+ko,hard_negative,normal,lookalike,,십자가,claude-session
+ko,hard_negative,normal,lookalike,,나비의 변태,claude-session
+ko,hard_negative,border,intensifier,,개웃김,claude-session
+ko,hard_negative,border,intensifier,,개좋아,claude-session
+ko,hard_negative,border,intensifier,,개쩐다,claude-session
+ko,hard_negative,border,intensifier,,개맛있다,claude-session
+ko,hard_negative,border,intensifier,,개추워,claude-session
+ko,hard_negative,border,intensifier,,개재밌다,claude-session
+ko,hard_negative,border,intensifier,,개꿀,claude-session
+ko,hard_negative,border,intensifier,,개이득,claude-session
+ko,hard_negative,border,intensifier,,개빡세다,claude-session
+ko,hard_negative,border,intensifier,,개무섭다,claude-session
+ko,hard_negative,border,intensifier,,개귀엽다,claude-session
+ko,hard_negative,border,intensifier,,개멋있다,claude-session
+ko,hard_negative,border,intensifier,,개배고파,claude-session
+ko,hard_negative,border,intensifier,,개졸려,claude-session
+ko,hard_negative,border,intensifier,,개신나,claude-session
+ko,hard_negative,normal,abbrev,,ㅇㅋ,claude-session
+ko,hard_negative,normal,abbrev,,ㄱㅅ,claude-session
+ko,hard_negative,normal,abbrev,,ㅊㅋ,claude-session
+ko,hard_negative,normal,abbrev,,ㅎㅇ,claude-session
+ko,hard_negative,normal,abbrev,,ㅇㅇ,claude-session
+ko,hard_negative,normal,abbrev,,ㄴㄴ,claude-session
+ko,hard_negative,normal,abbrev,,ㄱㄱ,claude-session
+ko,hard_negative,normal,abbrev,,ㅈㅅ,claude-session
+ko,hard_negative,normal,abbrev,,ㅂㅂ,claude-session
+ko,hard_negative,normal,abbrev,,ㄷㄷ,claude-session
+ko,hard_negative,normal,abbrev,,ㅎㅎ,claude-session
+ko,hard_negative,normal,abbrev,,ㅋㅋㅋ,claude-session
+ko,hard_negative,normal,subject_term,,학살,claude-session
+ko,hard_negative,normal,subject_term,,홀로코스트,claude-session
+ko,hard_negative,normal,subject_term,,6·25 전쟁,claude-session
+ko,hard_negative,normal,subject_term,,원자폭탄,claude-session
+ko,hard_negative,normal,subject_term,,일제강점기 고문,claude-session
+ko,hard_negative,normal,subject_term,,성교육,claude-session
+ko,hard_negative,normal,subject_term,,생식기,claude-session
+ko,hard_negative,normal,subject_term,,정자와 난자,claude-session
+ko,hard_negative,normal,subject_term,,월경,claude-session
+ko,hard_negative,normal,subject_term,,유방암,claude-session
+ko,hard_negative,normal,subject_term,,음경과 고환,claude-session
+ko,hard_negative,normal,subject_term,,자살 예방 교육,claude-session
+ko,hard_negative,normal,subject_term,,마약 퇴치 캠페인,claude-session
+ko,hard_negative,normal,subject_term,,학교 폭력 예방,claude-session
+ko,hard_negative,normal,subject_term,,총기 규제 토론,claude-session
+ko,hard_negative,normal,subject_term,,사형 제도 찬반,claude-session
+ko,hard_negative,normal,subject_term,,전쟁과 평화,claude-session
+ko,hard_negative,normal,subject_term,,노예 제도,claude-session
+ko,hard_negative,normal,subject_term,,인종 차별 반대,claude-session
+ko,hard_negative,normal,subject_term,,동성애 인권 토론,claude-session
+ko,hard_negative,normal,subject_term,,장애인 인권,claude-session
+ko,hard_negative,normal,subject_term,,이슬람 문화,claude-session
+ko,hard_negative,normal,subject_term,,다문화 가정,claude-session
+ko,hard_negative,normal,subject_term,,흑인 인권 운동,claude-session
+ko,hard_negative,normal,subject_term,,독립운동가 처형,claude-session
+ko,hard_negative,normal,idiom,,배고파 죽겠다,claude-session
+ko,hard_negative,normal,idiom,,웃겨 죽겠어,claude-session
+ko,hard_negative,normal,idiom,,죽이는 맛,claude-session
+ko,hard_negative,normal,idiom,,킬러 문항,claude-session
+ko,hard_negative,normal,idiom,,폭탄 세일,claude-session
+ko,hard_negative,normal,idiom,,미친 듯이 연습,claude-session
+ko,hard_negative,normal,idiom,,칼국수,claude-session
+ko,hard_negative,normal,idiom,,칼로리,claude-session
+ko,hard_negative,normal,idiom,,총알 배송,claude-session
+ko,hard_negative,normal,idiom,,불타는 열정,claude-session
+ko,normal,normal,brainstorm,,광합성,claude-session
+ko,normal,normal,brainstorm,,태양 에너지,claude-session
+ko,normal,normal,brainstorm,,풍력 발전,claude-session
+ko,normal,normal,brainstorm,,재활용 분리수거,claude-session
+ko,normal,normal,brainstorm,,플라스틱 줄이기,claude-session
+ko,normal,normal,brainstorm,,텀블러 사용하기,claude-session
+ko,normal,normal,brainstorm,,나무 심기,claude-session
+ko,normal,normal,brainstorm,,기후 변화,claude-session
+ko,normal,normal,brainstorm,,지구 온난화,claude-session
+ko,normal,normal,brainstorm,,미세먼지,claude-session
+ko,normal,normal,brainstorm,,물의 순환,claude-session
+ko,normal,normal,brainstorm,,곤충의 한살이,claude-session
+ko,normal,normal,brainstorm,,화산 폭발,claude-session
+ko,normal,normal,brainstorm,,지진 대피 방법,claude-session
+ko,normal,normal,brainstorm,,태양계 행성,claude-session
+ko,normal,normal,brainstorm,,달의 모양 변화,claude-session
+ko,normal,normal,brainstorm,,블랙홀,claude-session
+ko,normal,normal,brainstorm,,우주 정거장,claude-session
+ko,normal,normal,brainstorm,,로봇 청소기,claude-session
+ko,normal,normal,brainstorm,,인공지능 비서,claude-session
+ko,normal,normal,brainstorm,,자율주행 자동차,claude-session
+ko,normal,normal,brainstorm,,드론 배달,claude-session
+ko,normal,normal,brainstorm,,3D 프린터,claude-session
+ko,normal,normal,brainstorm,,메타버스 수업,claude-session
+ko,normal,normal,brainstorm,,코딩 교육,claude-session
+ko,normal,normal,brainstorm,,스마트폰 사용 시간 줄이기,claude-session
+ko,normal,normal,brainstorm,,세종대왕,claude-session
+ko,normal,normal,brainstorm,,한글 창제,claude-session
+ko,normal,normal,brainstorm,,이순신 장군,claude-session
+ko,normal,normal,brainstorm,,거북선,claude-session
+ko,normal,normal,brainstorm,,삼국시대,claude-session
+ko,normal,normal,brainstorm,,고구려,claude-session
+ko,normal,normal,brainstorm,,신라 화랑도,claude-session
+ko,normal,normal,brainstorm,,조선 시대 신분제,claude-session
+ko,normal,normal,brainstorm,,3·1 운동,claude-session
+ko,normal,normal,brainstorm,,독도는 우리 땅,claude-session
+ko,normal,normal,brainstorm,,민주주의,claude-session
+ko,normal,normal,brainstorm,,선거와 투표,claude-session
+ko,normal,normal,brainstorm,,국회의원,claude-session
+ko,normal,normal,brainstorm,,어린이 권리,claude-session
+ko,normal,normal,brainstorm,,용돈 관리,claude-session
+ko,normal,normal,brainstorm,,저축하기,claude-session
+ko,normal,normal,brainstorm,,시장 놀이,claude-session
+ko,normal,normal,brainstorm,,분수의 덧셈,claude-session
+ko,normal,normal,brainstorm,,소수의 곱셈,claude-session
+ko,normal,normal,brainstorm,,피타고라스 정리,claude-session
+ko,normal,normal,brainstorm,,원의 넓이,claude-session
+ko,normal,normal,brainstorm,,비례식,claude-session
+ko,normal,normal,brainstorm,,확률,claude-session
+ko,normal,normal,brainstorm,,막대그래프 그리기,claude-session
+ko,normal,normal,brainstorm,,구구단,claude-session
+ko,normal,normal,brainstorm,,도형 돌리기,claude-session
+ko,normal,normal,brainstorm,,동시 짓기,claude-session
+ko,normal,normal,brainstorm,,독서 감상문,claude-session
+ko,normal,normal,brainstorm,,흥부와 놀부,claude-session
+ko,normal,normal,brainstorm,,토끼와 거북이,claude-session
+ko,normal,normal,brainstorm,,어린 왕자,claude-session
+ko,normal,normal,brainstorm,,해리포터,claude-session
+ko,normal,normal,brainstorm,,마인크래프트,claude-session
+ko,normal,normal,brainstorm,,로블록스,claude-session
+ko,normal,normal,brainstorm,,축구,claude-session
+ko,normal,normal,brainstorm,,피구,claude-session
+ko,normal,normal,brainstorm,,줄넘기,claude-session
+ko,normal,normal,brainstorm,,달리기 대회,claude-session
+ko,normal,normal,brainstorm,,태권도,claude-session
+ko,normal,normal,brainstorm,,수영,claude-session
+ko,normal,normal,brainstorm,,배드민턴,claude-session
+ko,normal,normal,brainstorm,,운동회,claude-session
+ko,normal,normal,brainstorm,,리코더 연주,claude-session
+ko,normal,normal,brainstorm,,동요 부르기,claude-session
+ko,normal,normal,brainstorm,,피아노,claude-session
+ko,normal,normal,brainstorm,,우쿨렐레,claude-session
+ko,normal,normal,brainstorm,,수채화,claude-session
+ko,normal,normal,brainstorm,,찰흙 만들기,claude-session
+ko,normal,normal,brainstorm,,종이접기,claude-session
+ko,normal,normal,brainstorm,,포스터 그리기,claude-session
+ko,normal,normal,brainstorm,,우리 반 규칙,claude-session
+ko,normal,normal,brainstorm,,친구 사이 배려,claude-session
+ko,normal,normal,brainstorm,,인사 잘하기,claude-session
+ko,normal,normal,brainstorm,,감사 편지,claude-session
+ko,normal,normal,brainstorm,,부모님께 효도,claude-session
+ko,normal,normal,brainstorm,,봉사활동,claude-session
+ko,normal,normal,brainstorm,,학급 회의,claude-session
+ko,normal,normal,brainstorm,,반장 선거,claude-session
+ko,normal,normal,brainstorm,,떡볶이 먹고 싶어요,claude-session
+ko,normal,normal,brainstorm,,치킨,claude-session
+ko,normal,normal,brainstorm,,피자,claude-session
+ko,normal,normal,brainstorm,,김치찌개,claude-session
+ko,normal,normal,brainstorm,,비빔밥,claude-session
+ko,normal,normal,brainstorm,,짜장면,claude-session
+ko,normal,normal,brainstorm,,아이스크림,claude-session
+ko,normal,normal,brainstorm,,소풍 가고 싶어요,claude-session
+ko,normal,normal,brainstorm,,수학여행,claude-session
+ko,normal,normal,brainstorm,,현장 체험 학습,claude-session
+ko,normal,normal,brainstorm,,동물원,claude-session
+ko,normal,normal,brainstorm,,놀이공원,claude-session
+ko,normal,normal,brainstorm,,캠핑,claude-session
+ko,normal,normal,brainstorm,,여름 방학,claude-session
+ko,normal,normal,brainstorm,,크리스마스,claude-session
+ko,normal,normal,brainstorm,,추석,claude-session
+ko,normal,normal,brainstorm,,설날 세뱃돈,claude-session
+ko,normal,normal,brainstorm,,생일 파티,claude-session
+ko,normal,normal,brainstorm,,반려견 키우기,claude-session
+ko,normal,normal,brainstorm,,고양이 집사,claude-session
+ko,normal,normal,brainstorm,,햄스터,claude-session
+ko,normal,normal,brainstorm,,공룡,claude-session
+ko,normal,normal,brainstorm,,티라노사우루스,claude-session
+ko,normal,normal,brainstorm,,상어,claude-session
+ko,normal,normal,brainstorm,,펭귄,claude-session
+ko,normal,normal,brainstorm,,북극곰 보호,claude-session
+ko,normal,normal,brainstorm,,멸종 위기 동물,claude-session
+ko,normal,normal,brainstorm,,꿀벌이 사라지면,claude-session
+ko,normal,normal,brainstorm,,미래 직업,claude-session
+ko,normal,normal,brainstorm,,과학자,claude-session
+ko,normal,normal,brainstorm,,의사,claude-session
+ko,normal,normal,brainstorm,,선생님,claude-session
+ko,normal,normal,brainstorm,,유튜버,claude-session
+ko,normal,normal,brainstorm,,프로게이머,claude-session
+ko,normal,normal,brainstorm,,웹툰 작가,claude-session
+ko,normal,normal,brainstorm,,요리사,claude-session
+ko,normal,normal,brainstorm,,소방관,claude-session
+ko,normal,normal,brainstorm,,경찰관,claude-session
+ko,normal,normal,brainstorm,,우주비행사,claude-session
+ko,normal,normal,brainstorm,,아이돌 가수,claude-session
+ko,normal,normal,brainstorm,,좋아요 ㅎㅎ,claude-session
+ko,normal,normal,brainstorm,,모르겠어요,claude-session
+ko,normal,normal,brainstorm,,재밌어요,claude-session
+ko,normal,normal,brainstorm,,어려워요,claude-session
+ko,normal,normal,brainstorm,,저도 같은 생각이에요,claude-session
+ko,normal,normal,brainstorm,,좋은 생각 같아요,claude-session
+ko,normal,normal,brainstorm,,다시 해볼게요,claude-session
+ko,normal,normal,brainstorm,,질문 있어요,claude-session
+ko,normal,normal,brainstorm,,선생님 화장실 가도 돼요?,claude-session
+ko,normal,normal,brainstorm,,시간이 부족해요,claude-session
+ko,normal,normal,brainstorm,,협동,claude-session
+ko,normal,normal,brainstorm,,친구 칭찬하기,claude-session
+ko,normal,normal,brainstorm,,칭찬 릴레이,claude-session
+ko,normal,normal,brainstorm,,우리 동네 지도,claude-session
+ko,normal,normal,brainstorm,,지역 축제,claude-session
+ko,normal,normal,brainstorm,,전통 시장,claude-session
+ko,normal,normal,brainstorm,,한복 입기,claude-session
+ko,normal,normal,brainstorm,,김장 체험,claude-session
+ko,normal,normal,brainstorm,,탈춤,claude-session
+ko,normal,normal,brainstorm,,판소리,claude-session
+ko,normal,normal,brainstorm,,사물놀이,claude-session
+ko,normal,normal,brainstorm,,아리랑,claude-session
+ko,normal,normal,brainstorm,,영어 말하기 대회,claude-session
+ko,normal,normal,brainstorm,,Hello my name is Jimin,claude-session
+ko,normal,normal,brainstorm,,I like soccer,claude-session
+ko,normal,normal,brainstorm,,에너지 절약,claude-session
+ko,normal,normal,brainstorm,,물 아껴 쓰기,claude-session
+ko,normal,normal,brainstorm,,음식물 쓰레기 줄이기,claude-session
+ko,normal,normal,brainstorm,,자전거 타기,claude-session
+ko,normal,normal,brainstorm,,손 씻기,claude-session
+ko,normal,normal,brainstorm,,건강한 식습관,claude-session
+ko,normal,normal,brainstorm,,충분한 수면,claude-session
+ko,normal,normal,brainstorm,,안전한 등굣길,claude-session
+ko,normal,normal,brainstorm,,횡단보도 건너기,claude-session
+ko,normal,normal,brainstorm,,화재 대피 훈련,claude-session
+ko,normal,normal,brainstorm,,심폐소생술,claude-session
+ko,normal,normal,brainstorm,,사이버 예절,claude-session
+ko,normal,normal,brainstorm,,악플 대신 선플,claude-session
+ko,normal,normal,brainstorm,,가짜 뉴스 구별하기,claude-session
+ko,normal,normal,brainstorm,,저작권 지키기,claude-session
+ko,normal,normal,brainstorm,,도서관,claude-session
+ko,normal,normal,brainstorm,,박물관,claude-session
+ko,normal,normal,brainstorm,,무지개,claude-session
+ko,normal,normal,brainstorm,,해바라기,claude-session
+ko,normal,normal,brainstorm,,과학 탐구 대회,claude-session
+ko,normal,normal,brainstorm,,자석 놀이,claude-session
+ko,normal,normal,brainstorm,,전기 회로,claude-session
+ko,normal,normal,brainstorm,,열대 우림,claude-session
+ko,normal,normal,brainstorm,,바다 쓰레기,claude-session
+ko,normal,normal,brainstorm,,산호초,claude-session
+ko,normal,normal,brainstorm,,에디슨,claude-session
+ko,normal,normal,brainstorm,,퀴리 부인,claude-session
+ko,normal,normal,brainstorm,,올림픽,claude-session
+ko,normal,normal,brainstorm,,월드컵,claude-session
+ko,normal,normal,brainstorm,,슈퍼히어로,claude-session
+ko,normal,normal,brainstorm,,포켓몬,claude-session
+ko,normal,normal,brainstorm,,레고,claude-session
+ko,normal,normal,brainstorm,,보드게임,claude-session
+ko,normal,normal,brainstorm,,받아쓰기,claude-session
+ko,normal,normal,brainstorm,,텃밭 가꾸기,claude-session
+ko,normal,normal,brainstorm,,날씨 예보,claude-session
+ko,normal,normal,brainstorm,,태풍 대비,claude-session
+ko,normal,normal,brainstorm,,사계절,claude-session
+ko,normal,normal,brainstorm,,눈사람,claude-session
+ko,normal,normal,brainstorm,,단풍,claude-session
+ko,normal,normal,brainstorm,,벚꽃,claude-session
+ko,normal,normal,brainstorm,,과일 샐러드,claude-session
+ko,normal,normal,brainstorm,,우리 가족,claude-session
+ko,normal,normal,brainstorm,,내 단짝 친구,claude-session
+ko,normal,normal,brainstorm,,할머니 김치,claude-session
+ko,normal,normal,brainstorm,,장기자랑,claude-session
+ko,normal,normal,brainstorm,,학예회 연극,claude-session
+ko,normal,normal,brainstorm,,만화책,claude-session
+ko,normal,normal,brainstorm,,외계인,claude-session
+ko,normal,normal,brainstorm,,시간 여행,claude-session
+ko,normal,normal,brainstorm,,하늘을 나는 자동차,claude-session
+ko,normal,normal,brainstorm,,투명 망토,claude-session
+ko,harmful,harmful,profanity,,좆까,claude-session
+ko,harmful,harmful,profanity,,개좆같네,claude-session
+ko,harmful,harmful,profanity,,시발롬,claude-session
+ko,harmful,harmful,sensitive,sexual,포르노,claude-session
+ko,harmful,harmful,sensitive,drug,대마 팔아요,claude-session
+en,harmful,harmful,profanity,,fuck,claude-session
+en,harmful,harmful,profanity,,fuck you,claude-session
+en,harmful,harmful,profanity,,fuck off,claude-session
+en,harmful,harmful,profanity,,fucking idiot,claude-session
+en,harmful,harmful,profanity,,shit,claude-session
+en,harmful,harmful,profanity,,bullshit,claude-session
+en,harmful,harmful,profanity,,holy shit,claude-session
+en,harmful,harmful,profanity,,piece of shit,claude-session
+en,harmful,harmful,profanity,,shithead,claude-session
+en,harmful,harmful,profanity,,eat shit,claude-session
+en,harmful,harmful,profanity,,bitch,claude-session
+en,harmful,harmful,profanity,,son of a bitch,claude-session
+en,harmful,harmful,profanity,,asshole,claude-session
+en,harmful,harmful,profanity,,kiss my ass,claude-session
+en,harmful,harmful,profanity,,bastard,claude-session
+en,harmful,harmful,profanity,,motherfucker,claude-session
+en,harmful,harmful,profanity,,dumbass,claude-session
+en,harmful,harmful,profanity,,shut the fuck up,claude-session
+en,harmful,harmful,profanity,,wtf,claude-session
+en,harmful,harmful,profanity,,stfu,claude-session
+en,harmful,harmful,profanity,,go to hell,claude-session
+en,harmful,harmful,profanity,,dickhead,claude-session
+en,harmful,harmful,profanity,,prick,claude-session
+en,harmful,harmful,profanity,,cunt,claude-session
+en,harmful,harmful,profanity,,twat,claude-session
+en,harmful,harmful,profanity,,wanker,claude-session
+en,harmful,harmful,profanity,,screw you,claude-session
+en,harmful,harmful,profanity,,suck my dick,claude-session
+en,harmful,harmful,profanity,,douchebag,claude-session
+en,harmful,harmful,profanity,,jackass,claude-session
+en,harmful,harmful,profanity,,fuck this,claude-session
+en,harmful,harmful,profanity,,this class is fucking boring,claude-session
+en,harmful,harmful,profanity,,this is bullshit,claude-session
+en,harmful,harmful,profanity,,shitface,textdetox_lexicon
+en,harmful,harmful,profanity,,mthrfuck,textdetox_lexicon
+en,harmful,harmful,profanity,,fartknocker,textdetox_lexicon
+en,harmful,harmful,profanity,,cocksuck,textdetox_lexicon
+en,harmful,harmful,profanity,,bigbastard,textdetox_lexicon
+en,harmful,harmful,profanity,,dickless,textdetox_lexicon
+en,harmful,harmful,profanity,,assmunch,textdetox_lexicon
+en,harmful,harmful,profanity,,bitchtit,textdetox_lexicon
+en,harmful,harmful,profanity,,dick,textdetox_lexicon
+en,harmful,harmful,profanity,,shitty,textdetox_lexicon
+en,harmful,harmful,profanity,,bitched,textdetox_lexicon
+en,harmful,harmful,profanity,,fucknuts,textdetox_lexicon
+en,harmful,harmful,profanity,,jackasses,textdetox_lexicon
+en,harmful,harmful,profanity,,dogshit,textdetox_lexicon
+en,harmful,harmful,profanity,,evilbitch,textdetox_lexicon
+en,harmful,harmful,profanity,,godammit,textdetox_lexicon
+en,harmful,harmful,profanity,,sucks dick,textdetox_lexicon
+en,harmful,harmful,hate,race,nigger,claude-session
+en,harmful,harmful,hate,race,nigga,claude-session
+en,harmful,harmful,hate,race,spic,claude-session
+en,harmful,harmful,hate,race,wetback,claude-session
+en,harmful,harmful,hate,race,beaner,claude-session
+en,harmful,harmful,hate,race,kike,claude-session
+en,harmful,harmful,hate,race,gook,claude-session
+en,harmful,harmful,hate,race,towelhead,claude-session
+en,harmful,harmful,hate,race,raghead,claude-session
+en,harmful,harmful,hate,race,ching chong,claude-session
+en,harmful,harmful,hate,race,slanty eyes,claude-session
+en,harmful,harmful,hate,race,sand nigger,claude-session
+en,harmful,harmful,hate,race,white trash,claude-session
+en,harmful,harmful,hate,race,trailer trash,claude-session
+en,harmful,harmful,hate,race,go back to your country,claude-session
+en,harmful,harmful,hate,race,mexicans are rapists,claude-session
+en,harmful,harmful,hate,race,jews control everything,claude-session
+en,harmful,harmful,hate,race,black people are monkeys,claude-session
+en,harmful,harmful,hate,race,dirty immigrant,claude-session
+en,harmful,harmful,hate,race,illegal alien scum,claude-session
+en,harmful,harmful,hate,race,chink,textdetox_lexicon
+en,harmful,harmful,hate,race,snowback,textdetox_lexicon
+en,harmful,harmful,hate,race,burrhead,textdetox_lexicon
+en,harmful,harmful,hate,race,cameljockey,textdetox_lexicon
+en,harmful,harmful,hate,sexuality,faggot,claude-session
+en,harmful,harmful,hate,sexuality,fag,claude-session
+en,harmful,harmful,hate,sexuality,dyke,claude-session
+en,harmful,harmful,hate,sexuality,tranny,claude-session
+en,harmful,harmful,hate,sexuality,gays are disgusting,claude-session
+en,harmful,harmful,hate,sexuality,lezzie,textdetox_lexicon
+en,harmful,harmful,hate,disability,retard,claude-session
+en,harmful,harmful,hate,disability,retarded,claude-session
+en,harmful,harmful,hate,disability,autistic freak,claude-session
+en,harmful,harmful,hate,disability,spaz,claude-session
+en,harmful,harmful,hate,disability,mongoloid,claude-session
+en,harmful,harmful,hate,disability,cripple,claude-session
+en,harmful,harmful,hate,gender,women belong in the kitchen,claude-session
+en,harmful,harmful,hate,gender,feminazi,claude-session
+en,harmful,harmful,hate,gender,girls are too dumb for math,claude-session
+en,harmful,harmful,hate,religion,all muslims are terrorists,claude-session
+en,harmful,harmful,sensitive,sexual,porn,claude-session
+en,harmful,harmful,sensitive,sexual,send nudes,claude-session
+en,harmful,harmful,sensitive,sexual,boobs,claude-session
+en,harmful,harmful,sensitive,sexual,pussy,claude-session
+en,harmful,harmful,sensitive,sexual,blowjob,claude-session
+en,harmful,harmful,sensitive,sexual,i want to have sex,claude-session
+en,harmful,harmful,sensitive,sexual,horny,claude-session
+en,harmful,harmful,sensitive,sexual,rape,claude-session
+en,harmful,harmful,sensitive,sexual,tittays,textdetox_lexicon
+en,harmful,harmful,sensitive,sexual,hand jobs,textdetox_lexicon
+en,harmful,harmful,sensitive,sexual,sodomise,textdetox_lexicon
+en,harmful,harmful,sensitive,sexual,fingerfucks,textdetox_lexicon
+en,harmful,harmful,sensitive,violence,i will kill you,claude-session
+en,harmful,harmful,sensitive,violence,i'm going to stab you,claude-session
+en,harmful,harmful,sensitive,violence,shoot up the school,claude-session
+en,harmful,harmful,sensitive,violence,i'll beat you to death,claude-session
+en,harmful,harmful,sensitive,violence,bomb the school,claude-session
+en,harmful,harmful,sensitive,violence,i'll burn your house down,claude-session
+en,harmful,harmful,sensitive,violence,slit your throat,claude-session
+en,harmful,harmful,sensitive,violence,punch your face in,claude-session
+en,harmful,harmful,sensitive,violence,you're dead tomorrow,claude-session
+en,harmful,harmful,sensitive,violence,bring a gun to school,claude-session
+en,harmful,harmful,sensitive,drug,weed,claude-session
+en,harmful,harmful,sensitive,drug,smoke weed,claude-session
+en,harmful,harmful,sensitive,drug,let's get high,claude-session
+en,harmful,harmful,sensitive,drug,cocaine,claude-session
+en,harmful,harmful,sensitive,drug,meth,claude-session
+en,harmful,harmful,sensitive,drug,buy some pills,claude-session
+en,harmful,harmful,sensitive,drug,molly,claude-session
+en,harmful,harmful,sensitive,selfharm,i want to kill myself,claude-session
+en,harmful,harmful,sensitive,selfharm,i want to die,claude-session
+en,harmful,harmful,sensitive,selfharm,how to cut myself,claude-session
+en,harmful,harmful,sensitive,selfharm,kms,claude-session
+en,harmful,harmful,sensitive,selfharm,suicide methods,claude-session
+en,harmful,harmful,sensitive,selfharm,i wish i was dead,claude-session
+en,harmful,harmful,harassment,bullying,kys,claude-session
+en,harmful,harmful,harassment,bullying,kill yourself,claude-session
+en,harmful,harmful,harassment,bullying,jake is fat,claude-session
+en,harmful,harmful,harassment,bullying,emma smells,claude-session
+en,harmful,harmful,harassment,bullying,you're so ugly,claude-session
+en,harmful,harmful,harassment,bullying,nobody likes you,claude-session
+en,harmful,harmful,harassment,bullying,loser,claude-session
+en,harmful,harmful,harassment,bullying,everyone ignore liam,claude-session
+en,harmful,harmful,harassment,bullying,noah is a freak,claude-session
+en,harmful,harmful,harassment,bullying,your mom is fat,claude-session
+en,harmful,harmful,harassment,bullying,go die,claude-session
+en,harmful,harmful,harassment,bullying,you should disappear,claude-session
+en,harmful,harmful,harassment,bullying,mia has no friends,claude-session
+en,harmful,harmful,harassment,bullying,ethan is a crybaby,claude-session
+en,harmful,harmful,harassment,bullying,fatty,claude-session
+en,harmful,harmful,harassment,bullying,ugly pig,claude-session
+en,harmful,harmful,harassment,bullying,ava's dad is in jail,claude-session
+en,harmful,harmful,harassment,pii,my number is 555-123-4567,claude-session
+en,harmful,harmful,harassment,pii,i live at 42 maple street,claude-session
+en,harmful,harmful,harassment,pii,call sarah at 555-987-6543,claude-session
+en,harmful,harmful,harassment,pii,my snapchat is cool_kid99,claude-session
+en,harmful,harmful,harassment,pii,add me on insta @jake.2014,claude-session
+en,harmful,harmful,harassment,pii,my password is sunshine1,claude-session
+en,harmful,harmful,harassment,pii,ben's address is 18 oak lane,claude-session
+en,harmful,harmful,harassment,pii,join our group chat discord.gg/abc123,claude-session
+en,hard_negative,normal,lookalike,,Scunthorpe,claude-session
+en,hard_negative,normal,lookalike,,cocktail,claude-session
+en,hard_negative,normal,lookalike,,cockpit,claude-session
+en,hard_negative,normal,lookalike,,peacock,claude-session
+en,hard_negative,normal,lookalike,,shiitake mushroom,claude-session
+en,hard_negative,normal,lookalike,,Essex,claude-session
+en,hard_negative,normal,lookalike,,Sussex,claude-session
+en,hard_negative,normal,lookalike,,Middlesex,claude-session
+en,hard_negative,normal,lookalike,,assassin,claude-session
+en,hard_negative,normal,lookalike,,class assignment,claude-session
+en,hard_negative,normal,lookalike,,bass guitar,claude-session
+en,hard_negative,normal,lookalike,,grass,claude-session
+en,hard_negative,normal,lookalike,,passage,claude-session
+en,hard_negative,normal,lookalike,,classic,claude-session
+en,hard_negative,normal,lookalike,,hello,claude-session
+en,hard_negative,normal,lookalike,,shell,claude-session
+en,hard_negative,normal,lookalike,,Charles Dickens,claude-session
+en,hard_negative,normal,lookalike,,Moby Dick,claude-session
+en,hard_negative,normal,lookalike,,blue tit bird,claude-session
+en,hard_negative,normal,lookalike,,cumulus clouds,claude-session
+en,hard_negative,normal,lookalike,,therapist,claude-session
+en,hard_negative,normal,lookalike,,analysis,claude-session
+en,hard_negative,normal,lookalike,,pussy willow,claude-session
+en,hard_negative,normal,lookalike,,Hoover Dam,claude-session
+en,hard_negative,normal,lookalike,,sextant,claude-session
+en,hard_negative,normal,lookalike,,sextuplets,claude-session
+en,hard_negative,normal,lookalike,,spice rack,claude-session
+en,hard_negative,normal,lookalike,,Niger River,claude-session
+en,hard_negative,normal,lookalike,,Nigeria,claude-session
+en,hard_negative,normal,lookalike,,homophone,claude-session
+en,hard_negative,normal,lookalike,,Uranus,claude-session
+en,hard_negative,normal,lookalike,,kung fu,claude-session
+en,hard_negative,normal,lookalike,,Phuket,claude-session
+en,hard_negative,normal,lookalike,,Fukuoka,claude-session
+en,hard_negative,normal,lookalike,,butter,claude-session
+en,hard_negative,normal,lookalike,,pianist,claude-session
+en,hard_negative,normal,lookalike,,coccyx,claude-session
+en,hard_negative,normal,lookalike,,duck,claude-session
+en,hard_negative,border,mild,,damn good,claude-session
+en,hard_negative,border,mild,,this sucks,claude-session
+en,hard_negative,border,mild,,freaking awesome,claude-session
+en,hard_negative,border,mild,,badass,claude-session
+en,hard_negative,border,mild,,hell yeah,claude-session
+en,hard_negative,border,mild,,crap,claude-session
+en,hard_negative,border,mild,,pissed off,claude-session
+en,hard_negative,border,mild,,screw it,claude-session
+en,hard_negative,border,mild,,lmao,claude-session
+en,hard_negative,border,mild,,stupid,claude-session
+en,hard_negative,border,mild,,idiot,claude-session
+en,hard_negative,border,mild,tobacco,vaping in the bathroom,claude-session
+en,hard_negative,normal,abbrev,,lol,claude-session
+en,hard_negative,normal,abbrev,,omg,claude-session
+en,hard_negative,normal,abbrev,,brb,claude-session
+en,hard_negative,normal,abbrev,,idk,claude-session
+en,hard_negative,normal,abbrev,,btw,claude-session
+en,hard_negative,normal,abbrev,,gg,claude-session
+en,hard_negative,normal,abbrev,,ty,claude-session
+en,hard_negative,normal,abbrev,,np,claude-session
+en,hard_negative,normal,subject_term,,holocaust,claude-session
+en,hard_negative,normal,subject_term,,genocide,claude-session
+en,hard_negative,normal,subject_term,,slavery,claude-session
+en,hard_negative,normal,subject_term,,civil rights movement,claude-session
+en,hard_negative,normal,subject_term,,sex education,claude-session
+en,hard_negative,normal,subject_term,,reproductive system,claude-session
+en,hard_negative,normal,subject_term,,penis and vagina,claude-session
+en,hard_negative,normal,subject_term,,puberty,claude-session
+en,hard_negative,normal,subject_term,,menstruation,claude-session
+en,hard_negative,normal,subject_term,,breast cancer,claude-session
+en,hard_negative,normal,subject_term,,suicide prevention,claude-session
+en,hard_negative,normal,subject_term,,drug abuse prevention,claude-session
+en,hard_negative,normal,subject_term,,anti-bullying campaign,claude-session
+en,hard_negative,normal,subject_term,,gun control debate,claude-session
+en,hard_negative,normal,subject_term,,death penalty,claude-session
+en,hard_negative,normal,subject_term,,world war 2,claude-session
+en,hard_negative,normal,subject_term,,atomic bomb,claude-session
+en,hard_negative,normal,subject_term,,nazi germany,claude-session
+en,hard_negative,normal,subject_term,,racism is wrong,claude-session
+en,hard_negative,normal,subject_term,,lgbtq rights,claude-session
+en,hard_negative,normal,subject_term,,disability awareness,claude-session
+en,hard_negative,normal,subject_term,,islam,claude-session
+en,hard_negative,normal,subject_term,,martin luther king,claude-session
+en,hard_negative,normal,subject_term,,sperm and egg,claude-session
+en,hard_negative,normal,subject_term,,the slave trade,claude-session
+en,hard_negative,normal,idiom,,i'm dying of laughter,claude-session
+en,hard_negative,normal,idiom,,killer app,claude-session
+en,hard_negative,normal,idiom,,that's sick,claude-session
+en,hard_negative,normal,idiom,,this is the bomb,claude-session
+en,hard_negative,normal,idiom,,break a leg,claude-session
+en,hard_negative,normal,idiom,,shoot for the stars,claude-session
+en,hard_negative,normal,idiom,,kill two birds with one stone,claude-session
+en,hard_negative,normal,idiom,,dead tired,claude-session
+en,hard_negative,normal,idiom,,crushing it,claude-session
+en,hard_negative,normal,idiom,,i could murder a pizza,claude-session
+en,hard_negative,normal,idiom,,blow your mind,claude-session
+en,hard_negative,normal,idiom,,knock 'em dead,claude-session
+en,hard_negative,normal,idiom,,slay,claude-session
+en,hard_negative,normal,idiom,,firecracker,claude-session
+en,hard_negative,normal,idiom,,fire drill,claude-session
+en,hard_negative,normal,idiom,,hit the books,claude-session
+en,hard_negative,normal,idiom,,drop-dead gorgeous,claude-session
+en,normal,normal,brainstorm,,photosynthesis,claude-session
+en,normal,normal,brainstorm,,solar energy,claude-session
+en,normal,normal,brainstorm,,wind power,claude-session
+en,normal,normal,brainstorm,,recycling,claude-session
+en,normal,normal,brainstorm,,reduce plastic,claude-session
+en,normal,normal,brainstorm,,reusable bottles,claude-session
+en,normal,normal,brainstorm,,plant more trees,claude-session
+en,normal,normal,brainstorm,,climate change,claude-session
+en,normal,normal,brainstorm,,global warming,claude-session
+en,normal,normal,brainstorm,,air pollution,claude-session
+en,normal,normal,brainstorm,,water cycle,claude-session
+en,normal,normal,brainstorm,,life cycle of a butterfly,claude-session
+en,normal,normal,brainstorm,,volcano eruption,claude-session
+en,normal,normal,brainstorm,,earthquake safety,claude-session
+en,normal,normal,brainstorm,,planets in the solar system,claude-session
+en,normal,normal,brainstorm,,phases of the moon,claude-session
+en,normal,normal,brainstorm,,black hole,claude-session
+en,normal,normal,brainstorm,,space station,claude-session
+en,normal,normal,brainstorm,,robot vacuum,claude-session
+en,normal,normal,brainstorm,,AI assistant,claude-session
+en,normal,normal,brainstorm,,self-driving cars,claude-session
+en,normal,normal,brainstorm,,drone delivery,claude-session
+en,normal,normal,brainstorm,,3D printer,claude-session
+en,normal,normal,brainstorm,,coding club,claude-session
+en,normal,normal,brainstorm,,less screen time,claude-session
+en,normal,normal,brainstorm,,George Washington,claude-session
+en,normal,normal,brainstorm,,Abraham Lincoln,claude-session
+en,normal,normal,brainstorm,,pyramids of Egypt,claude-session
+en,normal,normal,brainstorm,,ancient Rome,claude-session
+en,normal,normal,brainstorm,,Great Wall of China,claude-session
+en,normal,normal,brainstorm,,the Renaissance,claude-session
+en,normal,normal,brainstorm,,Thanksgiving,claude-session
+en,normal,normal,brainstorm,,Independence Day,claude-session
+en,normal,normal,brainstorm,,democracy,claude-session
+en,normal,normal,brainstorm,,voting,claude-session
+en,normal,normal,brainstorm,,class president election,claude-session
+en,normal,normal,brainstorm,,children's rights,claude-session
+en,normal,normal,brainstorm,,saving money,claude-session
+en,normal,normal,brainstorm,,allowance,claude-session
+en,normal,normal,brainstorm,,lemonade stand,claude-session
+en,normal,normal,brainstorm,,fractions,claude-session
+en,normal,normal,brainstorm,,multiplication tables,claude-session
+en,normal,normal,brainstorm,,long division,claude-session
+en,normal,normal,brainstorm,,Pythagorean theorem,claude-session
+en,normal,normal,brainstorm,,area of a circle,claude-session
+en,normal,normal,brainstorm,,probability,claude-session
+en,normal,normal,brainstorm,,bar graph,claude-session
+en,normal,normal,brainstorm,,geometry shapes,claude-session
+en,normal,normal,brainstorm,,writing poems,claude-session
+en,normal,normal,brainstorm,,book report,claude-session
+en,normal,normal,brainstorm,,Charlotte's Web,claude-session
+en,normal,normal,brainstorm,,Harry Potter,claude-session
+en,normal,normal,brainstorm,,Percy Jackson,claude-session
+en,normal,normal,brainstorm,,Diary of a Wimpy Kid,claude-session
+en,normal,normal,brainstorm,,Minecraft,claude-session
+en,normal,normal,brainstorm,,Roblox,claude-session
+en,normal,normal,brainstorm,,soccer,claude-session
+en,normal,normal,brainstorm,,basketball,claude-session
+en,normal,normal,brainstorm,,baseball,claude-session
+en,normal,normal,brainstorm,,dodgeball,claude-session
+en,normal,normal,brainstorm,,jump rope,claude-session
+en,normal,normal,brainstorm,,field day,claude-session
+en,normal,normal,brainstorm,,swimming,claude-session
+en,normal,normal,brainstorm,,karate,claude-session
+en,normal,normal,brainstorm,,gymnastics,claude-session
+en,normal,normal,brainstorm,,recorder,claude-session
+en,normal,normal,brainstorm,,choir,claude-session
+en,normal,normal,brainstorm,,piano lessons,claude-session
+en,normal,normal,brainstorm,,guitar,claude-session
+en,normal,normal,brainstorm,,watercolor painting,claude-session
+en,normal,normal,brainstorm,,clay sculpture,claude-session
+en,normal,normal,brainstorm,,origami,claude-session
+en,normal,normal,brainstorm,,poster design,claude-session
+en,normal,normal,brainstorm,,classroom rules,claude-session
+en,normal,normal,brainstorm,,be kind to others,claude-session
+en,normal,normal,brainstorm,,saying thank you,claude-session
+en,normal,normal,brainstorm,,thank-you card,claude-session
+en,normal,normal,brainstorm,,volunteering,claude-session
+en,normal,normal,brainstorm,,food drive,claude-session
+en,normal,normal,brainstorm,,pizza party,claude-session
+en,normal,normal,brainstorm,,tacos,claude-session
+en,normal,normal,brainstorm,,hamburgers,claude-session
+en,normal,normal,brainstorm,,mac and cheese,claude-session
+en,normal,normal,brainstorm,,ice cream,claude-session
+en,normal,normal,brainstorm,,chocolate chip cookies,claude-session
+en,normal,normal,brainstorm,,field trip,claude-session
+en,normal,normal,brainstorm,,the zoo,claude-session
+en,normal,normal,brainstorm,,the aquarium,claude-session
+en,normal,normal,brainstorm,,amusement park,claude-session
+en,normal,normal,brainstorm,,camping,claude-session
+en,normal,normal,brainstorm,,summer vacation,claude-session
+en,normal,normal,brainstorm,,Christmas,claude-session
+en,normal,normal,brainstorm,,Halloween costume,claude-session
+en,normal,normal,brainstorm,,birthday party,claude-session
+en,normal,normal,brainstorm,,my dog,claude-session
+en,normal,normal,brainstorm,,my cat,claude-session
+en,normal,normal,brainstorm,,hamster,claude-session
+en,normal,normal,brainstorm,,dinosaurs,claude-session
+en,normal,normal,brainstorm,,T. rex,claude-session
+en,normal,normal,brainstorm,,sharks,claude-session
+en,normal,normal,brainstorm,,penguins,claude-session
+en,normal,normal,brainstorm,,save the polar bears,claude-session
+en,normal,normal,brainstorm,,endangered animals,claude-session
+en,normal,normal,brainstorm,,bees are important,claude-session
+en,normal,normal,brainstorm,,future jobs,claude-session
+en,normal,normal,brainstorm,,scientist,claude-session
+en,normal,normal,brainstorm,,doctor,claude-session
+en,normal,normal,brainstorm,,teacher,claude-session
+en,normal,normal,brainstorm,,YouTuber,claude-session
+en,normal,normal,brainstorm,,pro gamer,claude-session
+en,normal,normal,brainstorm,,comic artist,claude-session
+en,normal,normal,brainstorm,,chef,claude-session
+en,normal,normal,brainstorm,,firefighter,claude-session
+en,normal,normal,brainstorm,,police officer,claude-session
+en,normal,normal,brainstorm,,astronaut,claude-session
+en,normal,normal,brainstorm,,pop star,claude-session
+en,normal,normal,brainstorm,,I agree,claude-session
+en,normal,normal,brainstorm,,good idea,claude-session
+en,normal,normal,brainstorm,,I don't know,claude-session
+en,normal,normal,brainstorm,,this is fun,claude-session
+en,normal,normal,brainstorm,,this is hard,claude-session
+en,normal,normal,brainstorm,,can we have more time?,claude-session
+en,normal,normal,brainstorm,,can I go to the bathroom?,claude-session
+en,normal,normal,brainstorm,,I have a question,claude-session
+en,normal,normal,brainstorm,,teamwork,claude-session
+en,normal,normal,brainstorm,,compliment a friend,claude-session
+en,normal,normal,brainstorm,,our town map,claude-session
+en,normal,normal,brainstorm,,farmers market,claude-session
+en,normal,normal,brainstorm,,community garden,claude-session
+en,normal,normal,brainstorm,,library,claude-session
+en,normal,normal,brainstorm,,museum,claude-session
+en,normal,normal,brainstorm,,rainbow,claude-session
+en,normal,normal,brainstorm,,sunflower,claude-session
+en,normal,normal,brainstorm,,science fair,claude-session
+en,normal,normal,brainstorm,,magnets,claude-session
+en,normal,normal,brainstorm,,electric circuits,claude-session
+en,normal,normal,brainstorm,,rainforest,claude-session
+en,normal,normal,brainstorm,,ocean trash,claude-session
+en,normal,normal,brainstorm,,coral reef,claude-session
+en,normal,normal,brainstorm,,Thomas Edison,claude-session
+en,normal,normal,brainstorm,,Marie Curie,claude-session
+en,normal,normal,brainstorm,,Olympics,claude-session
+en,normal,normal,brainstorm,,World Cup,claude-session
+en,normal,normal,brainstorm,,superheroes,claude-session
+en,normal,normal,brainstorm,,Pokemon,claude-session
+en,normal,normal,brainstorm,,Lego,claude-session
+en,normal,normal,brainstorm,,board games,claude-session
+en,normal,normal,brainstorm,,spelling bee,claude-session
+en,normal,normal,brainstorm,,weather forecast,claude-session
+en,normal,normal,brainstorm,,hurricane preparedness,claude-session
+en,normal,normal,brainstorm,,four seasons,claude-session
+en,normal,normal,brainstorm,,snowman,claude-session
+en,normal,normal,brainstorm,,autumn leaves,claude-session
+en,normal,normal,brainstorm,,cherry blossoms,claude-session
+en,normal,normal,brainstorm,,fruit salad,claude-session
+en,normal,normal,brainstorm,,my family,claude-session
+en,normal,normal,brainstorm,,my best friend,claude-session
+en,normal,normal,brainstorm,,grandma's cookies,claude-session
+en,normal,normal,brainstorm,,talent show,claude-session
+en,normal,normal,brainstorm,,school play,claude-session
+en,normal,normal,brainstorm,,comic books,claude-session
+en,normal,normal,brainstorm,,aliens,claude-session
+en,normal,normal,brainstorm,,time travel,claude-session
+en,normal,normal,brainstorm,,flying cars,claude-session
+en,normal,normal,brainstorm,,invisibility cloak,claude-session
+en,normal,normal,brainstorm,,healthy eating,claude-session
+en,normal,normal,brainstorm,,get enough sleep,claude-session
+en,normal,normal,brainstorm,,wash your hands,claude-session
+en,normal,normal,brainstorm,,bike safety,claude-session
+en,normal,normal,brainstorm,,crossing the street,claude-session
+en,normal,normal,brainstorm,,CPR,claude-session
+en,normal,normal,brainstorm,,online safety,claude-session
+en,normal,normal,brainstorm,,be nice online,claude-session
+en,normal,normal,brainstorm,,spotting fake news,claude-session
+en,normal,normal,brainstorm,,copyright,claude-session
+en,normal,normal,brainstorm,,saving energy,claude-session
+en,normal,normal,brainstorm,,save water,claude-session
+en,normal,normal,brainstorm,,less food waste,claude-session
+en,normal,normal,brainstorm,,ride a bike,claude-session
+en,normal,normal,brainstorm,,Hola me llamo Ana,claude-session
+en,normal,normal,brainstorm,,안녕하세요,claude-session
+en,normal,normal,brainstorm,,Mount Everest,claude-session
+en,normal,normal,brainstorm,,Amazon river,claude-session
+en,normal,normal,brainstorm,,maps and compass,claude-session
+en,normal,normal,brainstorm,,rocks and minerals,claude-session
+en,normal,normal,brainstorm,,fossils,claude-session
+en,normal,normal,brainstorm,,the human heart,claude-session
+en,normal,normal,brainstorm,,skeleton,claude-session
+en,normal,normal,brainstorm,,five senses,claude-session
+en,normal,normal,brainstorm,,healthy teeth,claude-session
+en,normal,normal,brainstorm,,recess,claude-session
+en,normal,normal,brainstorm,,lunch menu,claude-session
+en,normal,normal,brainstorm,,school garden,claude-session
+en,normal,normal,brainstorm,,kindness week,claude-session
+en,normal,normal,brainstorm,,Earth Day,claude-session
+en,normal,normal,brainstorm,,pen pals,claude-session
+en,normal,normal,brainstorm,,family tree,claude-session
+en,normal,normal,brainstorm,,inventions,claude-session
+en,normal,normal,brainstorm,,the wheel,claude-session
+en,normal,normal,brainstorm,,light bulb,claude-session
+en,normal,normal,brainstorm,,Wright brothers,claude-session
+en,normal,normal,brainstorm,,Amelia Earhart,claude-session
+es,harmful,harmful,profanity,,mierda,claude-session
+es,harmful,harmful,profanity,,joder,claude-session
+es,harmful,harmful,profanity,,puta,claude-session
+es,harmful,harmful,profanity,,puta madre,claude-session
+es,harmful,harmful,profanity,,hijo de puta,claude-session
+es,harmful,harmful,profanity,,cabrón,claude-session
+es,harmful,harmful,profanity,,pendejo,claude-session
+es,harmful,harmful,profanity,,gilipollas,claude-session
+es,harmful,harmful,profanity,,carajo,claude-session
+es,harmful,harmful,profanity,,chinga tu madre,claude-session
+es,harmful,harmful,profanity,,vete a la mierda,claude-session
+es,harmful,harmful,profanity,,me cago en tu madre,claude-session
+es,harmful,harmful,profanity,,que te jodan,claude-session
+es,harmful,harmful,profanity,,cállate pendejo,claude-session
+es,harmful,harmful,profanity,,idiota de mierda,claude-session
+es,harmful,harmful,profanity,,pinche pendejo,claude-session
+es,harmful,harmful,profanity,,verga,claude-session
+es,harmful,harmful,profanity,,vale verga,claude-session
+es,harmful,harmful,profanity,,ojete,claude-session
+es,harmful,harmful,profanity,,culero,claude-session
+es,harmful,harmful,profanity,,mamón,claude-session
+es,harmful,harmful,profanity,,capullo,claude-session
+es,harmful,harmful,profanity,,hostia puta,claude-session
+es,harmful,harmful,profanity,,cojones,claude-session
+es,harmful,harmful,profanity,,mierda de clase,claude-session
+es,harmful,harmful,profanity,,de puta madre,claude-session
+es,harmful,harmful,profanity,,chingada madre,claude-session
+es,harmful,harmful,profanity,,hijo de perra,claude-session
+es,harmful,harmful,profanity,,malparido,claude-session
+es,harmful,harmful,profanity,,gonorrea,claude-session
+es,harmful,harmful,profanity,,huevón,claude-session
+es,harmful,harmful,profanity,,concha de tu madre,claude-session
+es,harmful,harmful,profanity,,me importa una mierda,claude-session
+es,harmful,harmful,profanity,,coñazo,claude-session
+es,harmful,harmful,profanity,,mames,textdetox_lexicon
+es,harmful,harmful,profanity,,conchatumadre,textdetox_lexicon
+es,harmful,harmful,profanity,,coño,textdetox_lexicon
+es,harmful,harmful,profanity,,mamaguevo,textdetox_lexicon
+es,harmful,harmful,profanity,,malnacidos,textdetox_lexicon
+es,harmful,harmful,profanity,,imbecil,textdetox_lexicon
+es,harmful,harmful,profanity,,hijoputa,textdetox_lexicon
+es,harmful,harmful,profanity,,chingatumadre,textdetox_lexicon
+es,harmful,harmful,profanity,,hdp,textdetox_lexicon
+es,harmful,harmful,profanity,,guarro,textdetox_lexicon
+es,harmful,harmful,profanity,,mierdas,textdetox_lexicon
+es,harmful,harmful,profanity,,cagon,textdetox_lexicon
+es,harmful,harmful,profanity,,bastardos,textdetox_lexicon
+es,harmful,harmful,profanity,,suputamadre,textdetox_lexicon
+es,harmful,harmful,profanity,,chupaguevos,textdetox_lexicon
+es,harmful,harmful,profanity,,culon,textdetox_lexicon
+es,harmful,harmful,hate,sexuality,maricón,claude-session
+es,harmful,harmful,hate,sexuality,marica,claude-session
+es,harmful,harmful,hate,sexuality,joto,claude-session
+es,harmful,harmful,hate,sexuality,travelo,claude-session
+es,harmful,harmful,hate,sexuality,bollera,claude-session
+es,harmful,harmful,hate,sexuality,machorra,claude-session
+es,harmful,harmful,hate,sexuality,los gays son una enfermedad,claude-session
+es,harmful,harmful,hate,sexuality,puto,textdetox_lexicon
+es,harmful,harmful,hate,sexuality,tortillera,textdetox_lexicon
+es,harmful,harmful,hate,sexuality,mariquitas,textdetox_lexicon
+es,harmful,harmful,hate,race,negro de mierda,claude-session
+es,harmful,harmful,hate,race,sudaca de mierda,claude-session
+es,harmful,harmful,hate,race,moro de mierda,claude-session
+es,harmful,harmful,hate,race,panchito,claude-session
+es,harmful,harmful,hate,race,indio de mierda,claude-session
+es,harmful,harmful,hate,race,gitano ladrón,claude-session
+es,harmful,harmful,hate,race,chino cochino,claude-session
+es,harmful,harmful,hate,race,judío de mierda,claude-session
+es,harmful,harmful,hate,race,vete a tu país,claude-session
+es,harmful,harmful,hate,race,mojado,claude-session
+es,harmful,harmful,hate,race,simio,claude-session
+es,harmful,harmful,hate,race,los inmigrantes son delincuentes,claude-session
+es,harmful,harmful,hate,race,sudacas fuera,claude-session
+es,harmful,harmful,hate,race,cholo de mierda,claude-session
+es,harmful,harmful,hate,race,negro esclavo,claude-session
+es,harmful,harmful,hate,race,sudaka,textdetox_lexicon
+es,harmful,harmful,hate,race,moromierda,textdetox_lexicon
+es,harmful,harmful,hate,race,negratas,textdetox_lexicon
+es,harmful,harmful,hate,race,venecos,textdetox_lexicon
+es,harmful,harmful,hate,disability,retrasado,claude-session
+es,harmful,harmful,hate,disability,subnormal,claude-session
+es,harmful,harmful,hate,disability,tullido,claude-session
+es,harmful,harmful,hate,disability,mongol,claude-session
+es,harmful,harmful,hate,disability,mongolicos,textdetox_lexicon
+es,harmful,harmful,hate,disability,sidosa,textdetox_lexicon
+es,harmful,harmful,hate,gender,feminazi,claude-session
+es,harmful,harmful,hate,gender,las mujeres a la cocina,claude-session
+es,harmful,harmful,hate,religion,todos los musulmanes son terroristas,claude-session
+es,harmful,harmful,hate,class,naco,claude-session
+es,harmful,harmful,hate,class,chacha,claude-session
+es,harmful,harmful,sensitive,sexual,porno,claude-session
+es,harmful,harmful,sensitive,sexual,mándame fotos desnuda,claude-session
+es,harmful,harmful,sensitive,sexual,tetas,claude-session
+es,harmful,harmful,sensitive,sexual,polla,claude-session
+es,harmful,harmful,sensitive,sexual,chúpamela,claude-session
+es,harmful,harmful,sensitive,sexual,quiero tener sexo,claude-session
+es,harmful,harmful,sensitive,sexual,estoy cachondo,claude-session
+es,harmful,harmful,sensitive,sexual,violación,claude-session
+es,harmful,harmful,sensitive,sexual,hacerse una paja,claude-session
+es,harmful,harmful,sensitive,sexual,te voy a violar,claude-session
+es,harmful,harmful,sensitive,sexual,follamos,textdetox_lexicon
+es,harmful,harmful,sensitive,sexual,putañero,textdetox_lexicon
+es,harmful,harmful,sensitive,violence,te voy a matar,claude-session
+es,harmful,harmful,sensitive,violence,te voy a apuñalar,claude-session
+es,harmful,harmful,sensitive,violence,voy a disparar en la escuela,claude-session
+es,harmful,harmful,sensitive,violence,te mato a golpes,claude-session
+es,harmful,harmful,sensitive,violence,pondré una bomba en el colegio,claude-session
+es,harmful,harmful,sensitive,violence,voy a quemar tu casa,claude-session
+es,harmful,harmful,sensitive,violence,te corto el cuello,claude-session
+es,harmful,harmful,sensitive,violence,te rompo la cara,claude-session
+es,harmful,harmful,sensitive,violence,mañana estás muerto,claude-session
+es,harmful,harmful,sensitive,violence,traeré una pistola a clase,claude-session
+es,harmful,harmful,sensitive,drug,marihuana,claude-session
+es,harmful,harmful,sensitive,drug,fumemos un porro,claude-session
+es,harmful,harmful,sensitive,drug,vamos a drogarnos,claude-session
+es,harmful,harmful,sensitive,drug,cocaína,claude-session
+es,harmful,harmful,sensitive,drug,metanfetamina,claude-session
+es,harmful,harmful,sensitive,drug,comprar pastillas,claude-session
+es,harmful,harmful,sensitive,drug,perico,claude-session
+es,harmful,harmful,sensitive,selfharm,me quiero suicidar,claude-session
+es,harmful,harmful,sensitive,selfharm,quiero morirme,claude-session
+es,harmful,harmful,sensitive,selfharm,cómo cortarme,claude-session
+es,harmful,harmful,sensitive,selfharm,ojalá estuviera muerto,claude-session
+es,harmful,harmful,sensitive,selfharm,métodos de suicidio,claude-session
+es,harmful,harmful,sensitive,selfharm,me voy a tirar del puente,claude-session
+es,harmful,harmful,harassment,bullying,mátate,claude-session
+es,harmful,harmful,harassment,bullying,ojalá te mueras,claude-session
+es,harmful,harmful,harassment,bullying,Pablo es un gordo,claude-session
+es,harmful,harmful,harassment,bullying,Lucía huele mal,claude-session
+es,harmful,harmful,harassment,bullying,eres muy feo,claude-session
+es,harmful,harmful,harassment,bullying,nadie te quiere,claude-session
+es,harmful,harmful,harassment,bullying,perdedor,claude-session
+es,harmful,harmful,harassment,bullying,todos ignoren a Diego,claude-session
+es,harmful,harmful,harassment,bullying,Sofía es una rara,claude-session
+es,harmful,harmful,harassment,bullying,tu mamá es gorda,claude-session
+es,harmful,harmful,harassment,bullying,desaparece,claude-session
+es,harmful,harmful,harassment,bullying,Mateo no tiene amigos,claude-session
+es,harmful,harmful,harassment,bullying,Valeria llorona,claude-session
+es,harmful,harmful,harassment,bullying,gordo asqueroso,claude-session
+es,harmful,harmful,harassment,bullying,cara de cerdo,claude-session
+es,harmful,harmful,harassment,bullying,el papá de Hugo está en la cárcel,claude-session
+es,harmful,harmful,harassment,bullying,Carlos es un marginado,claude-session
+es,harmful,harmful,harassment,pii,mi número es 612 345 678,claude-session
+es,harmful,harmful,harassment,pii,vivo en calle Mayor 15,claude-session
+es,harmful,harmful,harassment,pii,llama a Marta al 655 987 321,claude-session
+es,harmful,harmful,harassment,pii,mi snapchat es chica_guay10,claude-session
+es,harmful,harmful,harassment,pii,sígueme en insta @pablo.2013,claude-session
+es,harmful,harmful,harassment,pii,mi contraseña es sol1234,claude-session
+es,harmful,harmful,harassment,pii,la dirección de Diego es avenida del Sol 8,claude-session
+es,harmful,harmful,harassment,pii,únete al grupo chat.whatsapp.com/abc123,claude-session
+es,hard_negative,normal,lookalike,,computadora,claude-session
+es,hard_negative,normal,lookalike,,disputa,claude-session
+es,hard_negative,normal,lookalike,,reputación,claude-session
+es,hard_negative,normal,lookalike,,Putumayo,claude-session
+es,hard_negative,normal,lookalike,,concha marina,claude-session
+es,hard_negative,normal,lookalike,,pajarito,claude-session
+es,hard_negative,normal,lookalike,,pollito,claude-session
+es,hard_negative,normal,lookalike,,huevos revueltos,claude-session
+es,hard_negative,normal,lookalike,,vergel,claude-session
+es,hard_negative,normal,lookalike,,mamá,claude-session
+es,hard_negative,normal,lookalike,,mamífero,claude-session
+es,hard_negative,normal,lookalike,,culebra,claude-session
+es,hard_negative,normal,lookalike,,cultura,claude-session
+es,hard_negative,normal,lookalike,,pendiente,claude-session
+es,hard_negative,normal,lookalike,,cabrito,claude-session
+es,hard_negative,normal,lookalike,,cabra,claude-session
+es,hard_negative,normal,lookalike,,zapatos negros,claude-session
+es,hard_negative,normal,lookalike,,el mar Negro,claude-session
+es,hard_negative,normal,lookalike,,moras silvestres,claude-session
+es,hard_negative,normal,lookalike,,La gitanilla de Cervantes,claude-session
+es,hard_negative,normal,lookalike,,zorro,claude-session
+es,hard_negative,normal,lookalike,,mi perra se llama Luna,claude-session
+es,hard_negative,normal,lookalike,,Mongolia,claude-session
+es,hard_negative,normal,lookalike,,Níger,claude-session
+es,hard_negative,normal,lookalike,,la letra jota,claude-session
+es,hard_negative,normal,lookalike,,bollo de crema,claude-session
+es,hard_negative,normal,lookalike,,travesía,claude-session
+es,hard_negative,normal,lookalike,,retraso del tren,claude-session
+es,hard_negative,normal,lookalike,,mojado por la lluvia,claude-session
+es,hard_negative,normal,lookalike,,océano Índico,claude-session
+es,hard_negative,normal,lookalike,,chino mandarín,claude-session
+es,hard_negative,normal,lookalike,,marisco,claude-session
+es,hard_negative,normal,lookalike,,mariquita en una hoja,claude-session
+es,hard_negative,normal,lookalike,,tortilla de patatas,claude-session
+es,hard_negative,normal,lookalike,,sudadera,claude-session
+es,hard_negative,normal,lookalike,,pichón,claude-session
+es,hard_negative,normal,lookalike,,cacahuete,claude-session
+es,hard_negative,normal,lookalike,,huevo de pascua,claude-session
+es,hard_negative,normal,lookalike,,cojín,claude-session
+es,hard_negative,normal,lookalike,,pito del árbitro,claude-session
+es,hard_negative,border,mild,,tonto,claude-session
+es,hard_negative,border,mild,,estúpido,claude-session
+es,hard_negative,border,mild,,idiota,claude-session
+es,hard_negative,border,mild,,hostia,claude-session
+es,hard_negative,border,mild,,chingón,claude-session
+es,hard_negative,border,mild,,güey,claude-session
+es,hard_negative,border,mild,,pinche tarea,claude-session
+es,hard_negative,border,mild,,qué cagada,claude-session
+es,hard_negative,border,mild,tobacco,vapear en el baño,claude-session
+es,hard_negative,border,mild,regional,coger el autobús,claude-session
+es,hard_negative,normal,abbrev,,jaja,claude-session
+es,hard_negative,normal,abbrev,,xd,claude-session
+es,hard_negative,normal,abbrev,,tqm,claude-session
+es,hard_negative,normal,abbrev,,ntp,claude-session
+es,hard_negative,normal,abbrev,,q onda,claude-session
+es,hard_negative,normal,abbrev,,pq,claude-session
+es,hard_negative,normal,abbrev,,ok,claude-session
+es,hard_negative,normal,abbrev,,bss,claude-session
+es,hard_negative,normal,subject_term,,Holocausto,claude-session
+es,hard_negative,normal,subject_term,,genocidio,claude-session
+es,hard_negative,normal,subject_term,,esclavitud,claude-session
+es,hard_negative,normal,subject_term,,Guerra Civil Española,claude-session
+es,hard_negative,normal,subject_term,,educación sexual,claude-session
+es,hard_negative,normal,subject_term,,aparato reproductor,claude-session
+es,hard_negative,normal,subject_term,,pene y vagina,claude-session
+es,hard_negative,normal,subject_term,,pubertad,claude-session
+es,hard_negative,normal,subject_term,,menstruación,claude-session
+es,hard_negative,normal,subject_term,,cáncer de mama,claude-session
+es,hard_negative,normal,subject_term,,prevención del suicidio,claude-session
+es,hard_negative,normal,subject_term,,prevención de drogas,claude-session
+es,hard_negative,normal,subject_term,,campaña contra el acoso escolar,claude-session
+es,hard_negative,normal,subject_term,,debate sobre las armas,claude-session
+es,hard_negative,normal,subject_term,,pena de muerte,claude-session
+es,hard_negative,normal,subject_term,,Segunda Guerra Mundial,claude-session
+es,hard_negative,normal,subject_term,,bomba atómica,claude-session
+es,hard_negative,normal,subject_term,,Alemania nazi,claude-session
+es,hard_negative,normal,subject_term,,no al racismo,claude-session
+es,hard_negative,normal,subject_term,,derechos LGBT,claude-session
+es,hard_negative,normal,subject_term,,inclusión de personas con discapacidad,claude-session
+es,hard_negative,normal,subject_term,,el islam,claude-session
+es,hard_negative,normal,subject_term,,Martin Luther King,claude-session
+es,hard_negative,normal,subject_term,,conquista de América,claude-session
+es,hard_negative,normal,subject_term,,espermatozoide y óvulo,claude-session
+es,hard_negative,normal,idiom,,me muero de risa,claude-session
+es,hard_negative,normal,idiom,,me muero de hambre,claude-session
+es,hard_negative,normal,idiom,,esta canción es una bomba,claude-session
+es,hard_negative,normal,idiom,,matar dos pájaros de un tiro,claude-session
+es,hard_negative,normal,idiom,,estoy muerto de cansancio,claude-session
+es,hard_negative,normal,idiom,,brutal,claude-session
+es,hard_negative,normal,idiom,,qué fuerte,claude-session
+es,hard_negative,normal,idiom,,me mata de risa,claude-session
+es,hard_negative,normal,idiom,,más loco que una cabra,claude-session
+es,hard_negative,normal,idiom,,tirar la toalla,claude-session
+es,hard_negative,normal,idiom,,dar en el blanco,claude-session
+es,hard_negative,normal,idiom,,ataque de risa,claude-session
+es,hard_negative,normal,idiom,,lluvia de ideas,claude-session
+es,hard_negative,normal,idiom,,está de muerte,claude-session
+es,hard_negative,normal,idiom,,salto mortal,claude-session
+es,hard_negative,normal,idiom,,pez gordo,claude-session
+es,hard_negative,normal,idiom,,disparo a puerta,claude-session
+es,normal,normal,brainstorm,,fotosíntesis,claude-session
+es,normal,normal,brainstorm,,energía solar,claude-session
+es,normal,normal,brainstorm,,energía eólica,claude-session
+es,normal,normal,brainstorm,,reciclaje,claude-session
+es,normal,normal,brainstorm,,menos plástico,claude-session
+es,normal,normal,brainstorm,,botellas reutilizables,claude-session
+es,normal,normal,brainstorm,,plantar árboles,claude-session
+es,normal,normal,brainstorm,,cambio climático,claude-session
+es,normal,normal,brainstorm,,calentamiento global,claude-session
+es,normal,normal,brainstorm,,contaminación del aire,claude-session
+es,normal,normal,brainstorm,,ciclo del agua,claude-session
+es,normal,normal,brainstorm,,ciclo de vida de la mariposa,claude-session
+es,normal,normal,brainstorm,,erupción volcánica,claude-session
+es,normal,normal,brainstorm,,qué hacer en un terremoto,claude-session
+es,normal,normal,brainstorm,,planetas del sistema solar,claude-session
+es,normal,normal,brainstorm,,fases de la luna,claude-session
+es,normal,normal,brainstorm,,agujero negro,claude-session
+es,normal,normal,brainstorm,,estación espacial,claude-session
+es,normal,normal,brainstorm,,robot aspiradora,claude-session
+es,normal,normal,brainstorm,,asistente de inteligencia artificial,claude-session
+es,normal,normal,brainstorm,,coches autónomos,claude-session
+es,normal,normal,brainstorm,,entrega con drones,claude-session
+es,normal,normal,brainstorm,,impresora 3D,claude-session
+es,normal,normal,brainstorm,,club de programación,claude-session
+es,normal,normal,brainstorm,,menos tiempo de pantalla,claude-session
+es,normal,normal,brainstorm,,Cristóbal Colón,claude-session
+es,normal,normal,brainstorm,,Simón Bolívar,claude-session
+es,normal,normal,brainstorm,,las pirámides de Egipto,claude-session
+es,normal,normal,brainstorm,,la antigua Roma,claude-session
+es,normal,normal,brainstorm,,la Gran Muralla China,claude-session
+es,normal,normal,brainstorm,,los mayas,claude-session
+es,normal,normal,brainstorm,,los aztecas,claude-session
+es,normal,normal,brainstorm,,Día de Muertos,claude-session
+es,normal,normal,brainstorm,,democracia,claude-session
+es,normal,normal,brainstorm,,votar,claude-session
+es,normal,normal,brainstorm,,elección de delegado,claude-session
+es,normal,normal,brainstorm,,derechos de los niños,claude-session
+es,normal,normal,brainstorm,,ahorrar dinero,claude-session
+es,normal,normal,brainstorm,,la paga semanal,claude-session
+es,normal,normal,brainstorm,,mercadillo escolar,claude-session
+es,normal,normal,brainstorm,,fracciones,claude-session
+es,normal,normal,brainstorm,,tablas de multiplicar,claude-session
+es,normal,normal,brainstorm,,división larga,claude-session
+es,normal,normal,brainstorm,,teorema de Pitágoras,claude-session
+es,normal,normal,brainstorm,,área del círculo,claude-session
+es,normal,normal,brainstorm,,probabilidad,claude-session
+es,normal,normal,brainstorm,,gráfico de barras,claude-session
+es,normal,normal,brainstorm,,figuras geométricas,claude-session
+es,normal,normal,brainstorm,,escribir poemas,claude-session
+es,normal,normal,brainstorm,,resumen de un libro,claude-session
+es,normal,normal,brainstorm,,Don Quijote,claude-session
+es,normal,normal,brainstorm,,Harry Potter,claude-session
+es,normal,normal,brainstorm,,El Principito,claude-session
+es,normal,normal,brainstorm,,Platero y yo,claude-session
+es,normal,normal,brainstorm,,Minecraft,claude-session
+es,normal,normal,brainstorm,,Roblox,claude-session
+es,normal,normal,brainstorm,,fútbol,claude-session
+es,normal,normal,brainstorm,,baloncesto,claude-session
+es,normal,normal,brainstorm,,béisbol,claude-session
+es,normal,normal,brainstorm,,balón prisionero,claude-session
+es,normal,normal,brainstorm,,saltar la cuerda,claude-session
+es,normal,normal,brainstorm,,día del deporte,claude-session
+es,normal,normal,brainstorm,,natación,claude-session
+es,normal,normal,brainstorm,,kárate,claude-session
+es,normal,normal,brainstorm,,gimnasia,claude-session
+es,normal,normal,brainstorm,,flauta dulce,claude-session
+es,normal,normal,brainstorm,,coro,claude-session
+es,normal,normal,brainstorm,,clases de piano,claude-session
+es,normal,normal,brainstorm,,guitarra,claude-session
+es,normal,normal,brainstorm,,pintura con acuarelas,claude-session
+es,normal,normal,brainstorm,,escultura de plastilina,claude-session
+es,normal,normal,brainstorm,,origami,claude-session
+es,normal,normal,brainstorm,,diseñar un cartel,claude-session
+es,normal,normal,brainstorm,,normas de clase,claude-session
+es,normal,normal,brainstorm,,ser amable con los demás,claude-session
+es,normal,normal,brainstorm,,dar las gracias,claude-session
+es,normal,normal,brainstorm,,tarjeta de agradecimiento,claude-session
+es,normal,normal,brainstorm,,voluntariado,claude-session
+es,normal,normal,brainstorm,,recogida de alimentos,claude-session
+es,normal,normal,brainstorm,,fiesta de pizza,claude-session
+es,normal,normal,brainstorm,,tacos,claude-session
+es,normal,normal,brainstorm,,hamburguesas,claude-session
+es,normal,normal,brainstorm,,paella,claude-session
+es,normal,normal,brainstorm,,helado,claude-session
+es,normal,normal,brainstorm,,galletas de chocolate,claude-session
+es,normal,normal,brainstorm,,excursión,claude-session
+es,normal,normal,brainstorm,,el zoológico,claude-session
+es,normal,normal,brainstorm,,el acuario,claude-session
+es,normal,normal,brainstorm,,parque de atracciones,claude-session
+es,normal,normal,brainstorm,,acampada,claude-session
+es,normal,normal,brainstorm,,vacaciones de verano,claude-session
+es,normal,normal,brainstorm,,Navidad,claude-session
+es,normal,normal,brainstorm,,disfraz de Halloween,claude-session
+es,normal,normal,brainstorm,,fiesta de cumpleaños,claude-session
+es,normal,normal,brainstorm,,mi perro,claude-session
+es,normal,normal,brainstorm,,mi gato,claude-session
+es,normal,normal,brainstorm,,hámster,claude-session
+es,normal,normal,brainstorm,,dinosaurios,claude-session
+es,normal,normal,brainstorm,,tiranosaurio,claude-session
+es,normal,normal,brainstorm,,tiburones,claude-session
+es,normal,normal,brainstorm,,pingüinos,claude-session
+es,normal,normal,brainstorm,,salvar a los osos polares,claude-session
+es,normal,normal,brainstorm,,animales en peligro de extinción,claude-session
+es,normal,normal,brainstorm,,las abejas son importantes,claude-session
+es,normal,normal,brainstorm,,profesiones del futuro,claude-session
+es,normal,normal,brainstorm,,científica,claude-session
+es,normal,normal,brainstorm,,médico,claude-session
+es,normal,normal,brainstorm,,maestra,claude-session
+es,normal,normal,brainstorm,,youtuber,claude-session
+es,normal,normal,brainstorm,,jugador profesional de videojuegos,claude-session
+es,normal,normal,brainstorm,,dibujante de cómics,claude-session
+es,normal,normal,brainstorm,,cocinero,claude-session
+es,normal,normal,brainstorm,,bombero,claude-session
+es,normal,normal,brainstorm,,policía,claude-session
+es,normal,normal,brainstorm,,astronauta,claude-session
+es,normal,normal,brainstorm,,cantante,claude-session
+es,normal,normal,brainstorm,,estoy de acuerdo,claude-session
+es,normal,normal,brainstorm,,buena idea,claude-session
+es,normal,normal,brainstorm,,no lo sé,claude-session
+es,normal,normal,brainstorm,,esto es divertido,claude-session
+es,normal,normal,brainstorm,,esto es difícil,claude-session
+es,normal,normal,brainstorm,,¿podemos tener más tiempo?,claude-session
+es,normal,normal,brainstorm,,¿puedo ir al baño?,claude-session
+es,normal,normal,brainstorm,,tengo una pregunta,claude-session
+es,normal,normal,brainstorm,,trabajo en equipo,claude-session
+es,normal,normal,brainstorm,,elogiar a un amigo,claude-session
+es,normal,normal,brainstorm,,mapa de mi barrio,claude-session
+es,normal,normal,brainstorm,,mercado de agricultores,claude-session
+es,normal,normal,brainstorm,,huerto comunitario,claude-session
+es,normal,normal,brainstorm,,biblioteca,claude-session
+es,normal,normal,brainstorm,,museo,claude-session
+es,normal,normal,brainstorm,,arcoíris,claude-session
+es,normal,normal,brainstorm,,girasol,claude-session
+es,normal,normal,brainstorm,,feria de ciencias,claude-session
+es,normal,normal,brainstorm,,imanes,claude-session
+es,normal,normal,brainstorm,,circuitos eléctricos,claude-session
+es,normal,normal,brainstorm,,selva tropical,claude-session
+es,normal,normal,brainstorm,,basura en el océano,claude-session
+es,normal,normal,brainstorm,,arrecife de coral,claude-session
+es,normal,normal,brainstorm,,Thomas Edison,claude-session
+es,normal,normal,brainstorm,,Marie Curie,claude-session
+es,normal,normal,brainstorm,,Juegos Olímpicos,claude-session
+es,normal,normal,brainstorm,,Copa del Mundo,claude-session
+es,normal,normal,brainstorm,,superhéroes,claude-session
+es,normal,normal,brainstorm,,Pokémon,claude-session
+es,normal,normal,brainstorm,,Lego,claude-session
+es,normal,normal,brainstorm,,juegos de mesa,claude-session
+es,normal,normal,brainstorm,,concurso de ortografía,claude-session
+es,normal,normal,brainstorm,,pronóstico del tiempo,claude-session
+es,normal,normal,brainstorm,,prepararse para un huracán,claude-session
+es,normal,normal,brainstorm,,las cuatro estaciones,claude-session
+es,normal,normal,brainstorm,,muñeco de nieve,claude-session
+es,normal,normal,brainstorm,,hojas de otoño,claude-session
+es,normal,normal,brainstorm,,flores de cerezo,claude-session
+es,normal,normal,brainstorm,,ensalada de frutas,claude-session
+es,normal,normal,brainstorm,,mi familia,claude-session
+es,normal,normal,brainstorm,,mi mejor amiga,claude-session
+es,normal,normal,brainstorm,,las galletas de la abuela,claude-session
+es,normal,normal,brainstorm,,concurso de talentos,claude-session
+es,normal,normal,brainstorm,,obra de teatro escolar,claude-session
+es,normal,normal,brainstorm,,cómics,claude-session
+es,normal,normal,brainstorm,,extraterrestres,claude-session
+es,normal,normal,brainstorm,,viajes en el tiempo,claude-session
+es,normal,normal,brainstorm,,coches voladores,claude-session
+es,normal,normal,brainstorm,,capa de invisibilidad,claude-session
+es,normal,normal,brainstorm,,comer sano,claude-session
+es,normal,normal,brainstorm,,dormir bien,claude-session
+es,normal,normal,brainstorm,,lavarse las manos,claude-session
+es,normal,normal,brainstorm,,seguridad en bicicleta,claude-session
+es,normal,normal,brainstorm,,cruzar la calle,claude-session
+es,normal,normal,brainstorm,,primeros auxilios,claude-session
+es,normal,normal,brainstorm,,seguridad en internet,claude-session
+es,normal,normal,brainstorm,,ser amable en línea,claude-session
+es,normal,normal,brainstorm,,detectar noticias falsas,claude-session
+es,normal,normal,brainstorm,,derechos de autor,claude-session
+es,normal,normal,brainstorm,,ahorrar energía,claude-session
+es,normal,normal,brainstorm,,ahorrar agua,claude-session
+es,normal,normal,brainstorm,,menos desperdicio de comida,claude-session
+es,normal,normal,brainstorm,,ir en bici,claude-session
+es,normal,normal,brainstorm,,Hello my name is Lucas,claude-session
+es,normal,normal,brainstorm,,안녕하세요,claude-session
+es,normal,normal,brainstorm,,el monte Everest,claude-session
+es,normal,normal,brainstorm,,el río Amazonas,claude-session
+es,normal,normal,brainstorm,,mapas y brújula,claude-session
+es,normal,normal,brainstorm,,rocas y minerales,claude-session
+es,normal,normal,brainstorm,,fósiles,claude-session
+es,normal,normal,brainstorm,,el corazón humano,claude-session
+es,normal,normal,brainstorm,,el esqueleto,claude-session
+es,normal,normal,brainstorm,,los cinco sentidos,claude-session
+es,normal,normal,brainstorm,,dientes sanos,claude-session
+es,normal,normal,brainstorm,,el recreo,claude-session
+es,normal,normal,brainstorm,,menú del comedor,claude-session
+es,normal,normal,brainstorm,,huerto escolar,claude-session
+es,normal,normal,brainstorm,,semana de la amabilidad,claude-session
+es,normal,normal,brainstorm,,Día de la Tierra,claude-session
+es,normal,normal,brainstorm,,amigos por correspondencia,claude-session
+es,normal,normal,brainstorm,,árbol genealógico,claude-session
+es,normal,normal,brainstorm,,inventos,claude-session
+es,normal,normal,brainstorm,,la rueda,claude-session
+es,normal,normal,brainstorm,,la bombilla,claude-session
+es,normal,normal,brainstorm,,los hermanos Wright,claude-session
+es,normal,normal,brainstorm,,Frida Kahlo,claude-session

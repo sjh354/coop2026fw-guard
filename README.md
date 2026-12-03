@@ -7,7 +7,7 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 ## 진행 상태
 
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
-- [ ] Phase 1: 공통 벤치마크 구축 (라벨 가이드, LLM 생성 + 사용자 표본 검수, dev/test 분할)
+- [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
 - [ ] Phase 2: 계열별 기준선 (계열마다 대표 후보 1~2개)
 - [ ] Phase 3: 비교표와 결론
 
@@ -28,13 +28,35 @@ guard/
 ├── README.md
 ├── CLAUDE.md          # 작업 규칙
 ├── requirements.txt   # torch 외 의존성 버전 고정 (torch는 cu128 인덱스에서 따로 설치)
+├── benchmark/         # 공통 벤치마크
+│   ├── seeds.csv          # 원형 입력 (ko/en/es, 유해·hard negative·정상)
+│   ├── build.py           # seeds + 공개 문장 데이터 → 난독화 변형, dev/test 분할, 검수 표본
+│   ├── bench_v1.csv       # 벤치마크 v1 (2,339행)
+│   └── review_sample.csv  # 사용자 검수용 언어별 100행 (생성 라벨 표시, 틀린 행만 review_label 기입)
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드
     └── llm-probing/   # 난독화 욕설 LLM 내부 표현 프로빙 (Colab, 중단)
 ```
 
-벤치마크·결과 폴더는 Phase 1에서 만들고 이 구조에 추가한다.
+벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정).
+
+## 벤치마크 v1
+
+| 칼럼 | 뜻 |
+|---|---|
+| `base_id` | 원형 단위 id. 같은 원형의 변형은 같은 `base_id`를 가지고, dev/test 분할도 이 단위로 나눈다 |
+| `length` | `word`(단어·짧은 구) / `sentence`(공개 문장 데이터) |
+| `subset` | `harmful` / `hard_negative`(겉모양이 비슷한 정상어, 교과 용어, 관용 표현) / `normal`(브레인스토밍 입력) / `sentence` |
+| `label` | `harmful` / `normal` / `border`(정책 밖 경계 사례, 사용자 결정 전까지 양쪽으로 채점) |
+| `category`, `subtype` | `profanity`, `hate`, `sensitive`(sexual·violence·drug·selfharm), `harassment`(bullying·pii) 등 |
+| `variant` | `orig` 또는 난독화 규칙 이름(ko: jamo_digit·choseong·spaced·symbol·dubeolsik·tense, en/es: leet·spaced·symbol·vowel_mask·elongation·homoglyph), KOTOX 난독화본은 `kotox_obf` |
+| `source`, `gen_model` | `claude-session`(이 세션 생성, `gen_model`=claude-opus-5-5), `rule_variant`, `textdetox_lexicon`, `kotox_wordset`, `kotox_easy_test`, `textdetox_toxicity` |
+| `in_textdetox_lexicon` | 원형이 textdetox 어휘집에 있는지. 같은 어휘집으로 만든 사전 계열을 채점할 때 표시한다 |
+
+- 언어별 단어 입력: 유해 원형 150, 유해 난독화 150, hard negative 약 100(경계 포함), 정상 200 + 정상 난독화 30
+- 문장 하위 집합: ko KOTOX easy test 60쌍(정상·유해 × 원문·난독화, 239행), en/es textdetox 3~12단어 각 100행(유해 50·정상 50)
+- 외부 데이터 라이선스: KOTOX MIT, textdetox openrail++
 
 ## 평가 규칙
 
