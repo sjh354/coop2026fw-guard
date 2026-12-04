@@ -1,0 +1,45 @@
+{
+  "family": "finetune",
+  "run": "bge_m3_dev_p4_20261204-160633",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "221cb1294d86861cdf003f4046933714ac3efbf4",
+  "date": "2026-12-04T16:06:33",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -5.299798011779785,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "setting": "dev",
+  "head": "sentence-transformers pipeline (same prompt and pooling as embedding_lr, final Normalize removed) + linear head (lr 0.001)",
+  "prompt": "",
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 1e-05,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "predict_dtype": "float32",
+  "score": "logit margin (harmful - normal)",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 5354,
+    "extra": {
+      "file": "phase4/train_aug.csv",
+      "rows": 4199,
+      "used_in": "every training fold and the final fit, never in validation folds"
+    }
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 32.03099314123392,
+  "latency_ms_p95": 36.86831849627197,
+  "latency_n": 200
+}
