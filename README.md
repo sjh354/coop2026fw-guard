@@ -9,7 +9,7 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
 - [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
-- [ ] Phase 3: cascade 비교, 비교표와 결론
+- [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), test 단어 입력 recall 95.5%, 오탐률 16.9%. 한국어 recall과 hard negative 오탐률이 남은 문제
 
 ## 빠른 시작
 
@@ -45,7 +45,9 @@ guard/
 │   ├── finetune.py        # 소형 encoder fine-tuning (공개 데이터 / dev 학습, 난독화 augmentation), CPU·ONNX int8 지연 측정
 │   ├── quant.py           # ONNX 변환 + onnxruntime int8 동적 quantization 공통 함수
 │   └── guard_models.py    # 공개 guard 모델 (Llama Guard, PolyGuard, SGuard, Qwen3Guard) 채점
-├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json)
+├── phase3/            # 조합 비교 코드
+│   └── cascade.py         # 저장된 점수로 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard 넘김 조합 채점
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), cascade/는 조합 비교표
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드

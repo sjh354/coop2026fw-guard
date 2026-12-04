@@ -1,0 +1,143 @@
+{
+  "run": "cascade_20261204-144149",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "a76f3ff477dc9528c9e924bc3d0314179f6b5cbb",
+  "date": "2026-12-04T14:41:49",
+  "rows": "word inputs, border excluded",
+  "selection": "dev only, dev word harmful recall >= 0.95",
+  "inputs": {
+    "사전 정확 매칭 (정규화)": "dictionary/public_norm_exact_20261203-165506",
+    "Qwen3Guard-Gen-4B (GPU)": "guard_models/qwen3guard_4b_20261204-132731",
+    "bge-m3 fine-tuning (ONNX int8)": "finetune/bge_m3_dev_onnx_int8_20261204-140836",
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": "finetune/mdeberta_base_dev_20261204-141834",
+    "embeddinggemma-300m + LR (ONNX int8)": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-140346"
+  },
+  "latency_ms_p50": {
+    "사전 정확 매칭 (정규화)": {
+      "ms": 0.009491999662714079,
+      "source": "dictionary/public_norm_exact_20261203-165506.meta.json (13th Gen Intel(R) Core(TM) i7-13700K, cpu)"
+    },
+    "Qwen3Guard-Gen-4B (GPU)": {
+      "ms": 223.89190457761288,
+      "source": "guard_models/qwen3guard_4b_20261204-132731.meta.json (13th Gen Intel(R) Core(TM) i9-13900K, cuda)"
+    },
+    "bge-m3 fine-tuning (ONNX int8)": {
+      "ms": 16.31,
+      "source": "finetune/onnx_latency_20261204-135427.csv (13th Gen Intel(R) Core(TM) i7-13700K, 12 threads)"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "ms": 21.89,
+      "source": "finetune/onnx_latency_20261204-135217.csv (13th Gen Intel(R) Core(TM) i7-13700K, 12 threads)"
+    },
+    "embeddinggemma-300m + LR (ONNX int8)": {
+      "ms": 13.213941499998327,
+      "source": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-140346.meta.json (13th Gen Intel(R) Core(TM) i7-13700K, cpu)"
+    }
+  },
+  "latency_ms_mean": "expected value from stage p50s weighted by the share of inputs reaching each stage",
+  "band_search": "41 dev quantiles for band edges and guard threshold, minimize dev FPR subject to recall and deferral budget",
+  "params": {
+    "bge-m3 fine-tuning (ONNX int8)": {
+      "threshold": -3.4761104583740234
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -4.60122013092041
+    },
+    "embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.43238794803619385
+    },
+    "Qwen3Guard-Gen-4B (GPU)": {
+      "threshold": -4.17805290222168
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8)": {
+      "threshold": -2.226478099822998,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -4.003114700317383,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.4500892162322998,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -0.30854641686026935,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -0.2047117058803597,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.07543162119065544,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.005313033727466887,
+      "z_score": "dev word mean/std per model"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.30525621378038414,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.1270909997755847,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": -3.862715625762938,
+      "band_high": 1.2951982259750368,
+      "guard_threshold": -4.346200180053711,
+      "deferral_budget_dev": 0.1
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": -3.862715625762938,
+      "band_high": 3.498080825805668,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.2
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": -3.862715625762938,
+      "band_high": 5.816374731063843,
+      "guard_threshold": -4.645603179931641,
+      "deferral_budget_dev": 0.3
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 3.1001513957977314,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.1
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 4.370764160156251,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.2
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 4.370764160156251,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": 0.3905158668756486,
+      "band_high": 0.4938930869102478,
+      "guard_threshold": -3.318812942504883,
+      "deferral_budget_dev": 0.1
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": 0.3905158668756486,
+      "band_high": 0.6174992769956589,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.2
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": 0.3905158668756486,
+      "band_high": 0.6758462548255921,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    }
+  }
+}
