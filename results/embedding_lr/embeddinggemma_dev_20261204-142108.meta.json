@@ -1,0 +1,32 @@
+{
+  "family": "embedding_lr",
+  "run": "embeddinggemma_dev_20261204-142108",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "0d8bbe4af00fd9493c4d732d99a9f4ae7b711eef",
+  "date": "2026-12-04T14:21:08",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.4221786856651306,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/embeddinggemma-300m",
+  "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+  "setting": "dev",
+  "prompt": "task: classification | query: ",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 768,
+  "dtype": "float32",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1155
+  },
+  "embedding_device": "cuda",
+  "quantization": null,
+  "latency_device": "cpu",
+  "torch_threads": 24,
+  "latency_ms_p50": 26.164410868659616,
+  "latency_ms_p95": 38.52776743005961,
+  "latency_n": 200
+}
