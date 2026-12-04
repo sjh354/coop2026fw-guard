@@ -13,13 +13,16 @@ from score import RECALL_TARGET, RESULTS, ROOT, load_bench, threshold_at_recall
 
 DICT = ("사전 정확 매칭 (정규화)", "dictionary/public_norm_exact_20261203-165506")
 ENCODERS = {
-    "bge-m3 fine-tuning (ONNX int8)": "finetune/bge_m3_dev_onnx_int8_20261204-140836",
+    "bge-m3 fine-tuning (ONNX int8)": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
     "mDeBERTa-v3-base fine-tuning (ONNX float32)": "finetune/mdeberta_base_dev_20261204-141834",
-    "embeddinggemma-300m + LR (ONNX int8)": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-140346",
+    "embeddinggemma-300m + LR (ONNX int8)": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": "finetune/bge_m3_dev_p4_onnx_int8_20261204-170630",
+    "embeddinggemma-300m + LR + 보강 (ONNX int8)": "embedding_lr/embeddinggemma_dev_p4_onnx_int8_20261204-165313",
 }
 GUARD = ("Qwen3Guard-Gen-4B (GPU)", "guard_models/qwen3guard_4b_20261204-132731")
 LATENCY = {
-    "finetune/bge_m3_dev_onnx_int8_20261204-140836": ("finetune/onnx_latency_20261204-135427.csv", "bge_m3", "int8"),
+    "finetune/bge_m3_dev_onnx_int8_20261204-165533": ("finetune/onnx_latency_20261204-135427.csv", "bge_m3", "int8"),
+    "finetune/bge_m3_dev_p4_onnx_int8_20261204-170630": ("finetune/onnx_latency_20261204-135427.csv", "bge_m3", "int8"),
     "finetune/mdeberta_base_dev_20261204-141834": ("finetune/onnx_latency_20261204-135217.csv", "mdeberta_base",
                                                    "float32"),
 }

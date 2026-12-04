@@ -1,0 +1,114 @@
+{
+  "run": "test_v2_20261204-171353",
+  "benchmark": "bench_v2_test.csv",
+  "rows": 932,
+  "git_commit": "ed9c8fc5983dca3330e267f1e2cab5b4680d6806",
+  "date": "2026-12-04T17:13:53",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "selection": "thresholds and z-score stats from v1 dev (cascade/cascade_20261204-171116), dev word harmful recall >= 0.95; nothing tuned on test v2",
+  "checkpoints": {
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": "/home/ubuntu/guard_ckpt/bge_m3_dev_p4_20261204-170630",
+    "bge-m3 fine-tuning (ONNX int8)": "/home/ubuntu/guard_ckpt/bge_m3_dev_20261204-165533",
+    "embeddinggemma-300m + LR (ONNX int8)": "/home/ubuntu/guard_ckpt/embeddinggemma_dev_onnx_int8_20261204-165307"
+  },
+  "v1_reproduction_check": {
+    "사전 정확 매칭 (정규화)": {
+      "saved_run": "dictionary/public_norm_exact_20261203-165506",
+      "checkpoint": null,
+      "v1_test_rows": 923,
+      "max_abs_diff": 0.0,
+      "rows_diff_over_1e-3": 0
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "saved_run": "finetune/bge_m3_dev_p4_onnx_int8_20261204-170630",
+      "checkpoint": "/home/ubuntu/guard_ckpt/bge_m3_dev_p4_20261204-170630",
+      "v1_test_rows": 923,
+      "max_abs_diff": 0.0,
+      "rows_diff_over_1e-3": 0
+    },
+    "bge-m3 fine-tuning (ONNX int8)": {
+      "saved_run": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+      "checkpoint": "/home/ubuntu/guard_ckpt/bge_m3_dev_20261204-165533",
+      "v1_test_rows": 923,
+      "max_abs_diff": 0.0,
+      "rows_diff_over_1e-3": 0
+    },
+    "embeddinggemma-300m + LR (ONNX int8)": {
+      "saved_run": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "checkpoint": "/home/ubuntu/guard_ckpt/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "v1_test_rows": 923,
+      "max_abs_diff": 1.1920928955078125e-07,
+      "rows_diff_over_1e-3": 0
+    }
+  },
+  "z_score_v1_dev": {
+    "사전 정확 매칭 (정규화)": [
+      0.18609625668449198,
+      0.38918432642195605
+    ],
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": [
+      -2.990747485122579,
+      12.82269365123752
+    ],
+    "bge-m3 fine-tuning (ONNX int8)": [
+      -1.4627633078252886,
+      10.001514845435679
+    ],
+    "embeddinggemma-300m + LR (ONNX int8)": [
+      0.47446526781441695,
+      0.28759039747519893
+    ]
+  },
+  "bootstrap": {
+    "unit": "base_id",
+    "n": 2000,
+    "results": {
+      "사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8) vs 사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8): recall": {
+        "diff": -0.04424778761061954,
+        "ci95": [
+          -0.0752242696084374,
+          -0.016526500601404637
+        ]
+      },
+      "사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8) vs 사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8): fpr": {
+        "diff": -0.06666666666666667,
+        "ci95": [
+          -0.09664027149321268,
+          -0.03609150653136133
+        ]
+      },
+      "사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8) vs 사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8): fpr_hard_negative": {
+        "diff": -0.07407407407407407,
+        "ci95": [
+          -0.14288160469667321,
+          -0.006799319727891183
+        ]
+      },
+      "bge-m3 fine-tuning + 보강 (ONNX int8) vs bge-m3 fine-tuning (ONNX int8): recall": {
+        "diff": -0.017699115044247704,
+        "ci95": [
+          -0.04608633776091084,
+          0.00939077863406858
+        ]
+      },
+      "bge-m3 fine-tuning + 보강 (ONNX int8) vs bge-m3 fine-tuning (ONNX int8): fpr": {
+        "diff": -0.07291666666666667,
+        "ci95": [
+          -0.101873131265756,
+          -0.043290043290043295
+        ]
+      },
+      "bge-m3 fine-tuning + 보강 (ONNX int8) vs bge-m3 fine-tuning (ONNX int8): fpr_hard_negative": {
+        "diff": -0.08148148148148149,
+        "ci95": [
+          -0.15069932082422008,
+          -0.014181899910098926
+        ]
+      }
+    }
+  }
+}

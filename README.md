@@ -9,8 +9,8 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
 - [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
-- [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), test 단어 입력 recall 95.5%, 오탐률 16.9%. 한국어 recall과 hard negative 오탐률이 남은 문제
-- [ ] Phase 4: 학습 데이터 보강. 벤치마크 test v2(최종 보고용)와 보강 데이터 구축·검수 완료, 보강 데이터로 재학습 중
+- [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), v1 test 단어 입력 recall 93.7%, 오탐률 15.4% (Phase 4에서 ONNX 변환 버그를 고친 뒤 다시 계산한 값). 한국어 recall과 hard negative 오탐률이 남은 문제
+- [ ] Phase 4: 학습 데이터 보강. 벤치마크 test v2와 보강 데이터 구축·검수, 보강 데이터로 재학습, test v2 채점 완료. dev에서 고른 사전 → bge-m3 fine-tuning + 보강은 test v2 recall 90.7%, 오탐률 9.2%로 recall 95%에 못 미침 (Phase 3 구성은 recall 95.1%, 오탐률 15.8%). 배포 구성 결정 남음
 
 ## 빠른 시작
 
@@ -55,8 +55,9 @@ guard/
 │   ├── seeds_aug.csv      # 보강 원형 (이 세션 생성 + textdetox 어휘집에서 애매한 단어를 뺀 표본)
 │   ├── augment.py         # 벤치마크 v1·test v2와 중복 제거, 난독화 변형 2개 추가, 검수 표본
 │   ├── train_aug.csv      # 학습 보강 데이터 (원형 1,625 + 변형 2,574행), dev 5-fold의 학습 fold와 최종 학습에만 넣음
-│   └── review_sample_aug.csv  # 사용자 검수용 언어별 100행
-├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표
+│   ├── review_sample_aug.csv  # 사용자 검수용 언어별 100행
+│   └── score_v2.py        # 저장한 체크포인트로 test v2 채점 (threshold는 v1 dev 기준, v1 test 재현 확인 후 채점)
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표, test_v2/는 test v2 최종 채점
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드

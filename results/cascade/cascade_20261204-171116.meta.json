@@ -1,0 +1,259 @@
+{
+  "run": "cascade_20261204-171116",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "ed9c8fc5983dca3330e267f1e2cab5b4680d6806",
+  "date": "2026-12-04T17:11:16",
+  "rows": "word inputs, border excluded",
+  "selection": "dev only, dev word harmful recall >= 0.95",
+  "inputs": {
+    "사전 정확 매칭 (정규화)": "dictionary/public_norm_exact_20261203-165506",
+    "Qwen3Guard-Gen-4B (GPU)": "guard_models/qwen3guard_4b_20261204-132731",
+    "bge-m3 fine-tuning (ONNX int8)": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": "finetune/mdeberta_base_dev_20261204-141834",
+    "embeddinggemma-300m + LR (ONNX int8)": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": "finetune/bge_m3_dev_p4_onnx_int8_20261204-170630",
+    "embeddinggemma-300m + LR + 보강 (ONNX int8)": "embedding_lr/embeddinggemma_dev_p4_onnx_int8_20261204-165313"
+  },
+  "latency_ms_p50": {
+    "사전 정확 매칭 (정규화)": {
+      "ms": 0.009491999662714079,
+      "source": "dictionary/public_norm_exact_20261203-165506.meta.json (13th Gen Intel(R) Core(TM) i7-13700K, cpu)"
+    },
+    "Qwen3Guard-Gen-4B (GPU)": {
+      "ms": 223.89190457761288,
+      "source": "guard_models/qwen3guard_4b_20261204-132731.meta.json (13th Gen Intel(R) Core(TM) i9-13900K, cuda)"
+    },
+    "bge-m3 fine-tuning (ONNX int8)": {
+      "ms": 16.31,
+      "source": "finetune/onnx_latency_20261204-135427.csv (13th Gen Intel(R) Core(TM) i7-13700K, 12 threads)"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "ms": 21.89,
+      "source": "finetune/onnx_latency_20261204-135217.csv (13th Gen Intel(R) Core(TM) i7-13700K, 12 threads)"
+    },
+    "embeddinggemma-300m + LR (ONNX int8)": {
+      "ms": 11.69858200046292,
+      "source": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307.meta.json (13th Gen Intel(R) Core(TM) i7-13700K, cpu)"
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "ms": 16.31,
+      "source": "finetune/onnx_latency_20261204-135427.csv (13th Gen Intel(R) Core(TM) i7-13700K, 12 threads)"
+    },
+    "embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "ms": 12.204681499497383,
+      "source": "embedding_lr/embeddinggemma_dev_p4_onnx_int8_20261204-165313.meta.json (13th Gen Intel(R) Core(TM) i7-13700K, cpu)"
+    }
+  },
+  "latency_ms_mean": "expected value from stage p50s weighted by the share of inputs reaching each stage",
+  "band_search": "41 dev quantiles for band edges and guard threshold, minimize dev FPR subject to recall and deferral budget",
+  "params": {
+    "bge-m3 fine-tuning (ONNX int8)": {
+      "threshold": -3.681459426879883
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -4.60122013092041
+    },
+    "embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.41316938400268555
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": -5.492115020751953
+    },
+    "embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": 0.3656938672065735
+    },
+    "Qwen3Guard-Gen-4B (GPU)": {
+      "threshold": -4.17805290222168
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8)": {
+      "threshold": -2.1566243171691895,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -4.003114700317383,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.4465987980365753,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": -3.016469955444336,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "사전 정확 매칭 (정규화) → embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": 0.37692224979400635,
+      "dictionary_hit_rate_dev": 0.18609625668449198
+    },
+    "bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -0.36431651701764867,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32)": {
+      "threshold": -0.1833796921450498,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.11379040681507184,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": 0.07301516098069116,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": -0.06060862430398447,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": 0.09027378163741138,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.05495697739831651,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": 0.05002594235249061,
+      "z_score": "dev word mean/std per model"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.32256331692705026,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8)": {
+      "threshold": -0.16339914292705993,
+      "z_score": "dev word mean/std per model"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": -0.03127533763409163,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": 0.038226637780052336,
+      "z_score": "dev word mean/std per model"
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.20027668582450794,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.10508383012813444,
+      "z_score": "dev word mean/std per model"
+    },
+    "embeddinggemma-300m + LR (ONNX int8) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": 0.06294958644321809,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8) + bge-m3 fine-tuning + 보강 (ONNX int8)": {
+      "threshold": 0.12067273200667636,
+      "z_score": "dev word mean/std per model"
+    },
+    "embeddinggemma-300m + LR (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.15797259795728716,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.057018437711459966,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": -0.08254347415585148,
+      "z_score": "dev word mean/std per model"
+    },
+    "사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8) + embeddinggemma-300m + LR + 보강 (ONNX int8)": {
+      "threshold": 0.09927222612169806,
+      "z_score": "dev word mean/std per model"
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": -5.793659639358518,
+      "band_high": -1.1796983480453491,
+      "guard_threshold": -2.0275136947631833,
+      "deferral_budget_dev": 0.1
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": -5.793659639358518,
+      "band_high": 3.797453880310061,
+      "guard_threshold": -3.777715301513672,
+      "deferral_budget_dev": 0.2
+    },
+    "bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": -5.793659639358518,
+      "band_high": 3.797453880310061,
+      "guard_threshold": -3.777715301513672,
+      "deferral_budget_dev": 0.3
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 3.1001513957977314,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.1
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 4.370764160156251,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.2
+    },
+    "mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": -4.6785660743713375,
+      "band_high": 4.370764160156251,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": 0.3875644654035569,
+      "band_high": 0.502059817314148,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.1
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": 0.3875644654035569,
+      "band_high": 0.6037405133247375,
+      "guard_threshold": -4.346200180053711,
+      "deferral_budget_dev": 0.2
+    },
+    "embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": 0.3875644654035569,
+      "band_high": 0.6761582255363465,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": -6.905080866813659,
+      "band_high": 1.401770591735843,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.1
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": -6.905080866813659,
+      "band_high": 6.75669870376587,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.2
+    },
+    "bge-m3 fine-tuning + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": -6.905080866813659,
+      "band_high": 6.75669870376587,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    },
+    "embeddinggemma-300m + LR + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%)": {
+      "band_low": 0.34368932247161865,
+      "band_high": 0.4341506361961365,
+      "guard_threshold": -3.777715301513672,
+      "deferral_budget_dev": 0.1
+    },
+    "embeddinggemma-300m + LR + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%)": {
+      "band_low": 0.34368932247161865,
+      "band_high": 0.6217661499977112,
+      "guard_threshold": -4.346200180053711,
+      "deferral_budget_dev": 0.2
+    },
+    "embeddinggemma-300m + LR + 보강 (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%)": {
+      "band_low": 0.34368932247161865,
+      "band_high": 0.7135635733604432,
+      "guard_threshold": -4.515281677246094,
+      "deferral_budget_dev": 0.3
+    }
+  }
+}
