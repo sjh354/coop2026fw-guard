@@ -1,0 +1,40 @@
+{
+  "family": "fasttext_clf",
+  "run": "public_norm_20261204-135047",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "a7f406a0228b64c03315962cc0db05c9719da4fa",
+  "date": "2026-12-04T13:50:47",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": -37.295536041259766,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "fastText supervised (fasttext 0.9.3)",
+  "params": {
+    "dim": 100,
+    "epoch": 25,
+    "lr": 0.5,
+    "minn": 1,
+    "maxn": 4,
+    "wordNgrams": 2,
+    "loss": "softmax",
+    "thread": 1,
+    "seed": 0
+  },
+  "setting": "public",
+  "normalize": true,
+  "class_balance": "minority oversampling",
+  "score": "logit margin (harmful - normal) from sentence vector and output matrix",
+  "train": {
+    "('en', 'textdetox')": 4800,
+    "('es', 'textdetox')": 4900,
+    "('ko', 'kmhas')": 78554,
+    "('ko', 'kotox')": 14680
+  },
+  "language_known": true,
+  "latency_ms_p50": 0.015225999959511682,
+  "latency_ms_p95": 0.04529435009317239,
+  "latency_n": 200
+}

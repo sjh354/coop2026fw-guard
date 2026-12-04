@@ -1,0 +1,5 @@
+model_key,model,runtime,dtype,max_abs_logit_diff_vs_torch,latency_ms_p50,latency_ms_p95,latency_n,host,cpu,threads,quantization
+embeddinggemma,google/embeddinggemma-300m,onnxruntime,float32,3.815e-05,25.76,55.58,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,"onnxruntime quantize_dynamic, QInt8 weights"
+embeddinggemma,google/embeddinggemma-300m,onnxruntime,int8,12.73,11.27,17.32,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,"onnxruntime quantize_dynamic, QInt8 weights"
+bge_m3,BAAI/bge-m3,onnxruntime,float32,1.132e-06,57.05,108,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,"onnxruntime quantize_dynamic, QInt8 weights"
+bge_m3,BAAI/bge-m3,onnxruntime,int8,0.1313,16.31,27.56,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,"onnxruntime quantize_dynamic, QInt8 weights"

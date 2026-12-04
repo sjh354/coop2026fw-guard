@@ -1,7 +1,9 @@
 import argparse
 import random
 import sys
+import tempfile
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -193,14 +195,68 @@ def latency_only(keys):
     return out
 
 
+class Export(torch.nn.Module):
+    def __init__(self, m):
+        super().__init__()
+        self.m = m
+
+    def forward(self, input_ids, attention_mask):
+        return self.m.logits({"input_ids": input_ids, "attention_mask": attention_mask})
+
+
+def onnx_latency(keys):
+    import onnxruntime as ort
+    from onnxruntime.quantization import QuantType, quantize_dynamic
+
+    sample = load_bench().pipe(lambda b: b[b.split == "test"]).sample(200, random_state=0)
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = torch.get_num_threads()
+    rows = []
+    for key in keys:
+        m = Model(key, "cpu")
+        m.net = m.build("cpu").eval()
+        enc = m.encode(["예시 입력", "an example input"])
+        enc = {k: enc[k] for k in ("input_ids", "attention_mask")}
+        with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
+            fp32, int8 = f"{d}/model.onnx", f"{d}/model_int8.onnx"
+            seq = torch.export.Dim("seq", min=1, max=m.max_len)
+            torch.onnx.export(Export(m).eval(), (enc["input_ids"], enc["attention_mask"]), fp32, dynamo=True,
+                              input_names=["input_ids", "attention_mask"], output_names=["logits"],
+                              dynamic_shapes={"input_ids": {0: torch.export.Dim("batch"), 1: seq},
+                                              "attention_mask": {0: torch.export.Dim("batch"), 1: seq}},
+                              external_data=True)
+            quantize_dynamic(fp32, int8, weight_type=QuantType.QInt8, use_external_data_format=True)
+            with torch.inference_mode():
+                ref = m.logits(enc).float().numpy()
+            for dtype, path in [("float32", fp32), ("int8", int8)]:
+                sess = ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
+
+                def run(texts):
+                    e = m.encode(texts)
+                    return sess.run(None, {k: e[k].numpy() for k in ("input_ids", "attention_mask")})[0]
+
+                diff = float(np.abs(run(["예시 입력", "an example input"]) - ref).max())
+                rows.append({"model_key": key, "model": m.model_id, "runtime": "onnxruntime", "dtype": dtype,
+                             "max_abs_logit_diff_vs_torch": diff, **latency(lambda x: run([x]), list(sample.text))})
+                print(rows[-1], flush=True)
+                del sess
+    hw = hardware()
+    out = RESULTS / "finetune" / f"onnx_latency_{datetime.now().strftime('%Y%m%d-%H%M%S')}.csv"
+    pd.DataFrame(rows).assign(host=hw["host"], cpu=hw["cpu"], threads=torch.get_num_threads(),
+                              quantization="onnxruntime quantize_dynamic, QInt8 weights").to_csv(
+        out, index=False, float_format="%.4g")
+    return out
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
     p.add_argument("--setting", choices=["public", "dev", "dev_aug"], nargs="+", default=["dev", "dev_aug", "public"])
     p.add_argument("--latency-only", action="store_true")
+    p.add_argument("--onnx-int8", action="store_true")
     a = p.parse_args()
     if a.latency_only:
-        print(latency_only(a.model))
+        print(onnx_latency(a.model) if a.onnx_int8 else latency_only(a.model))
         sys.exit()
     public = train_data() if "public" in a.setting else None
     for key in a.model:
