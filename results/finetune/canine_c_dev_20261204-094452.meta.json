@@ -1,0 +1,36 @@
+{
+  "family": "finetune",
+  "run": "canine_c_dev_20261204-094452",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "ea64fb4218dbbf941616d0346a9da59bb309faed",
+  "date": "2026-12-04T09:44:52",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.057918086647987366,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/canine-c",
+  "revision": "dc0eaffdff3fa9161613311c7096eeb3e133ee19",
+  "setting": "dev",
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 5e-05,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 128,
+  "train_dtype": "bfloat16 autocast",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 1155
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 13.489266159012914,
+  "latency_ms_p95": 16.10646923072636,
+  "latency_n": 200
+}

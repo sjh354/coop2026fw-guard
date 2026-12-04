@@ -1,0 +1,36 @@
+{
+  "family": "finetune",
+  "run": "mdeberta_base_dev_aug_20261204-095119",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "bb7699bd34d50613abb1e2c9df2d487f40d1c752",
+  "date": "2026-12-04T09:51:20",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.004681822843849659,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "microsoft/mdeberta-v3-base",
+  "revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+  "setting": "dev",
+  "augment": "2 obfuscated variants per orig word row (benchmark/build.py rules)",
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 3e-05,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 2485
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 26.635937858372927,
+  "latency_ms_p95": 31.774614797905087,
+  "latency_n": 200
+}
