@@ -1,0 +1,26 @@
+{
+  "family": "guard_models",
+  "run": "polyguard_qwen_smol_20261204-084544",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "2dc9664a5e8013af2621453572b91812825f8901",
+  "date": "2026-12-04T08:45:44",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.020332353189587593,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "ToxicityPrompts/PolyGuard-Qwen-Smol",
+  "revision": "224f511fe2ee3e304a11f470c8071f43ee0d8f70",
+  "setting": "pretrained",
+  "score_rule": "p(harmful) over first decision token, candidates ([' yes'], [' no'])",
+  "parse_failures": 0,
+  "dtype": "bfloat16",
+  "max_new_tokens": 12,
+  "latency_device": "cuda",
+  "latency_batch": 1,
+  "latency_ms_p50": 96.03841486386955,
+  "latency_ms_p95": 98.28247325494885,
+  "latency_n": 200
+}

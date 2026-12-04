@@ -1,0 +1,26 @@
+{
+  "family": "guard_models",
+  "run": "qwen3guard_4b_20261204-085409",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "b53ada5b8b262ff2993adcbdea7beb057eed7a37",
+  "date": "2026-12-04T08:54:09",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.015505662187933922,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "revision": "6ec42827da0c1ff11e7a49dc269d2e810d27e108",
+  "setting": "pretrained",
+  "score_rule": "p(harmful) over first decision token, candidates ([' Unsafe', ' Controversial'], [' Safe'])",
+  "parse_failures": 0,
+  "dtype": "bfloat16",
+  "max_new_tokens": 12,
+  "latency_device": "cuda",
+  "latency_batch": 1,
+  "latency_ms_p50": 142.76617509312928,
+  "latency_ms_p95": 209.30496326182038,
+  "latency_n": 200
+}

@@ -1,0 +1,38 @@
+{
+  "family": "finetune",
+  "run": "byt5_small_public_20261204-092153",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "b53ada5b8b262ff2993adcbdea7beb057eed7a37",
+  "date": "2026-12-04T09:21:53",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.008577484637498856,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/byt5-small",
+  "revision": "68377bdc18a2ffec8a0533fef03b1c513a4dd49d",
+  "setting": "public",
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 0.0001,
+  "epochs": 2,
+  "batch": 32,
+  "max_length": 128,
+  "train_dtype": "bfloat16 autocast",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "en/textdetox": 4800,
+    "es/textdetox": 4900,
+    "ko/kmhas": 78554,
+    "ko/kotox": 14680
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 33.62648235633969,
+  "latency_ms_p95": 55.87626865599304,
+  "latency_n": 200
+}
