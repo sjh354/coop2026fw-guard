@@ -1,0 +1,40 @@
+{
+  "family": "finetune",
+  "run": "horizon_small_public_20261204-101915",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "3f7974e11e1cd23719b735a09f5a65aa40156e1b",
+  "date": "2026-12-04T10:19:15",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": 0.0014103584690019488,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "Horizon-Labs/multilingual-toxicity-small",
+  "revision": "6bdda41cf23da5f6178907cf87de794f95e9cdea",
+  "setting": "public",
+  "head": "AutoModelForSequenceClassification, 2-class head (new head when label count differs)",
+  "prompt": null,
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 5e-05,
+  "epochs": 2,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "en/textdetox": 4800,
+    "es/textdetox": 4900,
+    "ko/kmhas": 78554,
+    "ko/kotox": 14680
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 10.758302407339215,
+  "latency_ms_p95": 14.166563935577866,
+  "latency_n": 200
+}

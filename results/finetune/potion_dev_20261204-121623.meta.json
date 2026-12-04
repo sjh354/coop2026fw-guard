@@ -1,0 +1,40 @@
+{
+  "family": "finetune",
+  "run": "potion_dev_20261204-121623",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "8737cec8f9f410f0c0f1eb45c54a5ac65e3cdc3f",
+  "date": "2026-12-04T12:16:23",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -0.43163222074508667,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "minishlab/potion-multilingual-128M",
+  "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+  "setting": "dev",
+  "head": "sentence-transformers pipeline (same prompt and pooling as embedding_lr, final Normalize removed) + linear head (lr 0.001)",
+  "prompt": "",
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 0.001,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "predict_dtype": "float32",
+  "score": "logit margin (harmful - normal)",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 1155
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 0.07735751569271088,
+  "latency_ms_p95": 0.12924091424793005,
+  "latency_n": 200
+}

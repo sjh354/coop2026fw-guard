@@ -1,0 +1,42 @@
+{
+  "family": "finetune",
+  "run": "bge_m3_public_20261204-111250",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "8737cec8f9f410f0c0f1eb45c54a5ac65e3cdc3f",
+  "date": "2026-12-04T11:12:50",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -6.449136734008789,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "setting": "public",
+  "head": "sentence-transformers pipeline (same prompt and pooling as embedding_lr, final Normalize removed) + linear head (lr 0.001)",
+  "prompt": "",
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 1e-05,
+  "epochs": 2,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "predict_dtype": "float32",
+  "score": "logit margin (harmful - normal)",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "en/textdetox": 4800,
+    "es/textdetox": 4900,
+    "ko/kmhas": 78554,
+    "ko/kotox": 14680
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 32.521900022402406,
+  "latency_ms_p95": 37.348726647906005,
+  "latency_n": 200
+}
