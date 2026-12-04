@@ -1,0 +1,36 @@
+{
+  "family": "finetune",
+  "run": "mmbert_small_dev_aug_20261204-085501",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "b53ada5b8b262ff2993adcbdea7beb057eed7a37",
+  "date": "2026-12-04T08:55:01",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 3.6534821390432626e-08,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "jhu-clsp/mmBERT-small",
+  "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+  "setting": "dev",
+  "augment": "2 obfuscated variants per orig word row (benchmark/build.py rules)",
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 5e-05,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 2485
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 12,
+  "latency_ms_p50": 11.33035849989028,
+  "latency_ms_p95": 15.27532259990494,
+  "latency_n": 200
+}

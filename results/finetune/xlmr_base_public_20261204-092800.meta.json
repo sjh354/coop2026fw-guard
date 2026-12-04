@@ -1,22 +1,22 @@
 {
   "family": "finetune",
-  "run": "mdeberta_base_public_20261204-094234",
+  "run": "xlmr_base_public_20261204-092800",
   "benchmark": "bench_v1.csv",
   "git_commit": "45193498723878897dd7eaa6d6c8fe785e3533a7",
-  "date": "2026-12-04T09:42:34",
+  "date": "2026-12-04T09:28:00",
   "hardware": {
-    "host": "imai01",
-    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
-    "gpu": "NVIDIA GeForce RTX 4090"
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
   },
-  "threshold": 0.49938198924064636,
+  "threshold": 0.005060331895947456,
   "threshold_rule": "dev word harmful recall >= 0.95",
-  "model": "microsoft/mdeberta-v3-base",
-  "revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+  "model": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
   "setting": "public",
   "augment": null,
   "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
-  "lr": 3e-05,
+  "lr": 2e-05,
   "epochs": 2,
   "batch": 32,
   "max_length": 64,
@@ -31,8 +31,8 @@
   },
   "latency_device": "cpu",
   "latency_dtype": "float32",
-  "torch_threads": 24,
-  "latency_ms_p50": 79.3080497533083,
-  "latency_ms_p95": 97.01518772635607,
+  "torch_threads": 12,
+  "latency_ms_p50": 15.99886450003396,
+  "latency_ms_p95": 19.067177450006056,
   "latency_n": 200
 }
