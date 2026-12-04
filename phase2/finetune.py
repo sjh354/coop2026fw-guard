@@ -53,7 +53,7 @@ class Model:
 
     def fit(self, texts, y, epochs):
         torch.manual_seed(0)
-        self.net = AutoModelForSequenceClassification.from_pretrained(self.model_id, num_labels=2).to(self.device)
+        self.net = AutoModelForSequenceClassification.from_pretrained(self.model_id, num_labels=2, dtype=torch.float32).to(self.device)
         texts, y = np.asarray(texts, dtype=object), np.asarray(y)
         w = torch.tensor(len(y) / (2 * np.bincount(y, minlength=2)), dtype=torch.float, device=self.device)
         steps = epochs * int(np.ceil(len(y) / BATCH))
@@ -109,7 +109,7 @@ def run(key, setting, aug, public):
         rest = bench.index[scores.isna()]
         scores[rest] = m.predict(bench.text[rest])
         train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
-    cpu = AutoModelForSequenceClassification.from_pretrained(m.model_id, num_labels=2)
+    cpu = AutoModelForSequenceClassification.from_pretrained(m.model_id, num_labels=2, dtype=torch.float32)
     cpu.load_state_dict({k: v.float().cpu() for k, v in m.net.state_dict().items()})
     m.net, m.device = cpu.eval(), "cpu"
     sample = bench[bench.split == "test"].sample(200, random_state=0)
