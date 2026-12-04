@@ -1,0 +1,13 @@
+split,lang,length,threshold,recall,fpr
+dev,en,sentence,0.4994,1.0000,1.0000
+dev,en,word,0.4994,1.0000,1.0000
+dev,es,sentence,0.4994,1.0000,1.0000
+dev,es,word,0.4994,1.0000,1.0000
+dev,ko,sentence,0.4994,1.0000,1.0000
+dev,ko,word,0.4994,1.0000,1.0000
+test,en,sentence,0.4994,1.0000,1.0000
+test,en,word,0.4994,1.0000,1.0000
+test,es,sentence,0.4994,1.0000,1.0000
+test,es,word,0.4994,1.0000,1.0000
+test,ko,sentence,0.4994,1.0000,1.0000
+test,ko,word,0.4994,1.0000,1.0000
