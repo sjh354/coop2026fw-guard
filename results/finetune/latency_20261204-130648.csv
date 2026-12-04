@@ -1,0 +1,16 @@
+model_key,model,latency_ms_p50,latency_ms_p95,latency_n,host,cpu,torch_threads,dtype
+mmbert_small,jhu-clsp/mmBERT-small,11.363,36.105,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+xlmr_base,FacebookAI/xlm-roberta-base,16.275,43.818,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+mdeberta_base,microsoft/mdeberta-v3-base,41.518,49.963,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+byt5_small,google/byt5-small,69.846,95.598,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+canine_c,google/canine-c,21.686,26.680,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+horizon_small,Horizon-Labs/multilingual-toxicity-small,11.238,23.080,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+horizon_base,Horizon-Labs/multilingual-toxicity-base,22.341,42.825,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+textdetox_mbert,textdetox/bert-multilingual-toxicity-classifier,16.416,30.120,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+kor_unsmile,smilegate-ai/kor_unsmile,16.916,21.102,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+korean_curse,2tle/korean-curse-detection,16.510,21.843,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+e5_small,intfloat/multilingual-e5-small,6.193,16.462,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+granite_97m_r2,ibm-granite/granite-embedding-97m-multilingual-r2,7.704,9.987,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+embeddinggemma,google/embeddinggemma-300m,34.392,56.721,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+bge_m3,BAAI/bge-m3,53.932,83.777,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32
+potion,minishlab/potion-multilingual-128M,0.121,10.903,200,DESKTOP-AM1BP1U,13th Gen Intel(R) Core(TM) i7-13700K,12,float32

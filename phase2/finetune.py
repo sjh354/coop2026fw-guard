@@ -1,6 +1,7 @@
 import argparse
 import random
 import sys
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -12,7 +13,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 
 from embedding_lr import MODELS as EMB
 from public import train_data
-from score import ROOT, latency, load_bench, save_run
+from score import RESULTS, ROOT, hardware, latency, load_bench, save_run
 from toxicity_clf import MODELS as TOX
 
 sys.path.insert(0, str(ROOT / "benchmark"))
@@ -177,11 +178,30 @@ def run(key, setting, aug, public):
     return save_run("finetune", name, pd.DataFrame({"id": bench.id, "score": scores}), meta)
 
 
+def latency_only(keys):
+    sample = load_bench().pipe(lambda b: b[b.split == "test"]).sample(200, random_state=0)
+    rows = []
+    for key in keys:
+        m = Model(key, "cpu")
+        m.net = m.build("cpu").eval()
+        rows.append({"model_key": key, "model": m.model_id, **latency(lambda x: m.predict([x]), list(sample.text))})
+        print(rows[-1], flush=True)
+    hw = hardware()
+    out = RESULTS / "finetune" / f"latency_{datetime.now().strftime('%Y%m%d-%H%M%S')}.csv"
+    pd.DataFrame(rows).assign(host=hw["host"], cpu=hw["cpu"], torch_threads=torch.get_num_threads(),
+                              dtype="float32").to_csv(out, index=False, float_format="%.3f")
+    return out
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
     p.add_argument("--setting", choices=["public", "dev", "dev_aug"], nargs="+", default=["dev", "dev_aug", "public"])
+    p.add_argument("--latency-only", action="store_true")
     a = p.parse_args()
+    if a.latency_only:
+        print(latency_only(a.model))
+        sys.exit()
     public = train_data() if "public" in a.setting else None
     for key in a.model:
         for s in a.setting:
