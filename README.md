@@ -52,6 +52,8 @@ guard/
     └── llm-probing/   # 난독화 욕설 LLM 내부 표현 프로빙 (Colab, 중단)
 ```
 
+학습한 모델은 `--save`를 주면 저장소 밖 `~/guard_ckpt/{결과 실행 이름}/`에 저장한다(Git 제외, 크기 때문에 lumiteach-237에만 둠). `info.json`에 불러오는 방법과 파일 설명을 적는다.
+
 벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정).
 
 ## 벤치마크 v1

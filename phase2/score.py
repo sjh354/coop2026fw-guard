@@ -12,6 +12,7 @@ from sklearn.metrics import roc_auc_score
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark" / "bench_v1.csv"
 RESULTS = ROOT / "results"
+CKPT = ROOT.parent / "guard_ckpt"
 RECALL_TARGET = 0.95
 
 

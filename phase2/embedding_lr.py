@@ -1,7 +1,10 @@
 import argparse
+import json
+import shutil
 import tempfile
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 import torch
@@ -12,7 +15,7 @@ from sklearn.model_selection import GroupKFold
 
 from public import train_data
 from quant import QUANT, export_int8, run_batches, session
-from score import latency, load_bench, save_run
+from score import CKPT, latency, load_bench, save_run
 
 MODELS = {
     "e5_small": ("intfloat/multilingual-e5-small", "query: "),
@@ -43,7 +46,7 @@ def int8_embedder(st, prompt, d):
     return embed
 
 
-def run(key, settings, public, int8=False):
+def run(key, settings, public, int8=False, save=False):
     model_id, prompt = MODELS[key]
     device = "cpu" if int8 or not torch.cuda.is_available() else "cuda"
     st = SentenceTransformer(model_id, device=device)
@@ -88,6 +91,18 @@ def run(key, settings, public, int8=False):
                 "torch_threads": torch.get_num_threads(), **lat}
         name = f"{key}_{setting}{'_onnx_int8' if int8 else ''}"
         out.append(save_run("embedding_lr", name, pd.DataFrame({"id": bench.id, "score": scores}), meta))
+        if save:
+            d = CKPT / out[-1][0].name
+            d.mkdir(parents=True)
+            joblib.dump(clf, d / "logistic_regression.joblib")
+            for f in Path(tmp.name).glob("model_int8.onnx*"):
+                shutil.copy(f, d)
+            info = {"model_key": key, "results_run": out[-1][0].name,
+                    "files": {"logistic_regression.joblib": "sklearn LogisticRegression on normalized embedding",
+                              **({"model_int8.onnx": f"{QUANT}, sentence embedding"} if int8 else {})},
+                    **{k: meta[k] for k in ("model", "revision", "setting", "prompt", "max_length", "dtype", "train")}}
+            (d / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2))
+            print("checkpoint", d, flush=True)
     tmp.cleanup()
     return out
 
@@ -97,8 +112,9 @@ if __name__ == "__main__":
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
     p.add_argument("--setting", choices=["public", "dev"], nargs="+", default=["public", "dev"])
     p.add_argument("--onnx-int8", action="store_true")
+    p.add_argument("--save", action="store_true")
     a = p.parse_args()
     public = train_data() if "public" in a.setting else None
     for key in a.model:
-        for path, _ in run(key, a.setting, public, a.onnx_int8):
+        for path, _ in run(key, a.setting, public, a.onnx_int8, a.save):
             print(path.name, flush=True)

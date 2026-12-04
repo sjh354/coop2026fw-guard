@@ -1,5 +1,6 @@
 import argparse
 import copy
+import json
 import random
 import sys
 import tempfile
@@ -10,6 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 from huggingface_hub import HfApi
+from safetensors.torch import load_model, save_model
 from sklearn.model_selection import GroupKFold
 from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
@@ -17,7 +19,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 from embedding_lr import MODELS as EMB
 from public import train_data
 from quant import INPUTS, QUANT, export_int8, run_batches, session
-from score import RESULTS, ROOT, hardware, latency, load_bench, save_run
+from score import CKPT, RESULTS, ROOT, hardware, latency, load_bench, save_run
 from toxicity_clf import MODELS as TOX
 
 sys.path.insert(0, str(ROOT / "benchmark"))
@@ -160,7 +162,28 @@ def int8_predict(m, texts):
     return lg[:, 1] - lg[:, 0]
 
 
-def run(key, setting, aug, public, int8=False):
+def save_checkpoint(c, base, meta):
+    d = CKPT / base.name
+    d.mkdir(parents=True)
+    save_model(c.net, str(d / "model.safetensors"))
+    export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
+    info = {"model_key": c.key, "results_run": base.name, "load": "finetune.load_checkpoint(path)",
+            "files": {"model.safetensors": "float32 state_dict", "model.onnx": "ONNX float32",
+                      "model_int8.onnx": QUANT},
+            **{k: meta[k] for k in ("model", "revision", "setting", "prompt", "max_length", "augment", "train")}}
+    (d / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2))
+    return d
+
+
+def load_checkpoint(path):
+    info = json.loads((Path(path) / "info.json").read_text())
+    m = Model(info["model_key"], "cpu")
+    m.net = m.build("cpu").eval()
+    load_model(m.net, str(Path(path) / "model.safetensors"))
+    return m
+
+
+def run(key, setting, aug, public, int8=False, save=False):
     bench = load_bench()
     m = Model(key, "cuda")
     scores = pd.Series(np.nan, index=bench.index)
@@ -206,6 +229,8 @@ def run(key, setting, aug, public, int8=False):
         meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT,
                       paired_float32_run=out[0][0].name)
         out.append(save_run("finetune", f"{name}_onnx_int8", pd.DataFrame({"id": bench.id, "score": q}), meta_q))
+    if save:
+        print("checkpoint", save_checkpoint(c, out[0][0], meta), flush=True)
     return out
 
 
@@ -256,6 +281,7 @@ if __name__ == "__main__":
     p.add_argument("--setting", choices=["public", "dev", "dev_aug"], nargs="+", default=["dev", "dev_aug", "public"])
     p.add_argument("--latency-only", action="store_true")
     p.add_argument("--onnx-int8", action="store_true")
+    p.add_argument("--save", action="store_true")
     a = p.parse_args()
     if a.latency_only:
         print(onnx_latency(a.model) if a.onnx_int8 else latency_only(a.model))
@@ -263,5 +289,5 @@ if __name__ == "__main__":
     public = train_data() if "public" in a.setting else None
     for key in a.model:
         for s in a.setting:
-            for base, _ in run(key, s.removesuffix("_aug"), s.endswith("_aug"), public, a.onnx_int8):
+            for base, _ in run(key, s.removesuffix("_aug"), s.endswith("_aug"), public, a.onnx_int8, a.save):
                 print(base.name, flush=True)
