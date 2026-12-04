@@ -19,7 +19,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 
 from embedding_lr import MODELS as EMB
 from public import train_data
-from quant import INPUTS, QUANT, export_int8, run_batches, session
+from quant import EXAMPLE, INPUTS, QUANT, export_int8, run_batches, session
 from score import CKPT, EXTRA, RESULTS, ROOT, hardware, latency, load_bench, load_extra, save_run
 from toxicity_clf import MODELS as TOX
 
@@ -175,8 +175,8 @@ def to_cpu(m):
 def int8_predict(m, texts):
     c = to_cpu(m)
     with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
-        _, path = export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
-        lg = run_batches(session(path), c.encode, texts)
+        _, path = export_int8(c.logits, c.net, c.encode(EXAMPLE), c.max_len, d)
+        lg = run_batches(session(path), c.encode, texts, 1)
     return lg[:, 1] - lg[:, 0]
 
 
@@ -184,7 +184,7 @@ def save_checkpoint(c, base, meta):
     d = CKPT / base.name
     d.mkdir(parents=True)
     save_model(c.net, str(d / "model.safetensors"))
-    export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
+    export_int8(c.logits, c.net, c.encode(EXAMPLE), c.max_len, d)
     info = {"model_key": c.key, "results_run": base.name, "load": "finetune.load_checkpoint(path)",
             "files": {"model.safetensors": "float32 state_dict", "model.onnx": "ONNX float32",
                       "model_int8.onnx": QUANT},
@@ -249,7 +249,7 @@ def run(key, setting, aug, public, int8=False, save=False, extra=None):
     pd.DataFrame(m.log).to_csv(f"{out[0][0]}.trainlog.csv", index=False, float_format="%.6g")
     if int8:
         meta_q = {k: v for k, v in meta.items() if not k.startswith("latency")}
-        meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT,
+        meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT, int8_batch=1,
                       paired_float32_run=out[0][0].name)
         out.append(save_run("finetune", f"{name}_onnx_int8", pd.DataFrame({"id": bench.id, "score": q}), meta_q))
     if save:
@@ -278,7 +278,7 @@ def onnx_latency(keys):
     for key in keys:
         m = Model(key, "cpu")
         m.net = m.build("cpu").eval()
-        enc = m.encode(["예시 입력", "an example input"])
+        enc = m.encode(EXAMPLE)
         enc = {k: enc[k] for k in INPUTS}
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
             paths = dict(zip(["float32", "int8"], export_int8(m.logits, m.net, enc, m.max_len, d)))

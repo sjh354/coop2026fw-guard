@@ -14,7 +14,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 
 from public import train_data
-from quant import QUANT, export_int8, run_batches, session
+from quant import EXAMPLE, QUANT, export_int8, run_batches, session
 from score import CKPT, EXTRA, ROOT, latency, load_bench, load_extra, save_run
 
 MODELS = {
@@ -35,12 +35,12 @@ def int8_embedder(st, prompt, d):
     def tokenize(texts):
         return st.tokenize([prompt + t for t in texts])
 
-    _, path = export_int8(lambda f: st(f)["sentence_embedding"], st, tokenize(["예시 입력", "an example input"]),
+    _, path = export_int8(lambda f: st(f)["sentence_embedding"], st, tokenize(EXAMPLE),
                           MAX_LEN, d)
     run_q = session(path)
 
     def embed(texts, dev=None):
-        x = run_batches(run_q, tokenize, texts, 64)
+        x = run_batches(run_q, tokenize, texts, 1)
         return x / np.linalg.norm(x, axis=1, keepdims=True)
 
     return embed
@@ -97,7 +97,7 @@ def run(key, settings, public, int8=False, save=False, extra=None):
                 "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
                 "embedding_dim": int(xb.shape[1]), "dtype": "int8 weights" if int8 else "float32",
                 "max_length": MAX_LEN, "train": train, "embedding_device": "cpu (onnxruntime)" if int8 else device,
-                "quantization": QUANT if int8 else None, "latency_device": "cpu",
+                "quantization": QUANT if int8 else None, "int8_batch": 1 if int8 else None, "latency_device": "cpu",
                 "torch_threads": torch.get_num_threads(), **lat}
         name = f"{key}_{setting}{'_onnx_int8' if int8 else ''}"
         out.append(save_run("embedding_lr", name, pd.DataFrame({"id": bench.id, "score": scores}), meta))
