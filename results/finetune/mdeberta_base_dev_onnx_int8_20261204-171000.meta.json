@@ -1,0 +1,39 @@
+{
+  "family": "finetune",
+  "run": "mdeberta_base_dev_onnx_int8_20261204-171000",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "ed9c8fc5983dca3330e267f1e2cab5b4680d6806",
+  "date": "2026-12-04T17:10:00",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -4.2327351570129395,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "microsoft/mdeberta-v3-base",
+  "revision": "a0484667b22365f84929a935b5e50a51f71f159d",
+  "setting": "dev",
+  "head": "AutoModelForSequenceClassification, 2-class head (new head when label count differs)",
+  "prompt": null,
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 3e-05,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 64,
+  "train_dtype": "bfloat16 autocast",
+  "predict_dtype": "int8 weights",
+  "score": "logit margin (harmful - normal)",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 1155
+  },
+  "torch_threads": 24,
+  "runtime": "onnxruntime (CPU)",
+  "quantization": "onnxruntime quantize_dynamic, QInt8 weights",
+  "int8_batch": 1,
+  "paired_float32_run": "mdeberta_base_dev_20261204-170959"
+}
