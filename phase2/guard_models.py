@@ -96,18 +96,18 @@ def load(model_id):
     return tok, AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32, device_map="cuda").eval()
 
 
-def run(key):
+def run(key, batch):
     model_id, kind = MODELS[key]
     bench = load_bench()
     tok, model = load(model_id)
-    scores, raws = predict(model, tok, kind, list(bench.text))
+    scores, raws = predict(model, tok, kind, list(bench.text), batch)
     sample = bench[bench.split == "test"].sample(200, random_state=0)
     lat = latency(lambda t: predict(model, tok, kind, [t]), list(sample.text))
     n_fail = int(np.isnan(scores).sum())
     meta = {"model": model_id, "revision": HfApi().model_info(model_id).sha, "setting": "pretrained",
             "score_rule": "sguard: max over 5 categories logit(unsafe) - logit(safe)" if kind == "sguard"
             else f"log-odds harmful vs safe at first decision token, candidates {CANDIDATES[kind]}",
-            "parse_failures": n_fail, "dtype": "float32", "max_new_tokens": MAX_NEW,
+            "parse_failures": n_fail, "batch": batch, "dtype": "float32", "max_new_tokens": MAX_NEW,
             "latency_device": "cuda", "latency_batch": 1, **lat}
     preds = pd.DataFrame({"id": bench.id, "score": np.nan_to_num(scores, nan=np.nanmax(scores) + 1)})
     base, _ = save_run("guard_models", key, preds, meta)
@@ -118,6 +118,8 @@ def run(key):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
-    for key in p.parse_args().model:
-        base, n_fail = run(key)
+    p.add_argument("--batch", type=int, default=32)
+    a = p.parse_args()
+    for key in a.model:
+        base, n_fail = run(key, a.batch)
         print(base.name, "parse_failures", n_fail, flush=True)
