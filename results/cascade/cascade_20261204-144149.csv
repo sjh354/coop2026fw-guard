@@ -1,0 +1,45 @@
+combo,kind,split,recall,fpr,recall_ko,fpr_ko,recall_en,fpr_en,recall_es,fpr_es,recall_obf,fpr_hard_negative,deferral,latency_ms_mean
+bge-m3 fine-tuning (ONNX int8),single,dev,0.9518,0.1566,0.9408,0.1491,0.9737,0.1698,0.9408,0.1509,0.9781,0.2985,0.0000,16.3100
+bge-m3 fine-tuning (ONNX int8),single,test,0.9324,0.1775,0.8851,0.1548,0.9730,0.1677,0.9392,0.2086,0.9550,0.3256,0.0000,16.3100
+mDeBERTa-v3-base fine-tuning (ONNX float32),single,dev,0.9518,0.1608,0.9145,0.1925,0.9868,0.1572,0.9539,0.1321,0.9868,0.2313,0.0000,21.8900
+mDeBERTa-v3-base fine-tuning (ONNX float32),single,test,0.9144,0.1315,0.8716,0.1419,0.9459,0.1180,0.9257,0.1350,0.9369,0.2171,0.0000,21.8900
+embeddinggemma-300m + LR (ONNX int8),single,dev,0.9518,0.1712,0.9079,0.2112,0.9803,0.1698,0.9671,0.1321,0.9781,0.3209,0.0000,13.2139
+embeddinggemma-300m + LR (ONNX int8),single,test,0.9279,0.1816,0.8851,0.1806,0.9730,0.1801,0.9257,0.1840,0.9685,0.3101,0.0000,13.2139
+Qwen3Guard-Gen-4B (GPU),single,dev,0.9518,0.2422,0.9211,0.3230,0.9868,0.1635,0.9474,0.2390,0.9430,0.4627,0.0000,223.8919
+Qwen3Guard-Gen-4B (GPU),single,test,0.9662,0.2422,0.9257,0.3290,1.0000,0.1553,0.9730,0.2454,0.9685,0.4574,0.0000,223.8919
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8),a,dev,0.9518,0.1461,0.9276,0.1615,0.9868,0.1384,0.9408,0.1384,0.9649,0.2761,0.0000,13.2843
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8),a,test,0.9482,0.1670,0.9054,0.1548,0.9797,0.1615,0.9595,0.1840,0.9640,0.3023,0.0000,13.7042
+사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32),a,dev,0.9518,0.1524,0.9211,0.1863,0.9868,0.1447,0.9474,0.1258,0.9781,0.2388,0.0000,17.8258
+사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32),a,test,0.9302,0.1294,0.8986,0.1548,0.9459,0.1056,0.9459,0.1288,0.9414,0.2248,0.0000,18.3895
+사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8),a,dev,0.9518,0.1608,0.9211,0.1988,0.9803,0.1635,0.9539,0.1195,0.9825,0.3134,0.0000,10.7644
+사전 정확 매칭 (정규화) → embeddinggemma-300m + LR (ONNX int8),a,test,0.9369,0.1795,0.9122,0.1806,0.9662,0.1677,0.9324,0.1902,0.9730,0.3101,0.0000,11.1046
+bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32),c,dev,0.9518,0.1399,0.9211,0.1739,0.9934,0.1384,0.9408,0.1069,0.9781,0.2239,0.0000,38.2000
+bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32),c,test,0.9324,0.1587,0.8851,0.1484,0.9730,0.1553,0.9392,0.1718,0.9369,0.2713,0.0000,38.2000
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32),a+c,dev,0.9518,0.1336,0.9211,0.1677,0.9868,0.1321,0.9474,0.1006,0.9737,0.2313,0.0000,31.1006
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + mDeBERTa-v3-base fine-tuning (ONNX float32),a+c,test,0.9392,0.1545,0.8986,0.1677,0.9730,0.1491,0.9459,0.1472,0.9459,0.2946,0.0000,32.0842
+bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8),c,dev,0.9518,0.1357,0.9013,0.1491,0.9934,0.1447,0.9605,0.1132,0.9868,0.2612,0.0000,29.5239
+bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8),c,test,0.9505,0.1691,0.9054,0.1355,0.9932,0.1739,0.9527,0.1963,0.9775,0.2946,0.0000,29.5239
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8),a+c,dev,0.9518,0.1253,0.9145,0.1553,0.9803,0.1321,0.9605,0.0881,0.9825,0.2463,0.0000,24.0391
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8),a+c,test,0.9550,0.1691,0.9189,0.1484,0.9865,0.1739,0.9595,0.1840,0.9820,0.3101,0.0000,24.7994
+mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8),c,dev,0.9518,0.1566,0.9145,0.1863,0.9868,0.1635,0.9539,0.1195,0.9912,0.2537,0.0000,35.1039
+mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8),c,test,0.9347,0.1441,0.8851,0.1355,0.9662,0.1304,0.9527,0.1656,0.9640,0.2248,0.0000,35.1039
+사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8),a+c,dev,0.9518,0.1399,0.9211,0.1801,0.9803,0.1447,0.9539,0.0943,0.9781,0.2313,0.0000,28.5807
+사전 정확 매칭 (정규화) → mDeBERTa-v3-base fine-tuning (ONNX float32) + embeddinggemma-300m + LR (ONNX int8),a+c,test,0.9257,0.1294,0.8919,0.1419,0.9459,0.1180,0.9392,0.1288,0.9595,0.2171,0.0000,29.4846
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,dev,0.9518,0.1086,0.9474,0.0994,0.9737,0.1321,0.9342,0.0943,0.9868,0.2015,0.0995,38.5795
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,test,0.9279,0.1524,0.8716,0.1290,0.9730,0.1553,0.9392,0.1718,0.9505,0.2558,0.0726,32.5622
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,dev,0.9539,0.1065,0.9474,0.0994,0.9737,0.1195,0.9408,0.1006,0.9868,0.1866,0.1497,49.8339
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,test,0.9257,0.1545,0.8649,0.1548,0.9730,0.1491,0.9392,0.1595,0.9505,0.2713,0.1365,46.8738
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,dev,0.9539,0.1044,0.9408,0.0994,0.9737,0.1132,0.9474,0.1006,0.9868,0.1866,0.2246,66.5959
+bge-m3 fine-tuning (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,test,0.9257,0.1566,0.8649,0.1548,0.9730,0.1491,0.9392,0.1656,0.9505,0.2868,0.1961,60.2151
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,dev,0.9518,0.1232,0.9079,0.1366,0.9868,0.1195,0.9605,0.1132,0.9868,0.1642,0.0995,44.1595
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,test,0.9122,0.1190,0.8649,0.1355,0.9527,0.1056,0.9189,0.1166,0.9324,0.1783,0.0943,42.9936
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,dev,0.9518,0.1148,0.9079,0.1366,0.9868,0.1069,0.9605,0.1006,0.9868,0.1493,0.1497,55.4139
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,test,0.9122,0.1148,0.8649,0.1355,0.9527,0.0994,0.9189,0.1104,0.9324,0.1705,0.1398,53.1815
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,dev,0.9518,0.1148,0.9079,0.1366,0.9868,0.1069,0.9605,0.1006,0.9868,0.1493,0.1497,55.4139
+mDeBERTa-v3-base fine-tuning (ONNX float32) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,test,0.9122,0.1148,0.8649,0.1355,0.9527,0.0994,0.9189,0.1104,0.9324,0.1705,0.1398,53.1815
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,dev,0.9518,0.1587,0.9276,0.1925,0.9803,0.1572,0.9474,0.1258,0.9693,0.3209,0.0749,29.9759
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤10%),b,test,0.9505,0.1795,0.9189,0.1806,0.9797,0.1677,0.9527,0.1902,0.9865,0.3178,0.0607,26.7978
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,dev,0.9583,0.1399,0.9276,0.1553,0.9868,0.1321,0.9605,0.1321,0.9868,0.2836,0.2000,57.9923
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤20%),b,test,0.9482,0.1712,0.9122,0.1742,0.9797,0.1615,0.9527,0.1779,0.9775,0.2946,0.1842,54.4508
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,dev,0.9561,0.1357,0.9211,0.1553,0.9868,0.1195,0.9605,0.1321,0.9868,0.2761,0.2749,74.7543
+embeddinggemma-300m + LR (ONNX int8) → Qwen3Guard-Gen-4B (GPU) (넘김 ≤30%),b,test,0.9482,0.1670,0.9122,0.1742,0.9797,0.1553,0.9527,0.1718,0.9775,0.2791,0.2438,67.7921
