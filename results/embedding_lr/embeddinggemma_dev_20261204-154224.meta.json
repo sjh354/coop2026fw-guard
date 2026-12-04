@@ -1,0 +1,32 @@
+{
+  "family": "embedding_lr",
+  "run": "embeddinggemma_dev_20261204-154224",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "92f7545ed529cf51dd12a8fc05f580b606dee5eb",
+  "date": "2026-12-04T15:42:25",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.42217907309532166,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/embeddinggemma-300m",
+  "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+  "setting": "dev",
+  "prompt": "task: classification | query: ",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 768,
+  "dtype": "float32",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1155
+  },
+  "embedding_device": "cuda",
+  "quantization": null,
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 34.9867954992078,
+  "latency_ms_p95": 41.41879165199498,
+  "latency_n": 200
+}

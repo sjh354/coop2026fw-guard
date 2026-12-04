@@ -1,8 +1,10 @@
 """seeds.csv + 공개 문장 데이터로 공통 벤치마크(bench_v1.csv)와 검수 표본(review_sample.csv)을 만든다.
+--v2-test는 seeds_v2_test.csv로 단어 입력만 있는 test 전용 벤치마크(bench_v2_test.csv)와 검수 표본(review_sample_v2_test.csv)을 만든다.
 
-실행: python benchmark/build.py  (저장소 최상위에서)
+실행: python benchmark/build.py [--v2-test]  (저장소 최상위에서)
 같은 seed와 같은 외부 데이터 revision이면 같은 결과가 나온다.
 """
+import argparse
 import random
 from pathlib import Path
 
@@ -158,14 +160,14 @@ def obfuscate(text, lang, start, taken):
 
 
 # ---------------------------------------------------------------- 단어·짧은 입력
-def word_rows(seeds, lexicon):
+def word_rows(seeds, lexicon, n_normal_obf=30, prefix="w", taken_extra=frozenset()):
     rows, counters = [], {}
     rng = random.Random(SEED)
     for lang, g in seeds.groupby("lang", sort=False):
-        normal_obf = set(rng.sample(list(g[g.subset == "normal"].index), 30))
-        taken = set(g.text)
+        normal_obf = set(rng.sample(list(g[g.subset == "normal"].index), n_normal_obf))
+        taken = set(g.text) | set(taken_extra)
         for n, (idx, r) in enumerate(g.iterrows()):
-            base_id = f"{lang}-w{n:04d}"
+            base_id = f"{lang}-{prefix}{n:04d}"
             base = dict(base_id=base_id, lang=lang, subset=r.subset, label=r.label,
                         category=r.category, subtype=r.subtype, base_text=r.text,
                         source=r.source, gen_model=GEN_MODEL if r.source == "claude-session" else "",
@@ -240,25 +242,32 @@ def review_sample(df):
     return s.assign(review_label="", review_note="")
 
 
-def main():
-    seeds = pd.read_csv(HERE / "seeds.csv", keep_default_na=False)
+def main(v2_test=False):
     lex = load_dataset("textdetox/multilingual_toxic_lexicon")
     lexicon = {l: {w.lower() for w in lex[l]["text"]} for l in ["en", "es"]}
     LEXICON.update(lexicon["en"] | lexicon["es"])
 
-    df = pd.DataFrame(word_rows(seeds, lexicon) + sentence_rows())
+    if v2_test:
+        version, seeds = "v2_test", pd.read_csv(HERE / "seeds_v2_test.csv", keep_default_na=False)
+        v1 = set(pd.read_csv(HERE / f"bench_{VERSION}.csv", keep_default_na=False).text)
+        df = pd.DataFrame(word_rows(seeds, lexicon, n_normal_obf=15, prefix="v2w", taken_extra=v1))
+    else:
+        version, seeds = VERSION, pd.read_csv(HERE / "seeds.csv", keep_default_na=False)
+        df = pd.DataFrame(word_rows(seeds, lexicon) + sentence_rows())
     df["in_textdetox_lexicon"] = df.in_textdetox_lexicon.fillna(False).astype(bool)
     df["gen_model"] = df.gen_model.fillna("")
     df["length"] = df.subset.map(lambda s: "sentence" if s == "sentence" else "word")
-    df["split"] = assign_split(df)
-    df["id"] = [f"{VERSION}-{i:05d}" for i in range(len(df))]
+    df["split"] = "test" if v2_test else assign_split(df)
+    df["id"] = [f"{version}-{i:05d}" for i in range(len(df))]
     cols = ["id", "base_id", "split", "lang", "length", "subset", "label", "category", "subtype",
             "variant", "text", "base_text", "source", "gen_model", "in_textdetox_lexicon"]
     df = df[cols]
     assert not df.duplicated(["lang", "text", "label"]).any()
-    df.to_csv(HERE / f"bench_{VERSION}.csv", index=False)
-    review_sample(df).to_csv(HERE / "review_sample.csv", index=False)
+    df.to_csv(HERE / f"bench_{version}.csv", index=False)
+    review_sample(df).to_csv(HERE / ("review_sample_v2_test.csv" if v2_test else "review_sample.csv"), index=False)
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser()
+    p.add_argument("--v2-test", action="store_true")
+    main(p.parse_args().v2_test)
