@@ -1,0 +1,38 @@
+{
+  "family": "toxicity_clf",
+  "run": "kor_unsmile_20261203-171740",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:17:40",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.08270227909088135,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "smilegate-ai/kor_unsmile",
+  "revision": "f597423eeff8e6da99cad85cbe3a81adf5225637",
+  "setting": "pretrained",
+  "score_rule": "1-sigmoid_clean",
+  "labels": {
+    "0": "여성/가족",
+    "1": "남성",
+    "2": "성소수자",
+    "3": "인종/국적",
+    "4": "연령",
+    "5": "지역",
+    "6": "종교",
+    "7": "기타 혐오",
+    "8": "악플/욕설",
+    "9": "clean"
+  },
+  "dtype": "float32",
+  "max_length": 128,
+  "scoring_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 19.61906499855104,
+  "latency_ms_p95": 24.753884148776702,
+  "latency_n": 200
+}

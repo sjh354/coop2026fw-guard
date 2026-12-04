@@ -2,14 +2,14 @@
 
 K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는 단어~짧은 문장을 실시간으로 걸러 내는 **다국어 유해 텍스트 필터**를 연구한다. 판정 범위는 욕설·비속어, 비하·혐오, 성적·폭력·약물·자해, 괴롭힘·개인정보이고 난독화 변형(ㅆ1발, tlqkf, sh1t 등)을 포함한다.
 
-1단계 목표는 공통 벤치마크(한국어·영어·스페인어 중심)를 만들고, 접근 방법을 계열별(사전·규칙, 전통 ML, 소형 encoder, guard 모델, 외부 API, LLM 판정, 내부 표현 프로빙)로 같은 기준에서 비교해 가장 유망한 계열을 고르는 것이다.
+1단계 목표는 공통 벤치마크(한국어·영어·스페인어 중심)를 만들고, 접근 방법을 계열별(사전·규칙, 전통 ML, 소형 encoder, guard 모델)로 같은 기준에서 비교해 가장 유망한 계열을 고르는 것이다.
 
 ## 진행 상태
 
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
-- [ ] Phase 2: 계열별 기준선 (계열마다 대표 후보 1~2개)
-- [ ] Phase 3: 비교표와 결론
+- [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
+- [ ] Phase 3: cascade 비교, 비교표와 결론
 
 ## 빠른 시작
 
@@ -33,11 +33,26 @@ guard/
 │   ├── build.py           # seeds + 공개 문장 데이터 → 난독화 변형, dev/test 분할, 검수 표본
 │   ├── bench_v1.csv       # 벤치마크 v1 (2,339행)
 │   └── review_sample.csv  # 사용자 검수용 언어별 100행 (생성 라벨 표시, 틀린 행만 review_label 기입)
+├── phase2/            # 계열별 기준선 코드
+│   ├── score.py           # 공통 채점 (AUROC, threshold별 recall·오탐률, 언어·난독화·범주별 분할), 결과 저장
+│   ├── public.py          # 공개 학습 데이터 (KOTOX train, K-MHaS train, textdetox) 와 사전
+│   ├── normalize.py       # 정규화 (자모 분해, 두벌식 역변환, leet, 동형 문자 등)
+│   ├── dictionary.py      # 사전·규칙 기준선
+│   ├── tfidf_lr.py        # char n-gram TF-IDF + logistic regression 기준선
+│   ├── fasttext_clf.py    # fastText supervised 기준선 (subword 1~4글자)
+│   ├── toxicity_clf.py    # 공개 사전학습 독성 분류기 (Horizon, textdetox, kor_unsmile 등) 그대로 채점
+│   ├── embedding_lr.py    # 다국어 embedding 모델 + logistic regression 기준선
+│   ├── finetune.py        # 소형 encoder fine-tuning (공개 데이터 / dev 학습, 난독화 augmentation), CPU·ONNX int8 지연 측정
+│   ├── quant.py           # ONNX 변환 + onnxruntime int8 동적 quantization 공통 함수
+│   └── guard_models.py    # 공개 guard 모델 (Llama Guard, PolyGuard, SGuard, Qwen3Guard) 채점
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json)
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드
     └── llm-probing/   # 난독화 욕설 LLM 내부 표현 프로빙 (Colab, 중단)
 ```
+
+학습한 모델은 `--save`를 주면 저장소 밖 `~/guard_ckpt/{결과 실행 이름}/`에 저장한다(Git 제외, 크기 때문에 lumiteach-237에만 둠). `info.json`에 불러오는 방법과 파일 설명을 적는다.
 
 벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정).
 

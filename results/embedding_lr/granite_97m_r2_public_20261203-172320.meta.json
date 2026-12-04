@@ -1,0 +1,34 @@
+{
+  "family": "embedding_lr",
+  "run": "granite_97m_r2_public_20261203-172320",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-03T17:23:20",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.12833088636398315,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "ibm-granite/granite-embedding-97m-multilingual-r2",
+  "revision": "d0638e6c9b1f30388df3fd3187951b547c422883",
+  "setting": "public",
+  "prompt": "",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 384,
+  "dtype": "float32",
+  "max_length": 128,
+  "train": {
+    "en/textdetox": 4800,
+    "es/textdetox": 4900,
+    "ko/kmhas": 78554,
+    "ko/kotox": 14680
+  },
+  "embedding_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 8.138549001159845,
+  "latency_ms_p95": 16.8299992532411,
+  "latency_n": 200
+}

@@ -8,3 +8,13 @@ numpy==2.5.5
 scikit-learn==1.9.1
 matplotlib==3.11.2
 tqdm==4.70.1
+rapidfuzz==3.14.7
+sentence-transformers==6.3.0
+sentencepiece==0.2.3
+protobuf==7.36.2
+fasttext==0.9.3
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
+safetensors==0.8.0
+joblib==1.6.0

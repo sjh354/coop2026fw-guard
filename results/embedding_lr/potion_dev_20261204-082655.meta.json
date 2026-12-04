@@ -1,0 +1,31 @@
+{
+  "family": "embedding_lr",
+  "run": "potion_dev_20261204-082655",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "05def458c1fd27872b91809529429251372a1ee9",
+  "date": "2026-12-04T08:26:55",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.30783364176750183,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "minishlab/potion-multilingual-128M",
+  "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+  "setting": "dev",
+  "prompt": "",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 256,
+  "dtype": "float32",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1155
+  },
+  "embedding_device": "cuda",
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 0.372953500004769,
+  "latency_ms_p95": 0.5804471500312045,
+  "latency_n": 200
+}

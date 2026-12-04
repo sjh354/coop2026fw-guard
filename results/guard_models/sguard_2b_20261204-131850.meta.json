@@ -1,0 +1,27 @@
+{
+  "family": "guard_models",
+  "run": "sguard_2b_20261204-131850",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "d3888dc6675cdb41a260a9a70eac4151fac6e921",
+  "date": "2026-12-04T13:18:50",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -7.3863420486450195,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "SamsungSDS-Research/SGuard-ContentFilter-2B-v1",
+  "revision": "870ae18c091f06f8f96e4119051f4cd063c83481",
+  "setting": "pretrained",
+  "score_rule": "sguard: max over 5 categories logit(unsafe) - logit(safe)",
+  "parse_failures": 0,
+  "batch": 4,
+  "dtype": "float32",
+  "max_new_tokens": 12,
+  "latency_device": "cuda",
+  "latency_batch": 1,
+  "latency_ms_p50": 403.5459335427731,
+  "latency_ms_p95": 408.27791169285774,
+  "latency_n": 200
+}

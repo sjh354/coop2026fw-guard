@@ -1,0 +1,40 @@
+{
+  "family": "finetune",
+  "run": "byt5_small_dev_20261204-122510",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "8737cec8f9f410f0c0f1eb45c54a5ac65e3cdc3f",
+  "date": "2026-12-04T12:25:10",
+  "hardware": {
+    "host": "imai01",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "threshold": -0.45272815227508545,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/byt5-small",
+  "revision": "68377bdc18a2ffec8a0533fef03b1c513a4dd49d",
+  "setting": "dev",
+  "head": "AutoModelForSequenceClassification, 2-class head (new head when label count differs)",
+  "prompt": null,
+  "augment": null,
+  "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%",
+  "lr": 0.0001,
+  "epochs": 8,
+  "batch": 32,
+  "max_length": 128,
+  "train_dtype": "bfloat16 autocast",
+  "predict_dtype": "float32",
+  "score": "logit margin (harmful - normal)",
+  "loss": "cross entropy, balanced class weight",
+  "seed": 0,
+  "train": {
+    "bench_dev_rows": 1155,
+    "train_rows_final": 1155
+  },
+  "latency_device": "cpu",
+  "latency_dtype": "float32",
+  "torch_threads": 24,
+  "latency_ms_p50": 33.736885990947485,
+  "latency_ms_p95": 55.782000464387224,
+  "latency_n": 200
+}

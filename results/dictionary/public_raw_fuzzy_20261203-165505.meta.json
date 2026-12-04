@@ -1,0 +1,29 @@
+{
+  "family": "dictionary",
+  "run": "public_raw_fuzzy_20261203-165505",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "410f719c6cf4142fa3eda99af2d7f2726b34b093",
+  "date": "2026-12-03T16:55:06",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.0,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "dictionary",
+  "setting": "public",
+  "normalize": false,
+  "match": "fuzzy",
+  "lexicon": "ko: KOTOX train + K-MHaS train 유해 쪽 음절 2~3-gram, en/es: textdetox multilingual_toxic_lexicon",
+  "lexicon_size": {
+    "ko": 1574,
+    "en": 3378,
+    "es": 1194
+  },
+  "choseong_size": 0,
+  "language_known": true,
+  "latency_ms_p50": 0.8767700001044432,
+  "latency_ms_p95": 2.7524387025550814,
+  "latency_n": 200
+}

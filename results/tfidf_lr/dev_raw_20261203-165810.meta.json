@@ -1,0 +1,24 @@
+{
+  "family": "tfidf_lr",
+  "run": "dev_raw_20261203-165810",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "410f719c6cf4142fa3eda99af2d7f2726b34b093",
+  "date": "2026-12-03T16:58:11",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.36310343607747814,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "char_wb 1-4gram TF-IDF + logistic regression (class_weight=balanced)",
+  "setting": "dev",
+  "normalize": false,
+  "train": {
+    "bench_dev_rows": 1155
+  },
+  "language_known": false,
+  "latency_ms_p50": 0.44691200127999764,
+  "latency_ms_p95": 5.885487100204034,
+  "latency_n": 200
+}
