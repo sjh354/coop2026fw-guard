@@ -1,4 +1,6 @@
 import argparse
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -9,6 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 
 from public import train_data
+from quant import QUANT, export_int8, run_batches, session
 from score import latency, load_bench, save_run
 
 MODELS = {
@@ -25,9 +28,24 @@ def fit(x, y):
     return LogisticRegression(max_iter=3000, class_weight="balanced").fit(x, y)
 
 
-def run(key, settings, public):
+def int8_embedder(st, prompt, d):
+    def tokenize(texts):
+        return st.tokenize([prompt + t for t in texts])
+
+    _, path = export_int8(lambda f: st(f)["sentence_embedding"], st, tokenize(["예시 입력", "an example input"]),
+                          MAX_LEN, d)
+    run_q = session(path)
+
+    def embed(texts, dev=None):
+        x = run_batches(run_q, tokenize, texts, 64)
+        return x / np.linalg.norm(x, axis=1, keepdims=True)
+
+    return embed
+
+
+def run(key, settings, public, int8=False):
     model_id, prompt = MODELS[key]
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cpu" if int8 or not torch.cuda.is_available() else "cuda"
     st = SentenceTransformer(model_id, device=device)
     if key != "potion":
         st.max_seq_length = MAX_LEN
@@ -36,6 +54,9 @@ def run(key, settings, public):
         return st.encode(list(texts), prompt=prompt, batch_size=64, normalize_embeddings=True,
                          convert_to_numpy=True, device=dev)
 
+    tmp = tempfile.TemporaryDirectory(dir=Path.home() / ".cache")
+    if int8:
+        embed = int8_embedder(st.eval(), prompt, tmp.name)
     bench = load_bench()
     xb = embed(bench.text)
     xp = embed(public.text.astype(str)) if "public" in settings else None
@@ -61,9 +82,13 @@ def run(key, settings, public):
         lat = latency(lambda t: clf.predict_proba(embed([t], "cpu")), list(sample.text))
         meta = {"model": model_id, "revision": revision, "setting": setting, "prompt": prompt,
                 "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
-                "embedding_dim": int(xb.shape[1]), "dtype": "float32", "max_length": MAX_LEN, "train": train,
-                "embedding_device": device, "latency_device": "cpu", "torch_threads": torch.get_num_threads(), **lat}
-        out.append(save_run("embedding_lr", f"{key}_{setting}", pd.DataFrame({"id": bench.id, "score": scores}), meta))
+                "embedding_dim": int(xb.shape[1]), "dtype": "int8 weights" if int8 else "float32",
+                "max_length": MAX_LEN, "train": train, "embedding_device": "cpu (onnxruntime)" if int8 else device,
+                "quantization": QUANT if int8 else None, "latency_device": "cpu",
+                "torch_threads": torch.get_num_threads(), **lat}
+        name = f"{key}_{setting}{'_onnx_int8' if int8 else ''}"
+        out.append(save_run("embedding_lr", name, pd.DataFrame({"id": bench.id, "score": scores}), meta))
+    tmp.cleanup()
     return out
 
 
@@ -71,8 +96,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
     p.add_argument("--setting", choices=["public", "dev"], nargs="+", default=["public", "dev"])
+    p.add_argument("--onnx-int8", action="store_true")
     a = p.parse_args()
     public = train_data() if "public" in a.setting else None
     for key in a.model:
-        for path, _ in run(key, a.setting, public):
+        for path, _ in run(key, a.setting, public, a.onnx_int8):
             print(path.name, flush=True)

@@ -43,6 +43,7 @@ guard/
 │   ├── toxicity_clf.py    # 공개 사전학습 독성 분류기 (Horizon, textdetox, kor_unsmile 등) 그대로 채점
 │   ├── embedding_lr.py    # 다국어 embedding 모델 + logistic regression 기준선
 │   ├── finetune.py        # 소형 encoder fine-tuning (공개 데이터 / dev 학습, 난독화 augmentation), CPU·ONNX int8 지연 측정
+│   ├── quant.py           # ONNX 변환 + onnxruntime int8 동적 quantization 공통 함수
 │   └── guard_models.py    # 공개 guard 모델 (Llama Guard, PolyGuard, SGuard, Qwen3Guard) 채점
 ├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json)
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md

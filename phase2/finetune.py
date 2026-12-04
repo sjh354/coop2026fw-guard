@@ -1,4 +1,5 @@
 import argparse
+import copy
 import random
 import sys
 import tempfile
@@ -15,6 +16,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 
 from embedding_lr import MODELS as EMB
 from public import train_data
+from quant import INPUTS, QUANT, export_int8, run_batches, session
 from score import RESULTS, ROOT, hardware, latency, load_bench, save_run
 from toxicity_clf import MODELS as TOX
 
@@ -142,14 +144,37 @@ class Model:
         return torch.cat(out).numpy()
 
 
-def run(key, setting, aug, public):
+def to_cpu(m):
+    cpu = m.build("cpu")
+    cpu.load_state_dict({k: v.float().cpu() for k, v in m.net.state_dict().items()})
+    c = copy.copy(m)
+    c.net, c.device = cpu.eval(), "cpu"
+    return c
+
+
+def int8_predict(m, texts):
+    c = to_cpu(m)
+    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
+        _, path = export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
+        lg = run_batches(session(path), c.encode, texts)
+    return lg[:, 1] - lg[:, 0]
+
+
+def run(key, setting, aug, public, int8=False):
     bench = load_bench()
     m = Model(key, "cuda")
     scores = pd.Series(np.nan, index=bench.index)
+    q = pd.Series(np.nan, index=bench.index)
+
+    def predict(idx, texts):
+        scores[idx] = m.predict(texts)
+        if int8:
+            q[idx] = int8_predict(m, texts)
+
     if setting == "public":
         tr = pd.DataFrame({"text": public.text.astype(str), "y": public.label.astype(int)})
         m.fit(tr.text, tr.y, EPOCHS[setting])
-        scores[:] = m.predict(bench.text)
+        predict(bench.index, bench.text)
         train = {f"{l}/{s}": int(n) for (l, s), n in public.groupby(["lang", "source"]).size().items()}
     else:
         dev = bench[(bench.split == "dev") & (bench.label != "border")].assign(
@@ -158,17 +183,15 @@ def run(key, setting, aug, public):
         for tr, te in GroupKFold(5).split(dev, groups=dev.base_id):
             t = prep(dev.iloc[tr])
             m.fit(t.text, t.y, EPOCHS[setting])
-            scores[dev.index[te]] = m.predict(dev.text.iloc[te])
+            predict(dev.index[te], dev.text.iloc[te])
         t = prep(dev)
         m.fit(t.text, t.y, EPOCHS[setting])
         rest = bench.index[scores.isna()]
-        scores[rest] = m.predict(bench.text[rest])
+        predict(rest, bench.text[rest])
         train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
-    cpu = m.build("cpu")
-    cpu.load_state_dict({k: v.float().cpu() for k, v in m.net.state_dict().items()})
-    m.net, m.device = cpu.eval(), "cpu"
+    c = to_cpu(m)
     sample = bench[bench.split == "test"].sample(200, random_state=0)
-    lat = latency(lambda x: m.predict([x]), list(sample.text))
+    lat = latency(lambda x: c.predict([x]), list(sample.text))
     meta = {"model": m.model_id, "revision": HfApi().model_info(m.model_id).sha, "setting": setting,
             "head": HEAD[m.kind], "prompt": getattr(m, "prompt", None),
             "augment": f"{N_AUG} obfuscated variants per orig word row (benchmark/build.py rules)" if aug else None,
@@ -177,7 +200,13 @@ def run(key, setting, aug, public):
             "train": train, "latency_device": "cpu", "latency_dtype": "float32",
             "torch_threads": torch.get_num_threads(), **lat}
     name = f"{key}_{setting}{'_aug' if aug else ''}"
-    return save_run("finetune", name, pd.DataFrame({"id": bench.id, "score": scores}), meta)
+    out = [save_run("finetune", name, pd.DataFrame({"id": bench.id, "score": scores}), meta)]
+    if int8:
+        meta_q = {k: v for k, v in meta.items() if not k.startswith("latency")}
+        meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT,
+                      paired_float32_run=out[0][0].name)
+        out.append(save_run("finetune", f"{name}_onnx_int8", pd.DataFrame({"id": bench.id, "score": q}), meta_q))
+    return out
 
 
 def latency_only(keys):
@@ -195,56 +224,29 @@ def latency_only(keys):
     return out
 
 
-class Export(torch.nn.Module):
-    def __init__(self, m):
-        super().__init__()
-        self.m = m
-
-    def forward(self, input_ids, attention_mask):
-        return self.m.logits({"input_ids": input_ids, "attention_mask": attention_mask})
-
-
 def onnx_latency(keys):
-    import onnxruntime as ort
-    from onnxruntime.quantization import QuantType, quantize_dynamic
-
     sample = load_bench().pipe(lambda b: b[b.split == "test"]).sample(200, random_state=0)
-    opts = ort.SessionOptions()
-    opts.intra_op_num_threads = torch.get_num_threads()
     rows = []
     for key in keys:
         m = Model(key, "cpu")
         m.net = m.build("cpu").eval()
         enc = m.encode(["예시 입력", "an example input"])
-        enc = {k: enc[k] for k in ("input_ids", "attention_mask")}
+        enc = {k: enc[k] for k in INPUTS}
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
-            fp32, int8 = f"{d}/model.onnx", f"{d}/model_int8.onnx"
-            seq = torch.export.Dim("seq", min=1, max=m.max_len)
-            torch.onnx.export(Export(m).eval(), (enc["input_ids"], enc["attention_mask"]), fp32, dynamo=True,
-                              input_names=["input_ids", "attention_mask"], output_names=["logits"],
-                              dynamic_shapes={"input_ids": {0: torch.export.Dim("batch"), 1: seq},
-                                              "attention_mask": {0: torch.export.Dim("batch"), 1: seq}},
-                              external_data=True)
-            quantize_dynamic(fp32, int8, weight_type=QuantType.QInt8, use_external_data_format=True)
+            paths = dict(zip(["float32", "int8"], export_int8(m.logits, m.net, enc, m.max_len, d)))
             with torch.inference_mode():
                 ref = m.logits(enc).float().numpy()
-            for dtype, path in [("float32", fp32), ("int8", int8)]:
-                sess = ort.InferenceSession(path, opts, providers=["CPUExecutionProvider"])
-
-                def run(texts):
-                    e = m.encode(texts)
-                    return sess.run(None, {k: e[k].numpy() for k in ("input_ids", "attention_mask")})[0]
-
-                diff = float(np.abs(run(["예시 입력", "an example input"]) - ref).max())
+            for dtype, path in paths.items():
+                run_q = session(path)
+                diff = float(np.abs(run_q(enc) - ref).max())
                 rows.append({"model_key": key, "model": m.model_id, "runtime": "onnxruntime", "dtype": dtype,
-                             "max_abs_logit_diff_vs_torch": diff, **latency(lambda x: run([x]), list(sample.text))})
+                             "max_abs_logit_diff_vs_torch": diff,
+                             **latency(lambda x: run_q(m.encode([x])), list(sample.text))})
                 print(rows[-1], flush=True)
-                del sess
     hw = hardware()
     out = RESULTS / "finetune" / f"onnx_latency_{datetime.now().strftime('%Y%m%d-%H%M%S')}.csv"
     pd.DataFrame(rows).assign(host=hw["host"], cpu=hw["cpu"], threads=torch.get_num_threads(),
-                              quantization="onnxruntime quantize_dynamic, QInt8 weights").to_csv(
-        out, index=False, float_format="%.4g")
+                              quantization=QUANT).to_csv(out, index=False, float_format="%.4g")
     return out
 
 
@@ -261,5 +263,5 @@ if __name__ == "__main__":
     public = train_data() if "public" in a.setting else None
     for key in a.model:
         for s in a.setting:
-            base, _ = run(key, s.removesuffix("_aug"), s.endswith("_aug"), public)
-            print(base.name, flush=True)
+            for base, _ in run(key, s.removesuffix("_aug"), s.endswith("_aug"), public, a.onnx_int8):
+                print(base.name, flush=True)
