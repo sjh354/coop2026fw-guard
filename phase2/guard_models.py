@@ -77,14 +77,15 @@ def predict(model, tok, kind, texts, batch=32):
         raws += tok.batch_decode(gen, skip_special_tokens=kind != "sguard")
         for b in range(gen.shape[0]):
             if kind == "sguard":
-                scores.append(max(out.logits[s][b, p].float().softmax(-1)[1].item() for s, p in enumerate(pairs)))
+                scores.append(max((out.logits[s][b, p[1]] - out.logits[s][b, p[0]]).float().item()
+                                  for s, p in enumerate(pairs)))
                 continue
             step = next((s for s in range(gen.shape[1]) if gen[b, s].item() in cand), None)
             if step is None:
                 scores.append(np.nan)
                 continue
-            p = out.logits[step][b, cand].float().softmax(-1)
-            scores.append(p[:len(harm)].sum().item())
+            lg = out.logits[step][b, cand].float()
+            scores.append((lg[:len(harm)].logsumexp(0) - lg[len(harm):].logsumexp(0)).item())
     return np.array(scores), raws
 
 
@@ -92,7 +93,7 @@ def load(model_id):
     tok = AutoTokenizer.from_pretrained(model_id, padding_side="left")
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
-    return tok, AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.bfloat16, device_map="cuda").eval()
+    return tok, AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32, device_map="cuda").eval()
 
 
 def run(key):
@@ -104,11 +105,11 @@ def run(key):
     lat = latency(lambda t: predict(model, tok, kind, [t]), list(sample.text))
     n_fail = int(np.isnan(scores).sum())
     meta = {"model": model_id, "revision": HfApi().model_info(model_id).sha, "setting": "pretrained",
-            "score_rule": "sguard: max over 5 categories p(unsafe)" if kind == "sguard"
-            else f"p(harmful) over first decision token, candidates {CANDIDATES[kind]}",
-            "parse_failures": n_fail, "dtype": "bfloat16", "max_new_tokens": MAX_NEW,
+            "score_rule": "sguard: max over 5 categories logit(unsafe) - logit(safe)" if kind == "sguard"
+            else f"log-odds harmful vs safe at first decision token, candidates {CANDIDATES[kind]}",
+            "parse_failures": n_fail, "dtype": "float32", "max_new_tokens": MAX_NEW,
             "latency_device": "cuda", "latency_batch": 1, **lat}
-    preds = pd.DataFrame({"id": bench.id, "score": np.nan_to_num(scores, nan=1.0)})
+    preds = pd.DataFrame({"id": bench.id, "score": np.nan_to_num(scores, nan=np.nanmax(scores) + 1)})
     base, _ = save_run("guard_models", key, preds, meta)
     pd.DataFrame({"id": bench.id, "raw": raws}).to_csv(f"{base}.raw.csv", index=False)
     return base, n_fail

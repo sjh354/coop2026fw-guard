@@ -134,9 +134,8 @@ class Model:
         out = []
         texts = list(texts)
         for i in range(0, len(texts), batch):
-            enc = self.encode(texts[i:i + batch])
-            with torch.autocast(self.device, dtype=torch.bfloat16, enabled=self.device == "cuda"):
-                out.append(self.logits(enc).float().softmax(-1)[:, 1].cpu())
+            logits = self.logits(self.encode(texts[i:i + batch])).float()
+            out.append((logits[:, 1] - logits[:, 0]).cpu())
         return torch.cat(out).numpy()
 
 
@@ -171,7 +170,7 @@ def run(key, setting, aug, public):
             "head": HEAD[m.kind], "prompt": getattr(m, "prompt", None),
             "augment": f"{N_AUG} obfuscated variants per orig word row (benchmark/build.py rules)" if aug else None,
             "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%", "lr": m.lr, "epochs": EPOCHS[setting], "batch": BATCH, "max_length": m.max_len,
-            "train_dtype": "bfloat16 autocast", "loss": "cross entropy, balanced class weight", "seed": 0,
+            "train_dtype": "bfloat16 autocast", "predict_dtype": "float32", "score": "logit margin (harmful - normal)", "loss": "cross entropy, balanced class weight", "seed": 0,
             "train": train, "latency_device": "cpu", "latency_dtype": "float32",
             "torch_threads": torch.get_num_threads(), **lat}
     name = f"{key}_{setting}{'_aug' if aug else ''}"
