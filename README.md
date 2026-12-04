@@ -2,14 +2,14 @@
 
 K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는 단어~짧은 문장을 실시간으로 걸러 내는 **다국어 유해 텍스트 필터**를 연구한다. 판정 범위는 욕설·비속어, 비하·혐오, 성적·폭력·약물·자해, 괴롭힘·개인정보이고 난독화 변형(ㅆ1발, tlqkf, sh1t 등)을 포함한다.
 
-1단계 목표는 공통 벤치마크(한국어·영어·스페인어 중심)를 만들고, 접근 방법을 계열별(사전·규칙, 전통 ML, 소형 encoder, guard 모델, 내부 표현 프로빙)로 같은 기준에서 비교해 가장 유망한 계열을 고르는 것이다.
+1단계 목표는 공통 벤치마크(한국어·영어·스페인어 중심)를 만들고, 접근 방법을 계열별(사전·규칙, 전통 ML, 소형 encoder, guard 모델)로 같은 기준에서 비교해 가장 유망한 계열을 고르는 것이다.
 
 ## 진행 상태
 
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
-- [ ] Phase 2: 계열별 기준선 (계열마다 대표 후보 1~2개)
-- [ ] Phase 3: 비교표와 결론
+- [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
+- [ ] Phase 3: cascade 비교, 비교표와 결론
 
 ## 빠른 시작
 
