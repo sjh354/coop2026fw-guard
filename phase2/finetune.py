@@ -48,7 +48,8 @@ class Model:
         self.tok = AutoTokenizer.from_pretrained(self.model_id)
 
     def encode(self, texts):
-        return self.tok(list(texts), padding=True, truncation=True, max_length=self.max_len, return_tensors="pt")
+        return self.tok(list(texts), padding=True, truncation=True, max_length=self.max_len, return_tensors="pt",
+                        pad_to_multiple_of=4 if "canine" in self.model_id else None)
 
     def fit(self, texts, y, epochs):
         torch.manual_seed(0)
