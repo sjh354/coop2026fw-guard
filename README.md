@@ -10,7 +10,7 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
 - [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
 - [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), v1 test 단어 입력 recall 93.7%, 오탐률 15.4% (Phase 4에서 ONNX 변환 버그를 고친 뒤 다시 계산한 값). 한국어 recall과 hard negative 오탐률이 남은 문제
-- [ ] Phase 4: 학습 데이터 보강. 벤치마크 test v2와 보강 데이터 구축·검수, 보강 데이터로 재학습, test v2 채점 완료. dev에서 고른 사전 → bge-m3 fine-tuning + 보강은 test v2 recall 90.7%, 오탐률 9.2%로 recall 95%에 못 미침 (Phase 3 구성은 recall 95.1%, 오탐률 15.8%). 배포 구성 결정 남음
+- [x] Phase 4: 학습 데이터 보강. 벤치마크 test v2와 보강 데이터 구축·검수, 보강 데이터로 재학습, test v2 채점. dev에서 고른 사전 → bge-m3 fine-tuning + 보강은 test v2 recall 90.7%, 오탐률 9.2%로 recall 95%에 못 미침. CPU 배포 구성은 Phase 3 구성 유지 (test v2 recall 95.1%, 오탐률 15.8%)
 
 ## 빠른 시작
 
