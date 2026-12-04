@@ -7,21 +7,38 @@ import pandas as pd
 import torch
 from huggingface_hub import HfApi
 from sklearn.model_selection import GroupKFold
+from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
+from embedding_lr import MODELS as EMB
 from public import train_data
 from score import ROOT, latency, load_bench, save_run
+from toxicity_clf import MODELS as TOX
 
 sys.path.insert(0, str(ROOT / "benchmark"))
 from build import obfuscate, RULES
 
 MODELS = {
-    "mmbert_small": ("jhu-clsp/mmBERT-small", 5e-5, 64),
-    "xlmr_base": ("FacebookAI/xlm-roberta-base", 2e-5, 64),
-    "mdeberta_base": ("microsoft/mdeberta-v3-base", 3e-5, 64),
-    "byt5_small": ("google/byt5-small", 1e-4, 128),
-    "canine_c": ("google/canine-c", 5e-5, 128),
+    "mmbert_small": ("jhu-clsp/mmBERT-small", 5e-5, 64, "cls"),
+    "xlmr_base": ("FacebookAI/xlm-roberta-base", 2e-5, 64, "cls"),
+    "mdeberta_base": ("microsoft/mdeberta-v3-base", 3e-5, 64, "cls"),
+    "byt5_small": ("google/byt5-small", 1e-4, 128, "cls"),
+    "canine_c": ("google/canine-c", 5e-5, 128, "cls"),
+    "horizon_small": (TOX["horizon_small"][0], 5e-5, 64, "cls"),
+    "horizon_base": (TOX["horizon_base"][0], 3e-5, 64, "cls"),
+    "textdetox_mbert": (TOX["textdetox_mbert"][0], 2e-5, 64, "cls"),
+    "kor_unsmile": (TOX["kor_unsmile"][0], 2e-5, 64, "cls"),
+    "korean_curse": (TOX["korean_curse"][0], 2e-5, 64, "cls"),
+    "e5_small": (EMB["e5_small"][0], 5e-5, 64, "st"),
+    "granite_97m_r2": (EMB["granite_97m_r2"][0], 5e-5, 64, "st"),
+    "embeddinggemma": (EMB["embeddinggemma"][0], 2e-5, 64, "st"),
+    "bge_m3": (EMB["bge_m3"][0], 1e-5, 64, "st"),
+    "potion": (EMB["potion"][0], 1e-3, 64, "st"),
 }
+HEAD_LR = 1e-3
+HEAD = {"cls": "AutoModelForSequenceClassification, 2-class head (new head when label count differs)",
+        "st": f"sentence-transformers pipeline (same prompt and pooling as embedding_lr, final Normalize removed) "
+              f"+ linear head (lr {HEAD_LR})"}
 BATCH = 32
 EPOCHS = {"public": 2, "dev": 8}
 N_AUG = 2
@@ -41,31 +58,67 @@ def augment(df):
     return pd.concat([df[["text", "y"]], pd.DataFrame(rows)], ignore_index=True)
 
 
+class STHead(torch.nn.Module):
+    def __init__(self, st):
+        super().__init__()
+        self.st = st
+        self.head = torch.nn.Linear(st.get_sentence_embedding_dimension(), 2)
+
+    def forward(self, **features):
+        return self.head(self.st(features)["sentence_embedding"])
+
+
 class Model:
     def __init__(self, key, device):
-        self.model_id, self.lr, self.max_len = MODELS[key]
+        self.key = key
+        self.model_id, self.lr, self.max_len, self.kind = MODELS[key]
         self.device = device
-        self.tok = AutoTokenizer.from_pretrained(self.model_id)
+        if self.kind == "cls":
+            self.tok = AutoTokenizer.from_pretrained(self.model_id)
+        else:
+            self.prompt = EMB[key][1]
+
+    def build(self, device):
+        if self.kind == "cls":
+            return AutoModelForSequenceClassification.from_pretrained(
+                self.model_id, num_labels=2, dtype=torch.float32, ignore_mismatched_sizes=True).to(device)
+        st = SentenceTransformer(self.model_id, device=device).float()
+        if self.key != "potion":
+            st.max_seq_length = self.max_len
+        head = STHead(st)
+        if type(st[len(st) - 1]).__name__ == "Normalize":
+            del st[len(st) - 1]
+        return head.to(device)
 
     def encode(self, texts):
+        if self.kind == "st":
+            enc = self.net.st.tokenize([self.prompt + t for t in texts])
+            return {k: v.to(self.device) for k, v in enc.items() if torch.is_tensor(v)}
         return self.tok(list(texts), padding=True, truncation=True, max_length=self.max_len, return_tensors="pt",
-                        pad_to_multiple_of=4 if "canine" in self.model_id else None)
+                        pad_to_multiple_of=4 if "canine" in self.model_id else None).to(self.device)
+
+    def logits(self, enc):
+        out = self.net(**enc)
+        return out if self.kind == "st" else out.logits
 
     def fit(self, texts, y, epochs):
         torch.manual_seed(0)
-        self.net = AutoModelForSequenceClassification.from_pretrained(self.model_id, num_labels=2, dtype=torch.float32).to(self.device)
+        self.net = self.build(self.device)
         texts, y = np.asarray(texts, dtype=object), np.asarray(y)
         w = torch.tensor(len(y) / (2 * np.bincount(y, minlength=2)), dtype=torch.float, device=self.device)
         steps = epochs * int(np.ceil(len(y) / BATCH))
-        opt = torch.optim.AdamW(self.net.parameters(), lr=self.lr, weight_decay=0.01, fused=True)
+        groups = [{"params": self.net.parameters()}]
+        if self.kind == "st":
+            groups = [{"params": self.net.st.parameters()}, {"params": self.net.head.parameters(), "lr": HEAD_LR}]
+        opt = torch.optim.AdamW(groups, lr=self.lr, weight_decay=0.01, fused=True)
         sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
         rng = np.random.default_rng(0)
         self.net.train()
         for _ in range(epochs):
             for idx in np.array_split(rng.permutation(len(y)), int(np.ceil(len(y) / BATCH))):
-                enc = self.encode(texts[idx]).to(self.device)
+                enc = self.encode(list(texts[idx]))
                 with torch.autocast("cuda", dtype=torch.bfloat16):
-                    logits = self.net(**enc).logits
+                    logits = self.logits(enc)
                 loss = torch.nn.functional.cross_entropy(logits.float(), torch.tensor(y[idx], device=self.device),
                                                          weight=w)
                 loss.backward()
@@ -81,9 +134,9 @@ class Model:
         out = []
         texts = list(texts)
         for i in range(0, len(texts), batch):
-            enc = self.encode(texts[i:i + batch]).to(self.device)
+            enc = self.encode(texts[i:i + batch])
             with torch.autocast(self.device, dtype=torch.bfloat16, enabled=self.device == "cuda"):
-                out.append(self.net(**enc).logits.float().softmax(-1)[:, 1].cpu())
+                out.append(self.logits(enc).float().softmax(-1)[:, 1].cpu())
         return torch.cat(out).numpy()
 
 
@@ -109,12 +162,13 @@ def run(key, setting, aug, public):
         rest = bench.index[scores.isna()]
         scores[rest] = m.predict(bench.text[rest])
         train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
-    cpu = AutoModelForSequenceClassification.from_pretrained(m.model_id, num_labels=2, dtype=torch.float32)
+    cpu = m.build("cpu")
     cpu.load_state_dict({k: v.float().cpu() for k, v in m.net.state_dict().items()})
     m.net, m.device = cpu.eval(), "cpu"
     sample = bench[bench.split == "test"].sample(200, random_state=0)
     lat = latency(lambda x: m.predict([x]), list(sample.text))
     meta = {"model": m.model_id, "revision": HfApi().model_info(m.model_id).sha, "setting": setting,
+            "head": HEAD[m.kind], "prompt": getattr(m, "prompt", None),
             "augment": f"{N_AUG} obfuscated variants per orig word row (benchmark/build.py rules)" if aug else None,
             "optimizer": "AdamW fused, weight_decay 0.01, linear warmup 10%", "lr": m.lr, "epochs": EPOCHS[setting], "batch": BATCH, "max_length": m.max_len,
             "train_dtype": "bfloat16 autocast", "loss": "cross entropy, balanced class weight", "seed": 0,
