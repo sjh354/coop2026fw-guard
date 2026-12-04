@@ -11,6 +11,7 @@ from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark" / "bench_v1.csv"
+EXTRA = ROOT / "phase4" / "train_aug.csv"
 RESULTS = ROOT / "results"
 CKPT = ROOT.parent / "guard_ckpt"
 RECALL_TARGET = 0.95
@@ -18,6 +19,11 @@ RECALL_TARGET = 0.95
 
 def load_bench():
     return pd.read_csv(BENCH, keep_default_na=False)
+
+
+def load_extra():
+    d = pd.read_csv(EXTRA, keep_default_na=False)
+    return d.assign(y=(d.label == "harmful").astype(int))
 
 
 def threshold_at_recall(scores, target):

@@ -1,0 +1,5 @@
+combo,threshold_from_v1_dev,recall,fpr,recall_ko,fpr_ko,recall_en,fpr_en,recall_es,fpr_es,recall_obf,fpr_normal_obf,fpr_hard_negative,fpr_hard_negative_abbrev,fpr_hard_negative_idiom,fpr_hard_negative_lookalike,fpr_hard_negative_subject_term,dictionary_hit_rate,auroc,fpr_at_recall95_v2_threshold
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning + 보강 (ONNX int8),-3.0165,0.9071,0.0917,0.9276,0.1125,0.8800,0.0813,0.9133,0.0813,0.8761,0.2000,0.2222,0.6667,0.2083,0.2456,0.0256,0.1341,,
+사전 정확 매칭 (정규화) → bge-m3 fine-tuning (ONNX int8) + embeddinggemma-300m + LR (ONNX int8),0.0730,0.9513,0.1583,0.9276,0.1500,0.9667,0.1562,0.9600,0.1688,0.9823,0.7778,0.2963,1.0000,0.5417,0.2105,0.0000,0.1341,,
+bge-m3 fine-tuning + 보강 (ONNX int8),-5.4921,0.9181,0.1229,0.9342,0.1437,0.8867,0.1000,0.9333,0.1250,0.9027,0.2667,0.2741,0.8000,0.3750,0.2632,0.0256,,0.9584,0.1896
+bge-m3 fine-tuning (ONNX int8),-3.6815,0.9358,0.1958,0.9079,0.1938,0.9533,0.1750,0.9467,0.2188,0.9646,0.8667,0.3556,0.8000,0.7083,0.3333,0.0000,,0.9384,0.2083

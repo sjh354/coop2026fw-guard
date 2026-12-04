@@ -1,0 +1,38 @@
+{
+  "family": "embedding_lr",
+  "run": "embeddinggemma_dev_p4_onnx_int8_20261204-165313",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "ed9c8fc5983dca3330e267f1e2cab5b4680d6806",
+  "date": "2026-12-04T16:53:13",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.3656938672065735,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/embeddinggemma-300m",
+  "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+  "setting": "dev_p4",
+  "prompt": "task: classification | query: ",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 768,
+  "dtype": "int8 weights",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1155,
+    "extra": {
+      "file": "phase4/train_aug.csv",
+      "rows": 4199,
+      "used_in": "every training fold and the final fit, never in validation folds"
+    }
+  },
+  "embedding_device": "cpu (onnxruntime)",
+  "quantization": "onnxruntime quantize_dynamic, QInt8 weights",
+  "int8_batch": 1,
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 12.204681499497383,
+  "latency_ms_p95": 18.557709351443915,
+  "latency_n": 200
+}

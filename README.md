@@ -9,7 +9,8 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 - [x] Phase 0: 실험 환경 세팅 (이 PC, lumiteach-237). 두 곳 모두 `guard` 환경(Python 3.12, torch 2.11.0+cu128, transformers 5.25.0)
 - [x] Phase 1: 공통 벤치마크 구축 (LLM 생성 + 사용자 표본 검수, dev/test 분할). `benchmark/bench_v1.csv`, 생성 라벨 일치율 100% (300/300), 경계 사례 42개는 양쪽으로 채점
 - [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
-- [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), test 단어 입력 recall 95.5%, 오탐률 16.9%. 한국어 recall과 hard negative 오탐률이 남은 문제
+- [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), v1 test 단어 입력 recall 93.7%, 오탐률 15.4% (Phase 4에서 ONNX 변환 버그를 고친 뒤 다시 계산한 값). 한국어 recall과 hard negative 오탐률이 남은 문제
+- [x] Phase 4: 학습 데이터 보강. 벤치마크 test v2와 보강 데이터 구축·검수, 보강 데이터로 재학습, test v2 채점. dev에서 고른 사전 → bge-m3 fine-tuning + 보강은 test v2 recall 90.7%, 오탐률 9.2%로 recall 95%에 못 미침. CPU 배포 구성은 Phase 3 구성 유지 (test v2 recall 95.1%, 오탐률 15.8%)
 
 ## 빠른 시작
 
@@ -30,9 +31,12 @@ guard/
 ├── requirements.txt   # torch 외 의존성 버전 고정 (torch는 cu128 인덱스에서 따로 설치)
 ├── benchmark/         # 공통 벤치마크
 │   ├── seeds.csv          # 원형 입력 (ko/en/es, 유해·hard negative·정상)
-│   ├── build.py           # seeds + 공개 문장 데이터 → 난독화 변형, dev/test 분할, 검수 표본
+│   ├── build.py           # seeds + 공개 문장 데이터 → 난독화 변형, dev/test 분할, 검수 표본 (--v2-test는 test v2)
 │   ├── bench_v1.csv       # 벤치마크 v1 (2,339행)
-│   └── review_sample.csv  # 사용자 검수용 언어별 100행 (생성 라벨 표시, 틀린 행만 review_label 기입)
+│   ├── review_sample.csv  # 사용자 검수용 언어별 100행 (생성 라벨 표시, 틀린 행만 review_label 기입)
+│   ├── seeds_v2_test.csv  # test v2 원형 (v1과 겹치지 않는 새 원형)
+│   ├── bench_v2_test.csv  # 벤치마크 test v2 (932행, 단어 입력만, 최종 보고 전까지 열지 않음)
+│   └── review_sample_v2_test.csv  # test v2 사용자 검수용 언어별 100행
 ├── phase2/            # 계열별 기준선 코드
 │   ├── score.py           # 공통 채점 (AUROC, threshold별 recall·오탐률, 언어·난독화·범주별 분할), 결과 저장
 │   ├── public.py          # 공개 학습 데이터 (KOTOX train, K-MHaS train, textdetox) 와 사전
@@ -41,13 +45,19 @@ guard/
 │   ├── tfidf_lr.py        # char n-gram TF-IDF + logistic regression 기준선
 │   ├── fasttext_clf.py    # fastText supervised 기준선 (subword 1~4글자)
 │   ├── toxicity_clf.py    # 공개 사전학습 독성 분류기 (Horizon, textdetox, kor_unsmile 등) 그대로 채점
-│   ├── embedding_lr.py    # 다국어 embedding 모델 + logistic regression 기준선
-│   ├── finetune.py        # 소형 encoder fine-tuning (공개 데이터 / dev 학습, 난독화 augmentation), CPU·ONNX int8 지연 측정
+│   ├── embedding_lr.py    # 다국어 embedding 모델 + logistic regression 기준선 (`dev_p4`: phase4 보강 데이터를 학습 fold에 추가)
+│   ├── finetune.py        # 소형 encoder fine-tuning (공개 데이터 / dev 학습, 난독화 augmentation, `dev_p4`: phase4 보강 데이터를 학습 fold에 추가), step별 학습 loss·epoch별 fold 검증 기록, CPU·ONNX int8 지연 측정
 │   ├── quant.py           # ONNX 변환 + onnxruntime int8 동적 quantization 공통 함수
 │   └── guard_models.py    # 공개 guard 모델 (Llama Guard, PolyGuard, SGuard, Qwen3Guard) 채점
 ├── phase3/            # 조합 비교 코드
 │   └── cascade.py         # 저장된 점수로 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard 넘김 조합 채점
-├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), cascade/는 조합 비교표
+├── phase4/            # 학습 데이터 보강
+│   ├── seeds_aug.csv      # 보강 원형 (이 세션 생성 + textdetox 어휘집에서 애매한 단어를 뺀 표본)
+│   ├── augment.py         # 벤치마크 v1·test v2와 중복 제거, 난독화 변형 2개 추가, 검수 표본
+│   ├── train_aug.csv      # 학습 보강 데이터 (원형 1,625 + 변형 2,574행), dev 5-fold의 학습 fold와 최종 학습에만 넣음
+│   ├── review_sample_aug.csv  # 사용자 검수용 언어별 100행
+│   └── score_v2.py        # 저장한 체크포인트로 test v2 채점 (threshold는 v1 dev 기준, v1 test 재현 확인 후 채점)
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표, test_v2/는 test v2 최종 채점
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드
@@ -56,7 +66,7 @@ guard/
 
 학습한 모델은 `--save`를 주면 저장소 밖 `~/guard_ckpt/{결과 실행 이름}/`에 저장한다(Git 제외, 크기 때문에 lumiteach-237에만 둠). `info.json`에 불러오는 방법과 파일 설명을 적는다.
 
-벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정).
+벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정). test v2는 `python benchmark/build.py --v2-test`.
 
 ## 벤치마크 v1
 
@@ -74,6 +84,15 @@ guard/
 - 언어별 단어 입력: 유해 원형 150, 유해 난독화 150, hard negative 약 100(경계 포함), 정상 200 + 정상 난독화 30
 - 문장 하위 집합: ko KOTOX easy test 60쌍(정상·유해 × 원문·난독화, 239행), en/es textdetox 3~12단어 각 100행(유해 50·정상 50)
 - 외부 데이터 라이선스: KOTOX MIT, textdetox openrail++
+
+## 벤치마크 test v2
+
+학습 데이터 보강 뒤 최종 성능을 보고하려고 v1과 따로 만든 test 전용 벤치마크다. v1 test는 분석 중 여러 번 열어 봤기 때문이다. 칼럼은 v1과 같고, `split`은 모두 `test`, `base_id`는 `{lang}-v2w{번호}`다.
+
+- 언어별 원형: 유해 75(욕설·비속어 25, 한국어는 검수에서 병신년을 유해로 옮겨 26, 비하·혐오 20, 성적·폭력·약물·자해 18, 괴롭힘·개인정보 12), hard negative 45(겉모양이 비슷한 정상어 19, 교과 용어 13, 관용 표현 8, 약어 5), 정상 100
+- 난독화: 유해 원형마다 1개, 정상 원형 15개에 1개씩 (v1과 같은 규칙), 경계 사례·문장 입력 없음
+- v1 단어와 정규화 후 같은 원형은 뺐다. 생성 모델은 v1과 같은 claude-opus-5-5
+- threshold·학습 설정 선택에 쓰지 않고 최종 보고에만 쓴다
 
 ## 평가 규칙
 

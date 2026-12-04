@@ -14,8 +14,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 
 from public import train_data
-from quant import QUANT, export_int8, run_batches, session
-from score import CKPT, latency, load_bench, save_run
+from quant import EXAMPLE, QUANT, export_int8, run_batches, session
+from score import CKPT, EXTRA, ROOT, latency, load_bench, load_extra, save_run
 
 MODELS = {
     "e5_small": ("intfloat/multilingual-e5-small", "query: "),
@@ -35,18 +35,18 @@ def int8_embedder(st, prompt, d):
     def tokenize(texts):
         return st.tokenize([prompt + t for t in texts])
 
-    _, path = export_int8(lambda f: st(f)["sentence_embedding"], st, tokenize(["예시 입력", "an example input"]),
+    _, path = export_int8(lambda f: st(f)["sentence_embedding"], st, tokenize(EXAMPLE),
                           MAX_LEN, d)
     run_q = session(path)
 
     def embed(texts, dev=None):
-        x = run_batches(run_q, tokenize, texts, 64)
+        x = run_batches(run_q, tokenize, texts, 1)
         return x / np.linalg.norm(x, axis=1, keepdims=True)
 
     return embed
 
 
-def run(key, settings, public, int8=False, save=False):
+def run(key, settings, public, int8=False, save=False, extra=None):
     model_id, prompt = MODELS[key]
     device = "cpu" if int8 or not torch.cuda.is_available() else "cuda"
     st = SentenceTransformer(model_id, device=device)
@@ -63,6 +63,7 @@ def run(key, settings, public, int8=False, save=False):
     bench = load_bench()
     xb = embed(bench.text)
     xp = embed(public.text.astype(str)) if "public" in settings else None
+    xe = embed(extra.text) if "dev_p4" in settings else None
     st.to("cpu")
     revision = HfApi().model_info(model_id).sha
     sample = bench[bench.split == "test"].sample(200, random_state=0)
@@ -76,18 +77,27 @@ def run(key, settings, public, int8=False, save=False):
         else:
             dev = np.flatnonzero((bench.split == "dev") & (bench.label != "border"))
             y = (bench.label.iloc[dev] == "harmful").astype(int).to_numpy()
+            if setting == "dev_p4":
+                def fit_dev(i):
+                    return fit(np.vstack([xb[dev[i]], xe]), np.concatenate([y[i], extra.y.to_numpy()]))
+            else:
+                def fit_dev(i):
+                    return fit(xb[dev[i]], y[i])
             for tr, te in GroupKFold(5).split(dev, groups=bench.base_id.iloc[dev]):
-                scores.iloc[dev[te]] = fit(xb[dev[tr]], y[tr]).predict_proba(xb[dev[te]])[:, 1]
-            clf = fit(xb[dev], y)
+                scores.iloc[dev[te]] = fit_dev(tr).predict_proba(xb[dev[te]])[:, 1]
+            clf = fit_dev(np.arange(len(dev)))
             rest = np.flatnonzero(scores.isna())
             scores.iloc[rest] = clf.predict_proba(xb[rest])[:, 1]
             train = {"bench_dev_rows": len(dev)}
+            if setting == "dev_p4":
+                train["extra"] = {"file": str(EXTRA.relative_to(ROOT)), "rows": len(extra),
+                                  "used_in": "every training fold and the final fit, never in validation folds"}
         lat = latency(lambda t: clf.predict_proba(embed([t], "cpu")), list(sample.text))
         meta = {"model": model_id, "revision": revision, "setting": setting, "prompt": prompt,
                 "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
                 "embedding_dim": int(xb.shape[1]), "dtype": "int8 weights" if int8 else "float32",
                 "max_length": MAX_LEN, "train": train, "embedding_device": "cpu (onnxruntime)" if int8 else device,
-                "quantization": QUANT if int8 else None, "latency_device": "cpu",
+                "quantization": QUANT if int8 else None, "int8_batch": 1 if int8 else None, "latency_device": "cpu",
                 "torch_threads": torch.get_num_threads(), **lat}
         name = f"{key}_{setting}{'_onnx_int8' if int8 else ''}"
         out.append(save_run("embedding_lr", name, pd.DataFrame({"id": bench.id, "score": scores}), meta))
@@ -110,11 +120,12 @@ def run(key, settings, public, int8=False, save=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
-    p.add_argument("--setting", choices=["public", "dev"], nargs="+", default=["public", "dev"])
+    p.add_argument("--setting", choices=["public", "dev", "dev_p4"], nargs="+", default=["public", "dev"])
     p.add_argument("--onnx-int8", action="store_true")
     p.add_argument("--save", action="store_true")
     a = p.parse_args()
     public = train_data() if "public" in a.setting else None
+    extra = load_extra() if "dev_p4" in a.setting else None
     for key in a.model:
-        for path, _ in run(key, a.setting, public, a.onnx_int8, a.save):
+        for path, _ in run(key, a.setting, public, a.onnx_int8, a.save, extra):
             print(path.name, flush=True)

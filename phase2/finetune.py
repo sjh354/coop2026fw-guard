@@ -12,14 +12,15 @@ import pandas as pd
 import torch
 from huggingface_hub import HfApi
 from safetensors.torch import load_model, save_model
+from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
 from embedding_lr import MODELS as EMB
 from public import train_data
-from quant import INPUTS, QUANT, export_int8, run_batches, session
-from score import CKPT, RESULTS, ROOT, hardware, latency, load_bench, save_run
+from quant import EXAMPLE, INPUTS, QUANT, export_int8, run_batches, session
+from score import CKPT, EXTRA, RESULTS, ROOT, hardware, latency, load_bench, load_extra, save_run
 from toxicity_clf import MODELS as TOX
 
 sys.path.insert(0, str(ROOT / "benchmark"))
@@ -80,6 +81,7 @@ class Model:
         self.key = key
         self.model_id, self.lr, self.max_len, self.kind = MODELS[key]
         self.device = device
+        self.log = []
         if self.kind == "cls":
             self.tok = AutoTokenizer.from_pretrained(self.model_id)
         else:
@@ -108,7 +110,7 @@ class Model:
         out = self.net(**enc)
         return out if self.kind == "st" else out.logits
 
-    def fit(self, texts, y, epochs):
+    def fit(self, texts, y, epochs, tag="final", val=None):
         torch.manual_seed(0)
         self.net = self.build(self.device)
         texts, y = np.asarray(texts, dtype=object), np.asarray(y)
@@ -121,7 +123,9 @@ class Model:
         sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
         rng = np.random.default_rng(0)
         self.net.train()
-        for _ in range(epochs):
+        step = 0
+        for ep in range(1, epochs + 1):
+            losses = []
             for idx in np.array_split(rng.permutation(len(y)), int(np.ceil(len(y) / BATCH))):
                 enc = self.encode(list(texts[idx]))
                 with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -133,6 +137,20 @@ class Model:
                 opt.step()
                 sched.step()
                 opt.zero_grad()
+                step += 1
+                losses.append(loss.item())
+                self.log.append({"fit": tag, "kind": "step", "epoch": ep, "step": step, "train_loss": losses[-1],
+                                 "lr": sched.get_last_lr()[0]})
+            row = {"fit": tag, "kind": "epoch", "epoch": ep, "step": step, "train_loss": float(np.mean(losses))}
+            if val is not None:
+                self.net.eval()
+                vy = np.asarray(val[1])
+                margin = self.predict(val[0])
+                vw = w.cpu().numpy()[vy]
+                row["val_loss"] = float(np.sum(vw * np.logaddexp(0, -(2 * vy - 1) * margin)) / vw.sum())
+                row["val_auroc"] = roc_auc_score(vy, margin)
+                self.net.train()
+            self.log.append(row)
         self.net.eval()
         return self
 
@@ -157,8 +175,8 @@ def to_cpu(m):
 def int8_predict(m, texts):
     c = to_cpu(m)
     with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
-        _, path = export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
-        lg = run_batches(session(path), c.encode, texts)
+        _, path = export_int8(c.logits, c.net, c.encode(EXAMPLE), c.max_len, d)
+        lg = run_batches(session(path), c.encode, texts, 1)
     return lg[:, 1] - lg[:, 0]
 
 
@@ -166,7 +184,7 @@ def save_checkpoint(c, base, meta):
     d = CKPT / base.name
     d.mkdir(parents=True)
     save_model(c.net, str(d / "model.safetensors"))
-    export_int8(c.logits, c.net, c.encode(["예시 입력", "an example input"]), c.max_len, d)
+    export_int8(c.logits, c.net, c.encode(EXAMPLE), c.max_len, d)
     info = {"model_key": c.key, "results_run": base.name, "load": "finetune.load_checkpoint(path)",
             "files": {"model.safetensors": "float32 state_dict", "model.onnx": "ONNX float32",
                       "model_int8.onnx": QUANT},
@@ -183,7 +201,7 @@ def load_checkpoint(path):
     return m
 
 
-def run(key, setting, aug, public, int8=False, save=False):
+def run(key, setting, aug, public, int8=False, save=False, extra=None):
     bench = load_bench()
     m = Model(key, "cuda")
     scores = pd.Series(np.nan, index=bench.index)
@@ -196,22 +214,26 @@ def run(key, setting, aug, public, int8=False, save=False):
 
     if setting == "public":
         tr = pd.DataFrame({"text": public.text.astype(str), "y": public.label.astype(int)})
-        m.fit(tr.text, tr.y, EPOCHS[setting])
+        m.fit(tr.text, tr.y, EPOCHS[setting], "public")
         predict(bench.index, bench.text)
         train = {f"{l}/{s}": int(n) for (l, s), n in public.groupby(["lang", "source"]).size().items()}
     else:
         dev = bench[(bench.split == "dev") & (bench.label != "border")].assign(
             y=lambda d: (d.label == "harmful").astype(int))
-        prep = augment if aug else (lambda d: d[["text", "y"]])
-        for tr, te in GroupKFold(5).split(dev, groups=dev.base_id):
+        base = augment if aug else (lambda d: d[["text", "y"]])
+        prep = base if extra is None else (lambda d: pd.concat([base(d), extra[["text", "y"]]], ignore_index=True))
+        for k, (tr, te) in enumerate(GroupKFold(5).split(dev, groups=dev.base_id)):
             t = prep(dev.iloc[tr])
-            m.fit(t.text, t.y, EPOCHS[setting])
+            m.fit(t.text, t.y, EPOCHS[setting], f"fold{k}", (list(dev.text.iloc[te]), dev.y.iloc[te].to_numpy()))
             predict(dev.index[te], dev.text.iloc[te])
         t = prep(dev)
         m.fit(t.text, t.y, EPOCHS[setting])
         rest = bench.index[scores.isna()]
         predict(rest, bench.text[rest])
         train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
+        if extra is not None:
+            train["extra"] = {"file": str(EXTRA.relative_to(ROOT)), "rows": len(extra),
+                              "used_in": "every training fold and the final fit, never in validation folds"}
     c = to_cpu(m)
     sample = bench[bench.split == "test"].sample(200, random_state=0)
     lat = latency(lambda x: c.predict([x]), list(sample.text))
@@ -222,11 +244,12 @@ def run(key, setting, aug, public, int8=False, save=False):
             "train_dtype": "bfloat16 autocast", "predict_dtype": "float32", "score": "logit margin (harmful - normal)", "loss": "cross entropy, balanced class weight", "seed": 0,
             "train": train, "latency_device": "cpu", "latency_dtype": "float32",
             "torch_threads": torch.get_num_threads(), **lat}
-    name = f"{key}_{setting}{'_aug' if aug else ''}"
+    name = f"{key}_{setting}{'_aug' if aug else ''}{'_p4' if extra is not None else ''}"
     out = [save_run("finetune", name, pd.DataFrame({"id": bench.id, "score": scores}), meta)]
+    pd.DataFrame(m.log).to_csv(f"{out[0][0]}.trainlog.csv", index=False, float_format="%.6g")
     if int8:
         meta_q = {k: v for k, v in meta.items() if not k.startswith("latency")}
-        meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT,
+        meta_q.update(predict_dtype="int8 weights", runtime="onnxruntime (CPU)", quantization=QUANT, int8_batch=1,
                       paired_float32_run=out[0][0].name)
         out.append(save_run("finetune", f"{name}_onnx_int8", pd.DataFrame({"id": bench.id, "score": q}), meta_q))
     if save:
@@ -255,7 +278,7 @@ def onnx_latency(keys):
     for key in keys:
         m = Model(key, "cpu")
         m.net = m.build("cpu").eval()
-        enc = m.encode(["예시 입력", "an example input"])
+        enc = m.encode(EXAMPLE)
         enc = {k: enc[k] for k in INPUTS}
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
             paths = dict(zip(["float32", "int8"], export_int8(m.logits, m.net, enc, m.max_len, d)))
@@ -278,7 +301,7 @@ def onnx_latency(keys):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
-    p.add_argument("--setting", choices=["public", "dev", "dev_aug"], nargs="+", default=["dev", "dev_aug", "public"])
+    p.add_argument("--setting", choices=["public", "dev", "dev_aug", "dev_p4"], nargs="+", default=["dev", "dev_aug", "public"])
     p.add_argument("--latency-only", action="store_true")
     p.add_argument("--onnx-int8", action="store_true")
     p.add_argument("--save", action="store_true")
@@ -287,7 +310,9 @@ if __name__ == "__main__":
         print(onnx_latency(a.model) if a.onnx_int8 else latency_only(a.model))
         sys.exit()
     public = train_data() if "public" in a.setting else None
+    extra = load_extra() if "dev_p4" in a.setting else None
     for key in a.model:
         for s in a.setting:
-            for base, _ in run(key, s.removesuffix("_aug"), s.endswith("_aug"), public, a.onnx_int8, a.save):
+            for base, _ in run(key, s.split("_")[0], s == "dev_aug", public, a.onnx_int8, a.save,
+                               extra if s == "dev_p4" else None):
                 print(base.name, flush=True)
