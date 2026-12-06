@@ -20,7 +20,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 from embedding_lr import MODELS as EMB
 from public import train_data
 from quant import EXAMPLE, INPUTS, QUANT, export_int8, run_batches, session
-from score import CKPT, EXTRA, RESULTS, ROOT, hardware, latency, load_bench, load_extra, save_run
+from score import CACHE, CKPT, EXTRA, RESULTS, ROOT, hardware, latency, load_bench, load_extra, save_run
 from toxicity_clf import MODELS as TOX
 
 sys.path.insert(0, str(ROOT / "benchmark"))
@@ -174,7 +174,7 @@ def to_cpu(m):
 
 def int8_predict(m, texts):
     c = to_cpu(m)
-    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
+    with tempfile.TemporaryDirectory(dir=CACHE) as d:
         _, path = export_int8(c.logits, c.net, c.encode(EXAMPLE), c.max_len, d)
         lg = run_batches(session(path), c.encode, texts, 1)
     return lg[:, 1] - lg[:, 0]
@@ -280,7 +280,7 @@ def onnx_latency(keys):
         m.net = m.build("cpu").eval()
         enc = m.encode(EXAMPLE)
         enc = {k: enc[k] for k in INPUTS}
-        with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as d:
+        with tempfile.TemporaryDirectory(dir=CACHE) as d:
             paths = dict(zip(["float32", "int8"], export_int8(m.logits, m.net, enc, m.max_len, d)))
             with torch.inference_mode():
                 ref = m.logits(enc).float().numpy()

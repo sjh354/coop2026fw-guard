@@ -57,6 +57,8 @@ guard/
 │   ├── train_aug.csv      # 학습 보강 데이터 (원형 1,625 + 변형 2,574행), dev 5-fold의 학습 fold와 최종 학습에만 넣음
 │   ├── review_sample_aug.csv  # 사용자 검수용 언어별 100행
 │   └── score_v2.py        # 저장한 체크포인트로 test v2 채점 (threshold는 v1 dev 기준, v1 test 재현 확인 후 채점)
+├── ckpt/              # 학습한 모델 체크포인트 (Git 제외)
+├── .cache/            # 내려받은 공개 데이터, 임시 ONNX 변환 파일 (Git 제외)
 ├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표, test_v2/는 test v2 최종 채점
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
@@ -64,7 +66,7 @@ guard/
     └── llm-probing/   # 난독화 욕설 LLM 내부 표현 프로빙 (Colab, 중단)
 ```
 
-학습한 모델은 `--save`를 주면 저장소 밖 `~/guard_ckpt/{결과 실행 이름}/`에 저장한다(Git 제외, 크기 때문에 lumiteach-237에만 둠). `info.json`에 불러오는 방법과 파일 설명을 적는다.
+학습한 모델은 `--save`를 주면 `ckpt/{결과 실행 이름}/`에 저장한다(Git 제외). `info.json`에 불러오는 방법과 파일 설명을 적는다.
 
 벤치마크는 `python benchmark/build.py`로 다시 만든다(seed 0 고정). test v2는 `python benchmark/build.py --v2-test`.
 
