@@ -28,4 +28,7 @@ results/*.log
 # 특징 캐시 (재생성 가능, 용량 큼)
 probe_cache/
 
+# 학습한 모델 체크포인트
+ckpt/
+
 CLAUDE.md

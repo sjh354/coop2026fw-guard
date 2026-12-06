@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark" / "bench_v1.csv"
 EXTRA = ROOT / "phase4" / "train_aug.csv"
 RESULTS = ROOT / "results"
-CKPT = ROOT.parent / "guard_ckpt"
+CKPT = ROOT / "ckpt"
+CACHE = ROOT / ".cache"
+CACHE.mkdir(exist_ok=True)
 RECALL_TARGET = 0.95
 
 

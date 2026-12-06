@@ -15,7 +15,7 @@ from sklearn.model_selection import GroupKFold
 
 from public import train_data
 from quant import EXAMPLE, QUANT, export_int8, run_batches, session
-from score import CKPT, EXTRA, ROOT, latency, load_bench, load_extra, save_run
+from score import CACHE, CKPT, EXTRA, ROOT, latency, load_bench, load_extra, save_run
 
 MODELS = {
     "e5_small": ("intfloat/multilingual-e5-small", "query: "),
@@ -57,7 +57,7 @@ def run(key, settings, public, int8=False, save=False, extra=None):
         return st.encode(list(texts), prompt=prompt, batch_size=64, normalize_embeddings=True,
                          convert_to_numpy=True, device=dev)
 
-    tmp = tempfile.TemporaryDirectory(dir=Path.home() / ".cache")
+    tmp = tempfile.TemporaryDirectory(dir=CACHE)
     if int8:
         embed = int8_embedder(st.eval(), prompt, tmp.name)
     bench = load_bench()

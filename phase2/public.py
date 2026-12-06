@@ -1,15 +1,13 @@
 import re
 import urllib.request
 from collections import Counter
-from pathlib import Path
 
 import pandas as pd
 from datasets import load_dataset
 from huggingface_hub import hf_hub_download
 
-from score import load_bench
+from score import CACHE, load_bench
 
-CACHE = Path.home() / ".cache" / "guard"
 KMHAS_URL = "https://raw.githubusercontent.com/adlnlp/K-MHaS/main/data/kmhas_train.txt"
 
 
