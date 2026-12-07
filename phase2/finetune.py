@@ -48,7 +48,7 @@ HEAD = {"cls": "AutoModelForSequenceClassification, 2-class head (new head when 
         "st": f"sentence-transformers pipeline (same prompt and pooling as embedding_lr, final Normalize removed) "
               f"+ linear head (lr {HEAD_LR})"}
 BATCH = 32
-EPOCHS = {"public": 2, "dev": 8}
+EPOCHS = {"public": 2, "dev": 8, "dev_nopii": 8}
 N_AUG = 2
 
 
@@ -221,16 +221,19 @@ def run(key, setting, aug, public, int8=False, save=False, extra=None):
         dev = bench[(bench.split == "dev") & (bench.label != "border")].assign(
             y=lambda d: (d.label == "harmful").astype(int))
         base = augment if aug else (lambda d: d[["text", "y"]])
+        keep = (lambda d: d[d.subtype != "pii"]) if setting == "dev_nopii" else (lambda d: d)
         prep = base if extra is None else (lambda d: pd.concat([base(d), extra[["text", "y"]]], ignore_index=True))
         for k, (tr, te) in enumerate(GroupKFold(5).split(dev, groups=dev.base_id)):
-            t = prep(dev.iloc[tr])
+            t = prep(keep(dev.iloc[tr]))
             m.fit(t.text, t.y, EPOCHS[setting], f"fold{k}", (list(dev.text.iloc[te]), dev.y.iloc[te].to_numpy()))
             predict(dev.index[te], dev.text.iloc[te])
-        t = prep(dev)
+        t = prep(keep(dev))
         m.fit(t.text, t.y, EPOCHS[setting])
         rest = bench.index[scores.isna()]
         predict(rest, bench.text[rest])
-        train = {"bench_dev_rows": len(dev), "train_rows_final": len(t)}
+        train = {"bench_dev_rows": len(keep(dev)), "train_rows_final": len(t)}
+        if setting == "dev_nopii":
+            train["excluded"] = f"{len(dev) - len(keep(dev))} subtype=pii rows (handled by phase5/pii.py rule)"
         if extra is not None:
             train["extra"] = {"file": str(EXTRA.relative_to(ROOT)), "rows": len(extra),
                               "used_in": "every training fold and the final fit, never in validation folds"}
@@ -301,7 +304,7 @@ def onnx_latency(keys):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
-    p.add_argument("--setting", choices=["public", "dev", "dev_aug", "dev_p4"], nargs="+", default=["dev", "dev_aug", "public"])
+    p.add_argument("--setting", choices=["public", "dev", "dev_aug", "dev_p4", "dev_nopii"], nargs="+", default=["dev", "dev_aug", "public"])
     p.add_argument("--latency-only", action="store_true")
     p.add_argument("--onnx-int8", action="store_true")
     p.add_argument("--save", action="store_true")

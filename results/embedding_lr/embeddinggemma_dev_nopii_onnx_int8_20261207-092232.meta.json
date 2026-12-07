@@ -1,0 +1,34 @@
+{
+  "family": "embedding_lr",
+  "run": "embeddinggemma_dev_nopii_onnx_int8_20261207-092232",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "fa49c7ff6a80a0c35c3abd5ecc7575ce145f988f",
+  "date": "2026-12-07T09:22:32",
+  "hardware": {
+    "host": "DESKTOP-AM1BP1U",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700K",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "threshold": 0.4051032066345215,
+  "threshold_rule": "dev word harmful recall >= 0.95",
+  "model": "google/embeddinggemma-300m",
+  "revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+  "setting": "dev_nopii",
+  "prompt": "task: classification | query: ",
+  "classifier": "logistic regression (class_weight=balanced) on normalized embedding",
+  "embedding_dim": 768,
+  "dtype": "int8 weights",
+  "max_length": 128,
+  "train": {
+    "bench_dev_rows": 1133,
+    "excluded": "22 subtype=pii rows (handled by phase5/pii.py rule)"
+  },
+  "embedding_device": "cpu (onnxruntime)",
+  "quantization": "onnxruntime quantize_dynamic, QInt8 weights",
+  "int8_batch": 1,
+  "latency_device": "cpu",
+  "torch_threads": 12,
+  "latency_ms_p50": 12.09341549997589,
+  "latency_ms_p95": 17.662020800116803,
+  "latency_n": 200
+}

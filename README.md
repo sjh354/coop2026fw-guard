@@ -1,6 +1,6 @@
 # guard
 
-K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는 단어~짧은 문장을 실시간으로 걸러 내는 **다국어 유해 텍스트 필터**를 연구한다. 판정 범위는 욕설·비속어, 비하·혐오, 성적·폭력·약물·자해, 괴롭힘·개인정보이고 난독화 변형(ㅆ1발, tlqkf, sh1t 등)을 포함한다.
+K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는 단어~짧은 문장을 실시간으로 걸러 내는 **다국어 유해 텍스트 필터**를 연구한다. 판정 범위는 욕설·비속어, 비하·혐오, 성적·폭력·약물·자해, 괴롭힘·개인정보이고 난독화 변형(ㅆ1발, tlqkf, sh1t 등)을 포함한다. 개인정보(전화번호, 주소, SNS 계정, 비밀번호 등)는 표현이 해로운 것이 아니라 노출 위험이라 encoder가 아닌 규칙(`phase5/pii.py`)으로 막는다.
 
 1단계 목표는 공통 벤치마크(한국어·영어·스페인어 중심)를 만들고, 접근 방법을 계열별(사전·규칙, 전통 ML, 소형 encoder, guard 모델)로 같은 기준에서 비교해 가장 유망한 계열을 고르는 것이다.
 
@@ -57,9 +57,12 @@ guard/
 │   ├── train_aug.csv      # 학습 보강 데이터 (원형 1,625 + 변형 2,574행), dev 5-fold의 학습 fold와 최종 학습에만 넣음
 │   ├── review_sample_aug.csv  # 사용자 검수용 언어별 100행
 │   └── score_v2.py        # 저장한 체크포인트로 test v2 채점 (threshold는 v1 dev 기준, v1 test 재현 확인 후 채점)
+├── phase5/            # 개인정보를 encoder 판정에서 분리
+│   ├── pii.py             # 개인정보 규칙 탐지 (전화번호·주민번호 같은 숫자열, 이메일, 링크, @계정, 주소, 학교·학년, 연락처 단어 + 값)
+│   └── compare.py         # 규칙 → 사전 → encoder 조합 채점 (기존 학습 / 개인정보 제외 학습 비교)
 ├── ckpt/              # 학습한 모델 체크포인트 (Git 제외)
 ├── .cache/            # 내려받은 공개 데이터, 임시 ONNX 변환 파일 (Git 제외)
-├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표, test_v2/는 test v2 최종 채점
+├── results/           # 계열별 실행 결과 ({실행}_{시각}.preds/summary/curve.csv, .meta.json), finetune/의 .trainlog.csv는 학습 loss 기록, cascade/는 조합 비교표, test_v2/는 test v2 최종 채점, pii/는 개인정보 규칙 조합 비교
 └── archive/           # 끝났거나 중단한 작업 보관함 (읽기 전용), 찾기 표는 archive/README.md
     ├── data/          # 이전 작업 데이터셋 7개
     ├── guard-models/  # Llama Guard·PolyGuard·SGuard 모델별 결과, 3모델 비교, 코드

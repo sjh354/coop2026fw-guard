@@ -77,18 +77,23 @@ def run(key, settings, public, int8=False, save=False, extra=None):
         else:
             dev = np.flatnonzero((bench.split == "dev") & (bench.label != "border"))
             y = (bench.label.iloc[dev] == "harmful").astype(int).to_numpy()
+            keep = bench.subtype.iloc[dev].to_numpy() != "pii" if setting == "dev_nopii" else np.ones(len(dev), bool)
             if setting == "dev_p4":
                 def fit_dev(i):
+                    i = i[keep[i]]
                     return fit(np.vstack([xb[dev[i]], xe]), np.concatenate([y[i], extra.y.to_numpy()]))
             else:
                 def fit_dev(i):
+                    i = i[keep[i]]
                     return fit(xb[dev[i]], y[i])
             for tr, te in GroupKFold(5).split(dev, groups=bench.base_id.iloc[dev]):
                 scores.iloc[dev[te]] = fit_dev(tr).predict_proba(xb[dev[te]])[:, 1]
             clf = fit_dev(np.arange(len(dev)))
             rest = np.flatnonzero(scores.isna())
             scores.iloc[rest] = clf.predict_proba(xb[rest])[:, 1]
-            train = {"bench_dev_rows": len(dev)}
+            train = {"bench_dev_rows": int(keep.sum())}
+            if setting == "dev_nopii":
+                train["excluded"] = f"{int((~keep).sum())} subtype=pii rows (handled by phase5/pii.py rule)"
             if setting == "dev_p4":
                 train["extra"] = {"file": str(EXTRA.relative_to(ROOT)), "rows": len(extra),
                                   "used_in": "every training fold and the final fit, never in validation folds"}
@@ -120,7 +125,7 @@ def run(key, settings, public, int8=False, save=False, extra=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--model", choices=list(MODELS), nargs="+", default=list(MODELS))
-    p.add_argument("--setting", choices=["public", "dev", "dev_p4"], nargs="+", default=["public", "dev"])
+    p.add_argument("--setting", choices=["public", "dev", "dev_p4", "dev_nopii"], nargs="+", default=["public", "dev"])
     p.add_argument("--onnx-int8", action="store_true")
     p.add_argument("--save", action="store_true")
     a = p.parse_args()
