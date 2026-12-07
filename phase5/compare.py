@@ -45,6 +45,7 @@ def main(bge_nopii, gemma_nopii, bge_rerun):
     df["harmful"] = df.label == "harmful"
     dv = (df.split == "dev").to_numpy()
     y = df.harmful.to_numpy()
+    pii = (df.subtype == "pii").to_numpy()
     rule = np.array([detect(t, l) for t, l in zip(df.text, df.lang)])
     hit = scores(DICT, df.id) >= 0.5
 
@@ -63,7 +64,7 @@ def main(bge_nopii, gemma_nopii, bge_rerun):
             for use_rule in [False, True]:
                 pre = hit | rule if use_rule else hit
                 s = np.where(pre, np.inf, sc)
-                t = float(threshold_at_recall(s[dv & y], RECALL_TARGET))
+                t = float(threshold_at_recall(s[dv & y & ~pii] if use_rule else s[dv & y], RECALL_TARGET))
                 flag = s >= t
                 combo = f"{'규칙 → ' if use_rule else ''}사전 → {enc} ({tname})"
                 params[combo] = {"threshold": t, "bge": a, "gemma": b if "평균" in enc else None, "rule": use_rule}
@@ -86,7 +87,8 @@ def main(bge_nopii, gemma_nopii, bge_rerun):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     meta = {"run": base.name, "benchmark": "bench_v1.csv", "git_commit": commit,
             "date": datetime.now().isoformat(timespec="seconds"), "rows": "word inputs, border excluded",
-            "selection": f"dev only, dev word harmful recall >= {RECALL_TARGET}, rule and dictionary hits count as flagged",
+            "selection": f"dev only, dev word harmful recall >= {RECALL_TARGET} (non-pii harmful rows when the rule is used), "
+                         "rule and dictionary hits count as flagged",
             "z_score": "dev word mean/std per model", "dictionary": DICT, "rule": "phase5/pii.py detect",
             "rule_hits_bench_v1": rule_check, "params": params}
     Path(f"{base}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
