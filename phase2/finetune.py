@@ -316,6 +316,6 @@ if __name__ == "__main__":
     extra = load_extra() if "dev_p4" in a.setting else None
     for key in a.model:
         for s in a.setting:
-            for base, _ in run(key, s.split("_")[0], s == "dev_aug", public, a.onnx_int8, a.save,
+            for base, _ in run(key, s if s == "dev_nopii" else s.split("_")[0], s == "dev_aug", public, a.onnx_int8, a.save,
                                extra if s == "dev_p4" else None):
                 print(base.name, flush=True)
