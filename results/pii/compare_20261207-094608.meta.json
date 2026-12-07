@@ -1,0 +1,111 @@
+{
+  "run": "compare_20261207-094608",
+  "benchmark": "bench_v1.csv",
+  "git_commit": "f48832a0e417c474082d3d0397ce20cf02bcfab6",
+  "date": "2026-12-07T09:46:08",
+  "rows": "word inputs, border excluded",
+  "selection": "dev only, dev word harmful recall >= 0.95, rule and dictionary hits count as flagged",
+  "z_score": "dev word mean/std per model",
+  "dictionary": "dictionary/public_norm_exact_20261203-165506",
+  "rule": "phase5/pii.py detect",
+  "rule_hits_bench_v1": {
+    "sentence/harmful": {
+      "hits": 0,
+      "rows": 220
+    },
+    "sentence/normal": {
+      "hits": 6,
+      "rows": 219
+    },
+    "word/border": {
+      "hits": 0,
+      "rows": 42
+    },
+    "word/harmful": {
+      "hits": 48,
+      "rows": 900
+    },
+    "word/normal": {
+      "hits": 0,
+      "rows": 958
+    },
+    "word/pii": {
+      "hits": 48,
+      "rows": 48
+    }
+  },
+  "params": {
+    "사전 → bge-m3 (기존 학습)": {
+      "threshold": -2.1566243171691895,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+      "gemma": null,
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 (기존 학습)": {
+      "threshold": -0.6988539695739746,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+      "gemma": null,
+      "rule": true
+    },
+    "사전 → bge-m3 + embeddinggemma 평균 (기존 학습)": {
+      "threshold": 0.07301516098069116,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+      "gemma": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 + embeddinggemma 평균 (기존 학습)": {
+      "threshold": 0.15344433080079395,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261204-165533",
+      "gemma": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "rule": true
+    },
+    "사전 → bge-m3 (기존 학습, bge-m3 재실행)": {
+      "threshold": -2.1566243171691895,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261207-092922",
+      "gemma": null,
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 (기존 학습, bge-m3 재실행)": {
+      "threshold": -0.6988539695739746,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261207-092922",
+      "gemma": null,
+      "rule": true
+    },
+    "사전 → bge-m3 + embeddinggemma 평균 (기존 학습, bge-m3 재실행)": {
+      "threshold": 0.07301516098069116,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261207-092922",
+      "gemma": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 + embeddinggemma 평균 (기존 학습, bge-m3 재실행)": {
+      "threshold": 0.15344433080079395,
+      "bge": "finetune/bge_m3_dev_onnx_int8_20261207-092922",
+      "gemma": "embedding_lr/embeddinggemma_dev_onnx_int8_20261204-165307",
+      "rule": true
+    },
+    "사전 → bge-m3 (개인정보 제외 학습)": {
+      "threshold": -5.18994665145874,
+      "bge": "finetune/bge_m3_dev_nopii_onnx_int8_20261207-093427",
+      "gemma": null,
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 (개인정보 제외 학습)": {
+      "threshold": -0.6791334748268127,
+      "bge": "finetune/bge_m3_dev_nopii_onnx_int8_20261207-093427",
+      "gemma": null,
+      "rule": true
+    },
+    "사전 → bge-m3 + embeddinggemma 평균 (개인정보 제외 학습)": {
+      "threshold": -0.08288152650440915,
+      "bge": "finetune/bge_m3_dev_nopii_onnx_int8_20261207-093427",
+      "gemma": "embedding_lr/embeddinggemma_dev_nopii_onnx_int8_20261207-092232",
+      "rule": false
+    },
+    "규칙 → 사전 → bge-m3 + embeddinggemma 평균 (개인정보 제외 학습)": {
+      "threshold": 0.2005722008147158,
+      "bge": "finetune/bge_m3_dev_nopii_onnx_int8_20261207-093427",
+      "gemma": "embedding_lr/embeddinggemma_dev_nopii_onnx_int8_20261207-092232",
+      "rule": true
+    }
+  }
+}

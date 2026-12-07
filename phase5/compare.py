@@ -39,7 +39,7 @@ def metrics(df, flag):
     return rows
 
 
-def main(bge_nopii, gemma_nopii):
+def main(bge_nopii, gemma_nopii, bge_rerun):
     bench = load_bench()
     df = bench[(bench.length == "word") & (bench.label != "border")].reset_index(drop=True)
     df["harmful"] = df.label == "harmful"
@@ -52,6 +52,8 @@ def main(bge_nopii, gemma_nopii):
         return (s - s[dv].mean()) / s[dv].std()
 
     trained = {"기존 학습": (BGE, GEMMA)}
+    if bge_rerun:
+        trained["기존 학습, bge-m3 재실행"] = (bge_rerun, GEMMA)
     if bge_nopii and gemma_nopii:
         trained["개인정보 제외 학습"] = (bge_nopii, gemma_nopii)
     out, params, preds = [], {}, []
@@ -98,5 +100,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--bge-nopii")
     p.add_argument("--gemma-nopii")
+    p.add_argument("--bge-rerun")
     a = p.parse_args()
-    main(a.bge_nopii, a.gemma_nopii)
+    main(a.bge_nopii, a.gemma_nopii, a.bge_rerun)

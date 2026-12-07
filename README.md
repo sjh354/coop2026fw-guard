@@ -11,6 +11,7 @@ K-12 학생이 수업 중 온라인 브레인스토밍 활동에서 입력하는
 - [x] Phase 2: 계열별 기준선. 사전·규칙, TF-IDF·fastText, 공개 독성 분류기, embedding + logistic regression, encoder fine-tuning 15개, guard 모델 5개. 대표 후보는 bge-m3 fine-tuning, mDeBERTa-v3-base fine-tuning, embeddinggemma-300m + logistic regression, Qwen3Guard-Gen-4B
 - [x] Phase 3: cascade 비교, 비교표와 결론. 사전 → encoder, encoder 2개 평균, encoder → Qwen3Guard-Gen-4B 넘김 비교. CPU 배포 구성은 사전 정확 매칭(정규화) → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균(ONNX int8), v1 test 단어 입력 recall 93.7%, 오탐률 15.4% (Phase 4에서 ONNX 변환 버그를 고친 뒤 다시 계산한 값). 한국어 recall과 hard negative 오탐률이 남은 문제
 - [x] Phase 4: 학습 데이터 보강. 벤치마크 test v2와 보강 데이터 구축·검수, 보강 데이터로 재학습, test v2 채점. dev에서 고른 사전 → bge-m3 fine-tuning + 보강은 test v2 recall 90.7%, 오탐률 9.2%로 recall 95%에 못 미침. CPU 배포 구성은 Phase 3 구성 유지 (test v2 recall 95.1%, 오탐률 15.8%)
+- [x] Phase 5: 개인정보 규칙 분리. 개인정보(전화번호·주소·계정 등)는 `phase5/pii.py` 규칙으로 막고 사전 앞에 둔다. v1 test 단어 입력에서 규칙 → 사전 → bge-m3 fine-tuning + embeddinggemma-300m + logistic regression 평균은 recall 94.4%, 오탐률 14.2% (규칙 없이 93.7%, 15.4%). 개인정보 행을 빼고 다시 학습한 encoder 2개로 바꾸면 recall 92.6%, 오탐률 13.4%라 기존 학습 모델을 유지한다. 규칙은 v1·test v2의 개인정보 행을 보고 만들어서, 처음 보는 개인정보에 대한 성능은 확인하지 않았다
 
 ## 빠른 시작
 
